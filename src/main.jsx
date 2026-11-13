@@ -7,5 +7,6 @@ import '@fontsource/montserrat/latin-600.css';
 import App from './App.jsx';
 import './styles.css';
 import './immersive.css';
+import './home.css';
 import './product.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);

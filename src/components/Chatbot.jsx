@@ -6,6 +6,7 @@ import {productById,money} from '../data/catalog.js';
 export function Chatbot(){
  const[open,setOpen]=useState(false),[messages,setMessages]=useState([{text:'Ciao! Sono l’assistente di Ca’ Lumina. Posso aiutarti a esplorare le collezioni e rispondere alle domande più frequenti. Come posso aiutarti?',role:'assistant'}]),[input,setInput]=useState('');
  const panel=useRef(),inputRef=useRef(),trigger=useRef(),bottom=useRef();
+ useEffect(()=>{const handleOpen=event=>{setOpen(true);if(event.detail?.prompt)setInput(event.detail.prompt)};window.addEventListener('calumina:open-chat',handleOpen);return()=>window.removeEventListener('calumina:open-chat',handleOpen)},[]);
  useEffect(()=>{if(open)inputRef.current?.focus()},[open]);useEffect(()=>{if(open)bottom.current?.scrollIntoView({block:'nearest'})},[messages,open]);
  const close=()=>{setOpen(false);trigger.current?.focus()};
  const send=q=>{if(!q.trim())return;setMessages(old=>[...old,{text:q.slice(0,500),role:'user'},{...answerQuestion(q),role:'assistant'}]);setInput('')};
