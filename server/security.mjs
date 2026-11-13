@@ -1,0 +1,5 @@
+import {createHmac,randomUUID,timingSafeEqual,createHash} from 'node:crypto';
+export const digest=value=>createHash('sha256').update(value).digest('hex');
+export function signSession(secret,now=Date.now()){const payload=Buffer.from(JSON.stringify({id:randomUUID(),expires:now+7*86400000})).toString('base64url');return payload+'.'+createHmac('sha256',secret).update(payload).digest('base64url')}
+export function verifySession(token,secret,now=Date.now()){try{if(!token||!secret)return null;const[payload,sig,...rest]=token.split('.');if(rest.length||!payload||!sig)return null;const expected=createHmac('sha256',secret).update(payload).digest();const actual=Buffer.from(sig,'base64url');if(expected.length!==actual.length||!timingSafeEqual(expected,actual))return null;const value=JSON.parse(Buffer.from(payload,'base64url').toString());return value.expires>now&&typeof value.id==='string'?value.id:null}catch{return null}}
+export function readCookie(request,name){return request.headers.get('cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||''}

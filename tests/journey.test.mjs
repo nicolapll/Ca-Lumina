@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {createApi} from '../server/api.mjs';
+import {products} from '../src/data/catalog.js';
+import {normalizeItems} from '../server/validation.mjs';
+import {answerQuestion,info} from '../src/data/info.js';
+const env={STRIPE_SECRET_KEY:'sk_test_fixture',SESSION_SECRET:'academic-only-integration-secret-32chars',SITE_URL:'https://calumina.example',NODE_ENV:'test'};
+const uuid='12345678-1234-4234-9234-123456789012';
+const reply=data=>new Response(JSON.stringify(data),{status:200});
+test('Percorso API con provider simulato: due Ondina, cookie, attesa, conferma e scadenza',async()=>{
+ let session,posted;
+ const api=createApi({env,fetchImpl:async(url,options)=>{
+  if(options.method==='POST'){
+   posted=new URLSearchParams(options.body);
+   const cart=JSON.parse(posted.get('metadata[cart]'));
+   session={id:'cs_test_journey12345',livemode:false,currency:'eur',status:'open',payment_status:'unpaid',amount_total:96000,metadata:{owner:posted.get('metadata[owner]'),project:posted.get('metadata[project]'),cart:JSON.stringify(cart)},line_items:{data:[{quantity:2,amount_total:96000,currency:'eur',description:'Vaso Ondina'}]}};
+   return reply({livemode:false,url:'https://checkout.stripe.com/c/pay/'+session.id});
+  }
+  return reply(session);
+ }});
+ const start=await api(new Request(env.SITE_URL+'/api/checkout',{method:'POST',headers:{origin:env.SITE_URL,'Content-Type':'application/json'},body:JSON.stringify({items:[{id:'ondina',quantity:2,price:1}],email:'test@example.com',attemptId:uuid})}));
+ assert.equal(start.status,200);
+ assert.equal(posted.get('line_items[0][price_data][unit_amount]'),'48000');
+ assert.equal(posted.get('line_items[0][quantity]'),'2');
+ assert.equal(posted.get('cancel_url'),env.SITE_URL+'/checkout?annullato=1');
+ assert.ok(posted.get('success_url').includes('{CHECKOUT_SESSION_ID}'));
+ const cookie=start.headers.get('set-cookie').split(';')[0];
+ const order=()=>api(new Request(env.SITE_URL+'/api/order?session_id='+session.id,{headers:{cookie}}));
+ assert.equal((await(await order()).json()).status,'pending');
+ session.status='complete';session.payment_status='paid';
+ const paid=await(await order()).json();
+ assert.equal(paid.status,'paid');assert.equal(paid.total,96000);assert.equal(paid.items[0].quantity,2);
+ assert.deepEqual(await(await order()).json(),paid);
+ const outsider=await api(new Request(env.SITE_URL+'/api/order?session_id='+session.id));
+ assert.equal(outsider.status,403);
+ session.status='expired';session.payment_status='unpaid';
+ assert.equal((await(await order()).json()).status,'expired');
+});
+test('Tutti gli otto articoli hanno asset, identità univoca e prezzi autorevoli',()=>{
+ assert.equal(products.length,8);assert.equal(new Set(products.map(p=>p.id)).size,8);
+ for(const p of products){assert.ok(existsSync(new URL('../public'+p.image,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions)}
+});
+test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()=>{
+ assert.equal(answerQuestion('Scultura Soffio').product,'soffio');
+ assert.equal(answerQuestion('Coppa Marea').product,'marea');
+ assert.match(answerQuestion('Quali prodotti avete?').text,/sculture/);
+ assert.match(answerQuestion('Cos’è il progetto?').text,/immaginaria/);
+ assert.match(info.hours,/non esistono/);
+ assert.ok(!/da confermare|da validare|quando disponibili/.test(Object.values(info).join(' ')));
+});
