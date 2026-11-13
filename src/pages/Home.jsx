@@ -8,20 +8,25 @@ import {products,collections,money} from '../data/catalog.js';
 const featured=products.find(product=>product.id==='ondina');
 const selectedIds=['laguna','rio','millefiori','soffio'];
 const selectedProducts=selectedIds.map(id=>products.find(product=>product.id===id)).filter(Boolean);
+const collectionStories=[
+ {number:'01',name:'Classica',slug:'classica',image:'/assets/ondina.webp',kicker:'ORIGINE E CALORE',manifesto:'La memoria del vetro muranese incontra forme capaci di attraversare il tempo.',description:'Curve morbide, tonalità ambrate e proporzioni armoniose. Una collezione pensata per portare nello spazio una luce calda e riconoscibile.',facts:[['Atmosfera','Calda e senza tempo'],['Colori','Ambra, miele e rosso'],['Ideale per','Spazi accoglienti e raffinati']],prompt:'Cerco una creazione classica dai colori caldi'},
+ {number:'02',name:'Contemporanea',slug:'contemporanea',image:'/assets/laguna.webp',kicker:'FORMA E RIFLESSO',manifesto:'Linee essenziali e trasparenze profonde raccontano il vetro con uno sguardo attuale.',description:'Profili liberi, blu acquatici e contrasti netti. Oggetti scultorei che cambiano insieme alla luce e al punto di osservazione.',facts:[['Atmosfera','Essenziale e luminosa'],['Colori','Blu, azzurro e trasparente'],['Ideale per','Interni moderni e minimali']],prompt:'Cerco una creazione contemporanea blu e minimale'},
+ {number:'03',name:'Millefiori',slug:'millefiori',image:'/assets/millefiori.webp',kicker:'COLORE E RACCONTO',manifesto:'Una costellazione di piccoli motivi trasforma la superficie in un paesaggio da osservare.',description:'Il colore diventa materia e memoria. Ogni dettaglio invita ad avvicinarsi e rende la creazione un centro visivo dello spazio.',facts:[['Atmosfera','Vivace e collezionistica'],['Colori','Blu, arancio e multicolore'],['Ideale per','Ambienti espressivi e personali']],prompt:'Cerco una creazione Millefiori ricca di colore'}
+];
 
 function openConcierge(prompt=''){
  window.dispatchEvent(new CustomEvent('calumina:open-chat',{detail:{prompt}}));
 }
 
-function useHomeReveal(){
+function useEditorialReveal(scope){
  useEffect(()=>{
-  const elements=[...document.querySelectorAll('.home-v2 [data-reveal]')];
+  const elements=[...document.querySelectorAll(scope+' [data-reveal]')];
   if(!elements.length)return;
   if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){elements.forEach(element=>element.classList.add('is-visible'));return}
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.14,rootMargin:'0px 0px -6%'});
   elements.forEach(element=>observer.observe(element));
   return()=>observer.disconnect();
- },[]);
+ },[scope]);
 }
 
 export function CollectionGrid(){return <div className="collection-grid">{collections.map(c=><Link className={'collection-card '+c.image} key={c.name} to={'/shop?collezione='+encodeURIComponent(c.name)}><Photo src={'/assets/'+c.image+'.webp'} alt={'Dettaglio della collezione '+c.name} width="600" height="600"/><div><h3>{c.name}</h3><p>{c.description}<ArrowRight size={18}/></p></div></Link>)}</div>}
@@ -34,7 +39,7 @@ function Concierge(){const prompts=['Cerco un regalo sotto i 500 euro','Mostrami
 
 export function Home(){
  const[photoReady,setPhotoReady]=useState(false);
- useHomeReveal();
+ useEditorialReveal('.home-v2');
  return <div className="home-v2">
   <section className="hero immersive-hero home-hero" aria-label="Vetri di Murano">
    <Header immersive/>
@@ -61,4 +66,8 @@ export function Home(){
  </div>
 }
 
-export function Collections(){return <div className="container page"><p className="eyebrow">VETRI DI MURANO</p><h1>Le nostre Collezioni</h1><p className="intro">Tre modi di leggere la materia. Un’unica passione per il vetro.</p><CollectionGrid/><div className="section"><Atelier/></div></div>}
+function CollectionChapter({story,index}){return <article className={'collection-chapter collection-chapter-'+story.slug+(index%2?' collection-chapter-reverse':'')} id={'collezione-'+story.slug} aria-labelledby={'title-'+story.slug}><Link className="collection-chapter-visual" to={'/shop?collezione='+encodeURIComponent(story.name)} aria-label={'Esplora la collezione '+story.name}><Photo src={story.image} alt={'Dettaglio della collezione '+story.name+', immagine illustrativa'} width="1200" height="1200" eager={index===0}/><span>{story.number}</span></Link><div className="collection-chapter-copy" data-reveal><p className="eyebrow">{story.kicker}</p><h2 id={'title-'+story.slug}>{story.name}</h2><p className="collection-chapter-manifesto">{story.manifesto}</p><p className="collection-chapter-description">{story.description}</p><dl>{story.facts.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><Link className="collection-chapter-link" to={'/shop?collezione='+encodeURIComponent(story.name)}>Esplora la collezione<ArrowRight size={18}/></Link></div></article>}
+
+function CollectionGuide(){return <section className="collections-guide" aria-labelledby="collection-guide-title"><div className="collections-guide-inner" data-reveal><div><p className="eyebrow">CONCIERGE CA’ LUMINA</p><h2 id="collection-guide-title">Quale linguaggio<br/>parla al tuo spazio?</h2><p>Raccontaci l’atmosfera, i colori o l’ambiente che hai in mente. L’assistente può orientarti tra le tre collezioni del catalogo.</p><ButtonLink to="/shop">Esplora tutte le opere</ButtonLink></div><div className="collections-guide-prompts" aria-label="Domande suggerite per il concierge">{collectionStories.map(story=><button key={story.name} onClick={()=>openConcierge(story.prompt)}><span><small>{story.number}</small>{story.prompt}</span><MessageCircle size={18}/></button>)}</div></div></section>}
+
+export function Collections(){useEditorialReveal('.collections-v2');return <div className="collections-v2"><header className="collections-intro"><p className="eyebrow">VETRI DI MURANO · TRE LINGUAGGI</p><div className="collections-intro-heading"><h1>Tre collezioni.<br/><em>Tre modi di abitare la luce.</em></h1><p>Tradizione, essenzialità e colore diventano tre prospettive sulla stessa materia. Scopri quella che dialoga meglio con il tuo spazio.</p></div><nav className="collections-index" aria-label="Indice delle collezioni">{collectionStories.map(story=><a key={story.name} href={'#collezione-'+story.slug}><small>{story.number}</small><span>{story.name}</span><ArrowDown size={16}/></a>)}</nav></header><div className="collection-chapters">{collectionStories.map((story,index)=><CollectionChapter key={story.name} story={story} index={index}/>)}</div><CollectionGuide/></div>}
