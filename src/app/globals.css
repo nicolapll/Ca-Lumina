@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Palette Vetreria Ca' Lumina — colori estratti da /public/logo.svg
+ *   #1C1C18  Nero fumé   (tratti del logo)      → primario / testo
+ *   #B87330  Rame        (fiamma e goccia)      → secondario
+ *   #E09F43  Ambra       (luce interna)         → accento
+ *   #FFFFFF  Bianco      (riflessi)             → base del fondo
+ */
+:root {
+  --brand-primary: #1c1c18;
+  --brand-secondary: #b87330;
+  --brand-secondary-dark: #8f5622; /* rame scurito: contrasto AA su sfondo chiaro */
+  --brand-accent: #e09f43;
+  --brand-background: #faf8f4; /* bianco caldo, "carta di vetro" */
+  --brand-surface: #f2eee7;
+  --brand-text: #1c1c18;
+  --brand-muted: #6b675e;
+  --brand-line: #e4ded3;
+  --brand-ivory: #f7f4ee;
+}
+
+@theme inline {
+  /* Token Tailwind: bg-primary, text-secondary, border-line, ecc. */
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-dark: var(--brand-secondary-dark);
+  --color-accent: var(--brand-accent);
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
+  --color-text: var(--brand-text);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-line);
+  --color-ivory: var(--brand-ivory);
+
+  /* Font (variabili generate da next/font in layout.tsx) */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Etichetta maiuscola spaziata, tipica del lusso contemporaneo */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  /* Link con sottolineatura che si disegna all'hover */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-lux);
+  }
+  .link-underline:hover,
+  .link-underline[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  .container-lux {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 90rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-lux {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-lux {
+      padding-inline: 4rem;
+    }
+  }
+}
+
+/* Animazioni sobrie allo scroll (vedi components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s var(--ease-lux),
+    transform 1s var(--ease-lux);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
