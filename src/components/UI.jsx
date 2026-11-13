@@ -1,0 +1,14 @@
+import {Link} from 'react-router-dom';
+import {ArrowRight,Heart,Minus,Plus} from 'lucide-react';
+import {useState} from 'react';
+import {money} from '../data/catalog.js';
+import {useStore} from '../store.jsx';
+export function Logo(){return <Link to="/" className="brand" aria-label="Vetreria Ca’ Lumina — Home"><img src="/assets/logo-originale.svg" width="64" height="64" alt=""/><span>Vetreria<br/>Ca’ Lumina<small>VETRI DI MURANO</small></span></Link>}
+export function ButtonLink({to,children,secondary=false,...props}){return <Link className={'button'+(secondary?' secondary':'')} to={to} {...props}>{children}<ArrowRight size={17}/></Link>}
+export function SectionTitle({children,to,label}){return <div className="section-heading"><h2>{children}</h2>{to&&<Link to={to} className="text-link">{label}<ArrowRight size={18}/></Link>}</div>}
+export function Breadcrumb({items=[]}){return <nav className="breadcrumb" aria-label="Percorso"><Link to="/">Home</Link>{items.map((item,i)=><span key={i}> / {item.to?<Link to={item.to}>{item.label}</Link>:<span aria-current="page">{item.label}</span>}</span>)}</nav>}
+export function Photo({src,alt,className='',eager=false,...props}){const[failed,setFailed]=useState(false);return failed?<div className={'image-fallback '+className} role="img" aria-label={alt}>Immagine non disponibile</div>:<img src={src} alt={alt} className={className} loading={eager?'eager':'lazy'} onError={()=>setFailed(true)} {...props}/>}
+export function ProductCard({product:p}){const{favorites,favorite}=useStore();return <article className="product-card"><div className="product-image"><Link to={'/prodotto/'+p.id} aria-label={'Scopri '+p.name}><Photo src={p.image} alt={p.name+' — '+p.color} width="600" height="600"/></Link><button className="icon-button favorite" aria-label={(favorites.includes(p.id)?'Rimuovi':'Salva')+' '+p.name+' nei preferiti'} aria-pressed={favorites.includes(p.id)} onClick={()=>favorite(p.id)}><Heart size={21} fill={favorites.includes(p.id)?'currentColor':'none'}/></button></div><Link to={'/prodotto/'+p.id} className="product-name">{p.name}</Link><p>{money(p.price)}</p></article>}
+export function Quantity({value,onChange,label='Quantità'}){return <div className="quantity" role="group" aria-label={label}><button aria-label={'Riduci '+label} disabled={value<=1} onClick={()=>onChange(value-1)}><Minus size={14}/></button><output aria-label={label}>{value}</output><button aria-label={'Aumenta '+label} disabled={value>=20} onClick={()=>onChange(value+1)}><Plus size={14}/></button></div>}
+export function Empty({title,children}){return <div className="empty"><h2>{title}</h2><p>{children}</p><ButtonLink to="/shop">Esplora lo shop</ButtonLink></div>}
+export function DemoNote(){return <p className="demo-note">Progetto accademico · acquisti esclusivamente test.</p>}
