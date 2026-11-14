@@ -17,6 +17,9 @@ export function answerQuestion(input){
  if(/ambra|ondina|giall/.test(q))return {text:'Nella selezione Classica trovi Vaso Ondina, con curve a spirale e tonalità ambra. È un prodotto del catalogo dimostrativo.',product:'ondina'};
  if(/soffio|scultur/.test(q))return {text:'Scultura Soffio è una goccia trasparente con un nastro blu, nella collezione Contemporanea.',product:'soffio'};
  if(/marea/.test(q))return {text:'Coppa Marea interpreta il vetro ambrato con un bordo ondulato, nella collezione Classica.',product:'marea'};
+ if(/fiorita|coppa.*fior/.test(q))return {text:'Coppa Fiorita è una forma bassa e ondulata, rivestita di murrine blu, arancio, gialle e bianche nella collezione Millefiori.',product:'fiorita'};
+ if(/giardino|sfera/.test(q))return {text:'Sfera Giardino è una scultura compatta in vetro pieno, attraversata da una costellazione di motivi floreali Millefiori.',product:'giardino'};
+ if(/millefiori|murrin|floreal/.test(q))return {text:'La collezione Millefiori riunisce Vaso Millefiori, Coppa Fiorita e Sfera Giardino: tre forme diverse costruite attraverso colore e motivi floreali.',link:'/shop?collezione=Millefiori',label:'Esplora Millefiori'};
  if(/blu|azzurr|laguna/.test(q))return {text:'Coppa Laguna unisce trasparenze azzurre e linee blu. Puoi scoprirla nella collezione Contemporanea.',product:'laguna'};
  if(/prezz|prodott|vasi|vaso|copp|collezion|lampad|catalog/.test(q))return {text:'Puoi esplorare vasi, coppe, lampade e sculture. Usa i filtri dello shop per colore, collezione e prezzo.',link:'/shop',label:'Esplora lo shop'};
  if(/pag|carta|stripe|ordine/.test(q))return {text:'Gli acquisti sono esclusivamente di prova su Stripe. Nessun addebito reale e nessuna spedizione. La conferma appare solo dopo la verifica del pagamento test.'};

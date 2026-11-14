@@ -18,7 +18,8 @@ Nessuna fotografia è stata copiata da Lasvit. Le immagini generate non vengono 
 Ca’ Lumina è una maison immaginaria. Non servono fotografie autentiche o dati di un’azienda reale per completare la consegna. Le immagini generate sono risorse di progetto intenzionali.
 
 - `hero-immersive.webp` e `hero-portrait.webp`: nuove immagini generate della scena iniziale, rispettivamente panoramica e verticale.
-- `marea.webp` e `soffio.webp`: immagini generate delle due creazioni aggiunte. Il catalogo comprende otto prodotti.
+- `marea.webp`, `soffio.webp`, `fiorita.jpg` e `giardino.jpg`: immagini generate delle creazioni aggiunte. Il catalogo comprende dieci prodotti.
+- `about-glass-light.jpg` e `about-material-table.jpg`: immagini illustrative generate per la pagina Chi siamo; rappresentano rispettivamente un dettaglio astratto del vetro e il tavolo creativo con schizzi, campioni e strumenti.
 - `logo-originale.svg`: file SVG fornito dall’utente, verificato byte per byte rispetto all’originale; usato nella Home senza modifica del disegno o dei colori.
 - Nomi, prezzi e dimensioni sono dati progettuali del catalogo immaginario. Non sono offerte di un esercente reale.
 

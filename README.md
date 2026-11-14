@@ -10,7 +10,7 @@ Il codice delle pagine e delle funzionalità è implementato. Catalogo, ricerca,
 
 Non sono stati eseguiti un pagamento reale nel sandbox Stripe, un recapito email reale o un deploy Vercel. Non è stato creato un repository GitHub. Il progetto non è stato aperto in Google Antigravity: è pronto per essere importato. Google Doc e presentazione sono forniti come contenuti Markdown da trasferire e completare con i contributi effettivi del gruppo.
 
-17 test automatici superati e build riuscita. La revisione delle nuove pagine nel browser resta da completare: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`; non sono state applicate automaticamente.
+18 test automatici superati e build riuscita. Le pagine principali sono state ricontrollate anche nel browser: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`.
 
 ## Avvio sul tuo PC Windows
 
@@ -73,11 +73,11 @@ Nome ed email sono obbligatori; messaggio facoltativo. Validazione nel browser e
 
 ## Pagine
 
-`/`, `/collezioni`, `/shop`, `/prodotto/ondina` (e altri sette prodotti), `/chi-siamo`, `/contatti`, `/preferiti`, `/carrello`, `/checkout`, `/conferma`, `/informazioni`, stato pagina/prodotto non trovato.
+`/`, `/collezioni`, `/shop`, `/prodotto/ondina` (e altri nove prodotti), `/chi-siamo`, `/contatti`, `/preferiti`, `/carrello`, `/checkout`, `/conferma`, `/informazioni`, stato pagina/prodotto non trovato.
 
 ## Dove modificare
 
-- `src/data/catalog.js`: otto prodotti immaginari, prezzi in centesimi, immagini, materiali e dimensioni indicative.
+- `src/data/catalog.js`: dieci prodotti immaginari, prezzi in centesimi, immagini, materiali e dimensioni indicative.
 - `src/data/info.js`: informazioni e FAQ condivise dal chatbot e dalle pagine.
 - `src/styles.css`: sistema grafico generale.
 - `src/immersive.css`: Hero, header e animazioni iniziali.
@@ -86,7 +86,7 @@ Nome ed email sono obbligatori; messaggio facoltativo. Validazione nel browser e
 - `src/pages` e `src/components`: pagine e controlli condivisi.
 - `server`: API, validazione, cookie e server locale.
 - `api`: adattatori serverless per Vercel.
-- `tests/core.test.mjs` e `tests/journey.test.mjs`: 17 controlli con provider simulati, catalogo e FAQ.
+- `tests/core.test.mjs` e `tests/journey.test.mjs`: 18 controlli con provider simulati, catalogo e FAQ.
 
 ## GitHub e Vercel
 

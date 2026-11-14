@@ -1,4 +1,4 @@
-> Aggiornamento 13 novembre 2026: maison immaginaria, immagini generate intenzionali, otto prodotti, Hero immersiva, 17 test automatici. Collaudo browser delle ultime modifiche e integrazioni reali ancora da completare; consultare STATO_PROGETTO.md.
+> Aggiornamento 14 novembre 2026: maison immaginaria, immagini generate intenzionali, dieci prodotti, Hero immersiva, 18 test automatici. Le pagine principali sono state ricontrollate nel browser; consultare STATO_PROGETTO.md.
 
 # Ca’ Lumina — documento di progetto
 
@@ -38,7 +38,7 @@ La generazione iniziale del codice e delle immagini illustrative è stata assist
 
 ## Verifiche
 
-Build riuscita e 14 test automatici superati. Controllati navigazione, filtri, ordinamento, preferiti, quantità, persistenza carrello, totali, errori contatti/checkout, conferma senza sessione, chatbot e focus. Verifiche responsive tramite browser e iframe; confronto visivo alla stessa scala. Dettagli e limiti nel file VERIFICA.md.
+Build riuscita e 18 test automatici superati. Controllati navigazione, filtri, ordinamento, preferiti, quantità, persistenza carrello, totali, errori contatti/checkout, conferma senza sessione, chatbot e focus. Verifiche responsive tramite browser e iframe; confronto visivo alla stessa scala. Dettagli e limiti nel file VERIFICA.md.
 
 ## Stato finale e consegna accademica
 

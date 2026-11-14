@@ -37,13 +37,16 @@ test('Percorso API con provider simulato: due Ondina, cookie, attesa, conferma e
  session.status='expired';session.payment_status='unpaid';
  assert.equal((await(await order()).json()).status,'expired');
 });
-test('Tutti gli otto articoli hanno asset, identità univoca e prezzi autorevoli',()=>{
- assert.equal(products.length,8);assert.equal(new Set(products.map(p=>p.id)).size,8);
+test('Tutti i dieci articoli hanno asset, identità univoca e prezzi autorevoli',()=>{
+ assert.equal(products.length,10);assert.equal(new Set(products.map(p=>p.id)).size,10);
  for(const p of products){assert.ok(existsSync(new URL('../public'+p.image,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions)}
 });
 test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()=>{
  assert.equal(answerQuestion('Scultura Soffio').product,'soffio');
  assert.equal(answerQuestion('Coppa Marea').product,'marea');
+ assert.equal(answerQuestion('Coppa Fiorita').product,'fiorita');
+ assert.equal(answerQuestion('Sfera Giardino').product,'giardino');
+ assert.match(answerQuestion('Collezione Millefiori').text,/tre forme/i);
  assert.match(answerQuestion('Quali prodotti avete?').text,/sculture/);
  assert.match(answerQuestion('Cos’è il progetto?').text,/immaginaria/);
  assert.match(info.hours,/non esistono/);

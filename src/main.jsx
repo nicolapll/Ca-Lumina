@@ -9,6 +9,7 @@ import './styles.css';
 import './immersive.css';
 import './home.css';
 import './collections.css';
+import './about.css';
 import './product.css';
 import './shop.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
