@@ -1,4 +1,4 @@
-> Aggiornamento 13 novembre 2026: maison immaginaria, immagini generate intenzionali, otto prodotti, Hero immersiva, 17 test automatici. Collaudo browser delle ultime modifiche e integrazioni reali ancora da completare; consultare STATO_PROGETTO.md.
+> Aggiornamento 14 novembre 2026: maison immaginaria, immagini generate intenzionali, dieci prodotti, Hero immersiva, 18 test automatici. Le pagine principali sono state ricontrollate nel browser; consultare STATO_PROGETTO.md.
 
 # Traccia presentazione finale
 
@@ -10,7 +10,7 @@ Durata suggerita: 6–8 minuti. Contenuto da trasferire nello strumento scelto d
 4. **Il percorso di acquisto.** Demo ricerca → prodotto → quantità → carrello. Due Ondina equivalgono a 960 €. Se Stripe non è configurato, dichiararlo e mostrare l’errore corretto; non presentare un successo simulato come pagamento eseguito.
 5. **Affidabilità del test.** Prezzi server, Stripe solo test, cookie proprietario, verifica provider e idempotenza. Dopo configurazione aggiungere una dimostrazione sandbox realmente eseguita, senza mostrare chiavi o dati personali.
 6. **Contatti e assistente.** Nome/email obbligatori e messaggio facoltativo. FAQ, suggerimenti e link al prodotto; dati non disponibili dichiarati.
-7. **Responsive e verifica.** Mobile con descrizione sotto la foto, filtri espandibili, carrello su una colonna, focus e Escape. Citare 14 test e build riuscita; distinguere test simulati e prove esterne ancora da fare.
+7. **Responsive e verifica.** Mobile con descrizione sotto la foto, filtri espandibili, carrello su una colonna, focus e Escape. Citare 18 test e build riuscita; distinguere test simulati e prove esterne ancora da fare.
 8. **Contributi e consegna.** Inserire soltanto ruoli e contributi reali; link effettivi GitHub/Vercel/Google Doc. Spiegare limiti, risorse originali ancora necessarie e sviluppi futuri, senza dichiarare attività non svolte.
 
 Prima dell’esposizione: aprire il sito, preparare i percorsi, controllare disponibilità dei servizi configurati e tenere pronta una dimostrazione locale. Non mostrare la console contenente segreti o messaggi personali.

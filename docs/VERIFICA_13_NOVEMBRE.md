@@ -10,11 +10,11 @@
 
 ## Verifiche riuscite
 
-- `npm test`: 17 test, 17 passati.
+- `npm test`: 18 test, 18 passati.
 - `npm run build`: build Vite completata.
 - Percorso API con provider simulato: due Vasi Ondina a 480 euro, totale 960 euro, prezzo del browser ignorato, cookie di appartenenza, stato in attesa, conferma pagata, rilettura stabile, accesso senza cookie rifiutato e sessione scaduta.
 - Test precedenti: quantità e prodotti invalidi, prezzi, cookie, Stripe live rifiutato, totali incoerenti, metodi/origine HTTP, validazione contatti, messaggio vuoto, errore provider, honeypot e limiti.
-- Catalogo: otto identificativi unici, asset presenti, prezzi autorevoli per ciascun prodotto.
+- Catalogo: dieci identificativi unici, asset presenti, prezzi autorevoli per ciascun prodotto.
 - FAQ: Marea, Soffio, sculture e natura accademica coerenti.
 - Rendering HTML statico in Node: Home, Collezioni, Shop, Preferiti, Prodotto, Chi siamo, Contatti, Carrello, Checkout, Conferma, Informazioni.
 - Stati renderizzati: filtro Sculture, ricerca senza risultati, preferiti salvati, carrello da archivio simulato a due Ondina, stato di annullamento e rifiuto di dati carrello invalidi.

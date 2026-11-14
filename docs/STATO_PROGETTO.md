@@ -12,7 +12,7 @@ In questa revisione: testi coerenti con il carattere accademico; eliminate prome
 
 ## Verificato ora
 
-Build riuscita e 17 test automatici. Flusso API simulato con prezzi, cookie, attesa, conferma, scadenza e accesso negato; otto asset e FAQ. Generazione HTML di 11 pagine, filtri, stato vuoto, preferiti e recupero carrello da archivio simulato. Nove rotte HTTP rispondono; SVG servito con MIME corretto.
+Build riuscita e 18 test automatici. Flusso API simulato con prezzi, cookie, attesa, conferma, scadenza e accesso negato; dieci prodotti e FAQ. Generazione HTML di 11 pagine, filtri, stato vuoto, preferiti e recupero carrello da archivio simulato. Nove rotte HTTP rispondono; SVG servito con MIME corretto.
 
 ## Non verificato ora
 
