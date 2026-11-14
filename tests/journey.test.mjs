@@ -49,3 +49,15 @@ test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()
  assert.match(info.hours,/non esistono/);
  assert.ok(!/da confermare|da validare|quando disponibili/.test(Object.values(info).join(' ')));
 });
+test('Su Vercel (produzione) senza Upstash il checkout funziona e il limite resta attivo in memoria',async()=>{
+ const prod={...env,NODE_ENV:'production'};
+ let calls=0;
+ const api=createApi({env:prod,fetchImpl:async()=>{calls++;return reply({livemode:false,url:'https://checkout.stripe.com/c/pay/cs_test_prod'+calls})}});
+ const checkout=n=>api(new Request(prod.SITE_URL+'/api/checkout',{method:'POST',headers:{origin:prod.SITE_URL,'Content-Type':'application/json','x-forwarded-for':'203.0.113.7'},body:JSON.stringify({items:[{id:'laguna',quantity:1}],email:'test@example.com',attemptId:uuid.slice(0,-2)+String(n).padStart(2,'0')})}));
+ const first=await checkout(0);
+ assert.equal(first.status,200);
+ assert.match((await first.json()).url,/^https:\/\/checkout\.stripe\.com\//);
+ for(let i=1;i<30;i++)assert.equal((await checkout(i)).status,200);
+ assert.equal((await checkout(30)).status,429);
+ assert.equal(calls,30);
+});

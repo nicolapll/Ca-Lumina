@@ -14,7 +14,7 @@ Priorità: brief PDF, logo originale, mockup approvato, prompt operativo, Lasvit
 
 ## Scelte tecniche
 
-React e Vite per il frontend; Node.js per API locali e adattatori Vercel. Catalogo e FAQ centralizzati. Carrello e preferiti persistono nel browser. Il chatbot usa risposte predefinite condivise con le informazioni pubblicate. Stripe Checkout ospitato evita che il sito raccolga dati di carta. Prezzi e quantità vengono verificati sul server; la conferma richiede risposta del provider e cookie proprietario firmato. Resend gestisce il recapito contatti. Redis REST serve per limiti persistenti in produzione.
+React e Vite per il frontend; Node.js per API locali e adattatori Vercel. Catalogo e FAQ centralizzati. Carrello e preferiti persistono nel browser. Il chatbot usa risposte predefinite condivise con le informazioni pubblicate. Stripe Checkout ospitato evita che il sito raccolga dati di carta. Prezzi e quantità vengono verificati sul server; la conferma richiede risposta del provider e cookie proprietario firmato. Resend gestisce il recapito contatti. Il limite alle richieste ripetute funziona in memoria; Redis REST è facoltativo e lo renderebbe persistente tra le istanze Vercel.
 
 ## Ruoli e contributi effettivi
 

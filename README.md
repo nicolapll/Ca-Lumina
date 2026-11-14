@@ -46,8 +46,8 @@ Copia `.env.example` in `.env.local`, compila i valori privati e riavvia il serv
 | `RESEND_API_KEY` | Chiave privata del servizio di recapito |
 | `CONTACT_FROM` | Mittente verificato su Resend |
 | `CONTACT_TO` | Indirizzo del gruppo autorizzato a ricevere i messaggi di prova |
-| `UPSTASH_REDIS_REST_URL` | Endpoint Redis REST per i limiti delle richieste |
-| `UPSTASH_REDIS_REST_TOKEN` | Token privato Redis REST |
+| `UPSTASH_REDIS_REST_URL` | Facoltativo: endpoint Redis REST per i limiti delle richieste |
+| `UPSTASH_REDIS_REST_TOKEN` | Facoltativo: token privato Redis REST |
 
 Per generare il segreto sul tuo PC:
 
@@ -55,7 +55,7 @@ Per generare il segreto sul tuo PC:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-In locale il limite richieste può funzionare in memoria; con `NODE_ENV=production`, Redis è obbligatorio. Non inserire i segreti nella chat, nel repository o nelle schermate della presentazione.
+Il limite alle richieste ripetute funziona in memoria, anche su Vercel; Upstash Redis è facoltativo e lo rende persistente tra le istanze. Non inserire i segreti nella chat, nel repository o nelle schermate della presentazione.
 
 ### Percorso Stripe test
 
