@@ -6,7 +6,7 @@ import {productById,money} from '../data/catalog.js';
 import {request} from '../utils.js';
 
 const welcome={
- text:'Ciao! Sono il concierge digitale di Ca’ Lumina. Raccontami cosa cerchi: posso consigliarti forme, colori e collezioni anche in base al tuo budget.',
+ text:'Ciao! Sono l’assistente digitale di Ca’ Lumina. Raccontami cosa cerchi: posso consigliarti forme, colori e collezioni anche in base al tuo budget.',
  role:'assistant'
 };
 const firstSuggestions=['Cerco un regalo entro 450 €','Vorrei un oggetto blu e minimale','Quale collezione fa per me?'];
@@ -42,11 +42,11 @@ export function Chatbot(){
 
  const lastAnswer=[...messages].reverse().find(message=>message.role==='assistant');
  return <>
-  <button ref={trigger} className="chat-launcher" aria-label="Apri concierge Ca’ Lumina" aria-expanded={open} aria-controls="chat-panel" onClick={()=>open?close():setOpen(true)}>
+  <button ref={trigger} className="chat-launcher" aria-label="Apri Assistente Ca’ Lumina" aria-expanded={open} aria-controls="chat-panel" onClick={()=>open?close():setOpen(true)}>
    {open?<X size={21}/>:<MessageCircle size={21}/>}<span>Come possiamo aiutarti?</span>
   </button>
-  {open&&<section ref={panel} id="chat-panel" className="chat-panel" role="dialog" aria-label="Concierge Ca’ Lumina" onKeyDown={e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const focus=[...panel.current.querySelectorAll('button:not(:disabled),a,input:not(:disabled)')];if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===focus.at(-1)){e.preventDefault();focus[0]?.focus()}}}}>
-   <div className="chat-heading"><MessageCircle size={23}/><strong>Concierge Ca’ Lumina</strong><button className="icon-button" onClick={close} aria-label="Chiudi concierge"><Minus size={21}/></button></div>
+  {open&&<section ref={panel} id="chat-panel" className="chat-panel" role="dialog" aria-label="Assistente Ca’ Lumina" onKeyDown={e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const focus=[...panel.current.querySelectorAll('button:not(:disabled),a,input:not(:disabled)')];if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===focus.at(-1)){e.preventDefault();focus[0]?.focus()}}}}>
+   <div className="chat-heading"><MessageCircle size={23}/><strong>Assistente Ca’ Lumina</strong><button className="icon-button" onClick={close} aria-label="Chiudi assistente"><Minus size={21}/></button></div>
    <div className="chat-messages" role="log" aria-live="polite" aria-busy={busy}>
     {messages.map((message,index)=><div key={index} className={'chat-message '+message.role}>
      <p>{message.text}</p>
@@ -58,8 +58,8 @@ export function Chatbot(){
     {busy&&<div className="chat-message assistant chat-loading"><span/><span/><span/><em>Sto cercando nel catalogo…</em></div>}
     <span ref={bottom}/>
    </div>
-   <form className="chat-input" onSubmit={e=>{e.preventDefault();send(input)}}><input ref={inputRef} value={input} onChange={e=>setInput(e.target.value)} maxLength={500} disabled={busy} placeholder={busy?'Attendi la risposta…':'Scrivi un messaggio…'} aria-label="Messaggio al concierge"/><button className="icon-button" aria-label="Invia messaggio" disabled={busy||!input.trim()}><Send size={19}/></button></form>
-   <small className="chat-caption">{busy?'Il concierge sta rispondendo…':lastAnswer?.source==='gemini'?'Concierge AI attivo · non inserire dati personali':'Risposta locale di riserva · non inserire dati personali'}</small>
+   <form className="chat-input" onSubmit={e=>{e.preventDefault();send(input)}}><input ref={inputRef} value={input} onChange={e=>setInput(e.target.value)} maxLength={500} disabled={busy} placeholder={busy?'Attendi la risposta…':'Scrivi un messaggio…'} aria-label="Messaggio all’assistente"/><button className="icon-button" aria-label="Invia messaggio" disabled={busy||!input.trim()}><Send size={19}/></button></form>
+   <small className="chat-caption">{busy?'L’assistente sta rispondendo…':lastAnswer?.source==='gemini'?'Assistente AI attivo · non inserire dati personali':'Risposta locale di riserva · non inserire dati personali'}</small>
   </section>}
  </>;
 }

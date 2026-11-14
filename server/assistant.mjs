@@ -19,7 +19,7 @@ const catalog=products.map(product=>({
  dimensioni:product.dimensions
 }));
 
-const systemInstruction=`Sei il concierge digitale di Ca’ Lumina. Rispondi sempre in italiano con un tono elegante, concreto e accogliente.
+const systemInstruction=`Sei l’assistente digitale di Ca’ Lumina. Rispondi sempre in italiano con un tono elegante, concreto e accogliente.
 
 REGOLE:
 - Usa esclusivamente il catalogo e le informazioni forniti qui sotto. Non inventare prodotti, prezzi, disponibilità, servizi o dettagli aziendali.
@@ -67,17 +67,17 @@ export function validateAssistantInput(body){
 
 function parseResponse(data){
  const text=data?.candidates?.[0]?.content?.parts?.map(part=>part.text||'').join('').trim();
- if(!text)throw new AppError(502,'Il concierge AI non ha restituito una risposta valida.');
- let parsed;try{parsed=JSON.parse(text)}catch{throw new AppError(502,'Il concierge AI non ha restituito una risposta valida.')}
+ if(!text)throw new AppError(502,'L’assistente AI non ha restituito una risposta valida.');
+ let parsed;try{parsed=JSON.parse(text)}catch{throw new AppError(502,'L’assistente AI non ha restituito una risposta valida.')}
  const answer=typeof parsed.answer==='string'?parsed.answer.trim().slice(0,1200):'';
- if(!answer)throw new AppError(502,'Il concierge AI non ha restituito una risposta valida.');
+ if(!answer)throw new AppError(502,'L’assistente AI non ha restituito una risposta valida.');
  const ids=[...new Set(Array.isArray(parsed.productIds)?parsed.productIds:[])].filter(id=>Object.hasOwn(productById,id)).slice(0,3);
  const suggestions=[...new Set(Array.isArray(parsed.suggestions)?parsed.suggestions:[])].filter(value=>typeof value==='string'&&value.trim()).map(value=>value.trim().slice(0,120)).slice(0,2);
  return {text:answer,products:ids,suggestions,source:'gemini'};
 }
 
 export async function askAssistant(body,{apiKey,fetchImpl=globalThis.fetch}={}){
- if(!apiKey)throw new AppError(503,'Il concierge AI non è ancora configurato.');
+ if(!apiKey)throw new AppError(503,'L’assistente AI non è ancora configurato.');
  const {message,history}=validateAssistantInput(body);
  const contents=[...history.map(item=>({role:item.role==='assistant'?'model':'user',parts:[{text:item.content}]})),{role:'user',parts:[{text:message}]}];
  let response;
@@ -92,11 +92,11 @@ export async function askAssistant(body,{apiKey,fetchImpl=globalThis.fetch}={}){
    }),
    signal:AbortSignal.timeout(15000)
   });
- }catch{throw new AppError(502,'Il concierge AI non è raggiungibile in questo momento.')}
- let data;try{data=await response.json()}catch{throw new AppError(502,'Il concierge AI non è raggiungibile in questo momento.')}
+ }catch{throw new AppError(502,'L’assistente AI non è raggiungibile in questo momento.')}
+ let data;try{data=await response.json()}catch{throw new AppError(502,'L’assistente AI non è raggiungibile in questo momento.')}
  if(!response.ok){
-  if(response.status===429)throw new AppError(503,'Il concierge AI ha raggiunto temporaneamente il limite gratuito.');
-  throw new AppError(502,'Il concierge AI non è disponibile in questo momento.');
+  if(response.status===429)throw new AppError(503,'L’assistente AI ha raggiunto temporaneamente il limite gratuito.');
+  throw new AppError(502,'L’assistente AI non è disponibile in questo momento.');
  }
  return parseResponse(data);
 }
