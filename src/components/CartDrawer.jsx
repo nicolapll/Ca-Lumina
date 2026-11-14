@@ -1,0 +1,90 @@
+import {useEffect,useRef} from 'react';
+import {Link,useLocation} from 'react-router-dom';
+import {X,Check,ArrowRight,ShoppingBag} from 'lucide-react';
+import {useStore} from '../store.jsx';
+import {productById,money} from '../data/catalog.js';
+import {Quantity} from './UI.jsx';
+
+// Pannello che scorre da destra dopo "Aggiungi al carrello": riepilogo rapido senza lasciare la pagina.
+export function CartDrawer(){
+ const{cart,total,count,change,drawer,closeDrawer}=useStore();
+ const{open,added}=drawer;
+ const panel=useRef(),closeButton=useRef(),returnFocus=useRef(null);
+ const location=useLocation();
+
+ // Chiude cambiando pagina (es. "Procedi al checkout").
+ useEffect(()=>{closeDrawer()},[location.pathname,closeDrawer]);
+
+ useEffect(()=>{
+  if(!open)return;
+  returnFocus.current=document.activeElement;
+  const previous=document.body.style.overflow;document.body.style.overflow='hidden';
+  const id=requestAnimationFrame(()=>closeButton.current?.focus());
+  const onKey=e=>{
+   if(e.key==='Escape'){closeDrawer();return}
+   if(e.key!=='Tab'||!panel.current)return;
+   // Il focus resta dentro il pannello finché è aperto.
+   const items=[...panel.current.querySelectorAll('a[href],button:not([disabled])')];
+   if(!items.length)return;
+   const first=items[0],last=items[items.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  };
+  document.addEventListener('keydown',onKey);
+  return()=>{cancelAnimationFrame(id);document.body.style.overflow=previous;document.removeEventListener('keydown',onKey);returnFocus.current?.focus?.({preventScroll:true})};
+ },[open,closeDrawer]);
+
+ const highlight=added&&productById[added.id];
+ return <div className={'cart-drawer'+(open?' is-open':'')} inert={!open} aria-hidden={!open}>
+  <div className="cart-drawer-backdrop" onClick={closeDrawer}/>
+  <aside ref={panel} className="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+   <header className="cart-drawer-head">
+    <h2 id="cart-drawer-title">{highlight?<><Check size={18} aria-hidden="true"/>Aggiunto al carrello</>:'Il tuo carrello'}</h2>
+    <button ref={closeButton} className="icon-button" aria-label="Chiudi carrello" onClick={closeDrawer}><X size={20}/></button>
+   </header>
+
+   {highlight&&<div className="cart-drawer-added" role="status">
+    <img src={highlight.image} alt=""/>
+    <div>
+     <p className="eyebrow">Collezione {highlight.collection}</p>
+     <p className="cart-drawer-added-name">{highlight.name}</p>
+     <p className="cart-drawer-added-meta">{added.quantity>1?added.quantity+' esemplari · ':''}{money(highlight.price*added.quantity)}</p>
+    </div>
+   </div>}
+
+   {cart.length?<>
+    <p className="cart-drawer-count">{count===1?'1 creazione':count+' creazioni'} nel carrello</p>
+    <ul className="cart-drawer-items">
+     {cart.map(item=>{const p=productById[item.id];return <li key={p.id}>
+      <Link to={'/prodotto/'+p.id} className="cart-drawer-thumb" tabIndex="-1" aria-hidden="true"><img src={p.image} alt=""/></Link>
+      <div className="cart-drawer-info">
+       <Link to={'/prodotto/'+p.id} className="cart-drawer-name">{p.name}</Link>
+       <span className="cart-drawer-unit">{money(p.price)}</span>
+       <div className="cart-drawer-controls">
+        <Quantity label={'quantità di '+p.name} value={item.quantity} onChange={n=>change(p.id,n)}/>
+        <button className="cart-drawer-remove" onClick={()=>change(p.id,0)} aria-label={'Rimuovi '+p.name}>Rimuovi</button>
+       </div>
+      </div>
+      <strong className="cart-drawer-line">{money(p.price*item.quantity)}</strong>
+     </li>})}
+    </ul>
+    <footer className="cart-drawer-foot">
+     <dl>
+      <div><dt>Subtotale</dt><dd>{money(total)}</dd></div>
+      <div><dt>Spedizione test</dt><dd>Gratuita</dd></div>
+     </dl>
+     <Link to="/checkout" className="button">Procedi al checkout<ArrowRight size={17}/></Link>
+     <div className="cart-drawer-secondary">
+      <Link to="/carrello" className="text-link">Vedi il carrello</Link>
+      <button className="text-link" onClick={closeDrawer}>Continua gli acquisti</button>
+     </div>
+     <p className="cart-drawer-note">Solo pagamenti di prova con Stripe. Nessun addebito reale.</p>
+    </footer>
+   </>:<div className="cart-drawer-empty">
+    <ShoppingBag size={28} aria-hidden="true"/>
+    <p>Il tuo carrello è ancora vuoto.</p>
+    <Link to="/shop" className="button">Esplora lo shop<ArrowRight size={17}/></Link>
+   </div>}
+  </aside>
+ </div>;
+}
