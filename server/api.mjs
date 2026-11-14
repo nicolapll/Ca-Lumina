@@ -1,5 +1,6 @@
 import {AppError,normalizeItems,validEmail,validUUID,validateContact} from './validation.mjs';
 import {digest,signSession,verifySession,readCookie} from './security.mjs';
+import {askAssistant} from './assistant.mjs';
 const COOKIE='calumina_owner';
 export function createApi({env=process.env,fetchImpl=globalThis.fetch}={}){
  const localLimits=new Map();
@@ -46,7 +47,10 @@ export function createApi({env=process.env,fetchImpl=globalThis.fetch}={}){
  const data=validateContact(body);if(body.website)throw new AppError(400,'Invio non accettato.');if(!validUUID(body.requestId))throw new AppError(400,'Ricarica la pagina prima di inviare.');if(!env.RESEND_API_KEY||!env.CONTACT_FROM||!env.CONTACT_TO)throw new AppError(503,'Il servizio di contatto non è ancora attivo. Il messaggio non è stato inviato.');await limit(request,'contact',5);
  let res;try{res=await fetchImpl('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'calumina-'+digest(body.requestId+'|'+JSON.stringify(data))},body:JSON.stringify({from:env.CONTACT_FROM,to:[env.CONTACT_TO],reply_to:data.email,subject:'Richiesta dal sito Ca’ Lumina',text:`Nome: ${data.name}\nEmail: ${data.email}\n\n${data.message||'(Nessun messaggio aggiuntivo)'}`}),signal:AbortSignal.timeout(12000)})}catch{throw new AppError(502,'Il recapito non è stato confermato. Riprova: l’invio duplicato verrà evitato.')}const response=await res.json();if(!res.ok||!response.id)throw new AppError(502,'Il servizio non ha accettato il messaggio. Riprova più tardi.');return json({accepted:true});
  }
- if(['/api/checkout','/api/contact','/api/order'].includes(path))throw new AppError(405,'Metodo non consentito.');throw new AppError(404,'Servizio non trovato.');
+ if(path==='/api/assistant'&&request.method==='POST'){
+ await limit(request,'assistant',40);return json(await askAssistant(body,{apiKey:env.GEMINI_API_KEY,fetchImpl}));
+ }
+ if(['/api/checkout','/api/contact','/api/order','/api/assistant'].includes(path))throw new AppError(405,'Metodo non consentito.');throw new AppError(404,'Servizio non trovato.');
  }catch(error){return json({error:error instanceof AppError?error.message:'Il servizio non è al momento disponibile. Riprova più tardi.',...(error.fields?{fields:error.fields}:{})},error.status||500)}
  }
 }
