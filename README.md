@@ -4,13 +4,13 @@ Sito dimostrativo JEVE, sviluppato in React + Vite con API Node.js. Direzione vi
 
 Ca’ Lumina è una maison di fantasia della consegna: immagini generate e catalogo immaginario sono intenzionali. Non occorrono fotografie o recapiti di un’azienda reale.
 
-## Stato della consegna — 13 novembre 2026
+## Stato della consegna — 14 novembre 2026
 
-Il codice delle pagine e delle funzionalità è implementato. Catalogo, ricerca, filtri, preferiti, galleria, carrello persistente e chatbot funzionano senza credenziali esterne. Checkout Stripe test e form Resend sono implementati sul server: per usarli occorre configurare le variabili sotto. In loro assenza viene mostrato un errore esplicito, senza false conferme.
+Il codice delle pagine e delle funzionalità è implementato. Catalogo, ricerca, filtri, preferiti, galleria e carrello persistente funzionano senza credenziali esterne. Il concierge usa Gemini quando è configurato e passa automaticamente a risposte locali quando non lo è. Checkout Stripe test e form Resend sono implementati sul server: per usarli occorre configurare le variabili sotto. In loro assenza viene mostrato un errore esplicito, senza false conferme.
 
-Non sono stati eseguiti un pagamento reale nel sandbox Stripe, un recapito email reale o un deploy Vercel. Non è stato creato un repository GitHub. Il progetto non è stato aperto in Google Antigravity: è pronto per essere importato. Google Doc e presentazione sono forniti come contenuti Markdown da trasferire e completare con i contributi effettivi del gruppo.
+Il repository GitHub è presente; credenziali private e verifiche dei servizi esterni restano separate dal codice. Il progetto non è stato aperto in Google Antigravity. Google Doc e presentazione sono forniti come contenuti Markdown da trasferire e completare con i contributi effettivi del gruppo.
 
-18 test automatici superati e build riuscita. Le pagine principali sono state ricontrollate anche nel browser: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`.
+22 test automatici superati e build riuscita. Le pagine principali sono state ricontrollate anche nel browser: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`.
 
 ## Avvio sul tuo PC Windows
 
@@ -43,6 +43,7 @@ Copia `.env.example` in `.env.local`, compila i valori privati e riavvia il serv
 | `SITE_URL` | Origine esatta senza slash finale, in locale `http://localhost:3000`; su Vercel dominio HTTPS del deploy |
 | `SESSION_SECRET` | Segreto casuale di almeno 32 caratteri, stabile fra i deploy |
 | `STRIPE_SECRET_KEY` | Solo chiave sandbox `sk_test_...`; chiavi live rifiutate |
+| `GEMINI_API_KEY` | Chiave privata creata in Google AI Studio per il concierge; non usare il prefisso `VITE_` |
 | `RESEND_API_KEY` | Chiave privata del servizio di recapito |
 | `CONTACT_FROM` | Mittente verificato su Resend |
 | `CONTACT_TO` | Indirizzo del gruppo autorizzato a ricevere i messaggi di prova |
@@ -71,6 +72,12 @@ Non ci sono webhook, gestione magazzino, evasione ordini o database clienti: le 
 
 Nome ed email sono obbligatori; messaggio facoltativo. Validazione nel browser e sul server, honeypot, limite richieste e idempotenza. La conferma compare solo dopo l’accettazione da parte di Resend, che non equivale a una garanzia di consegna nella casella. Verificare ricezione e cartella spam del destinatario con un invio autorizzato dopo la configurazione.
 
+### Concierge AI
+
+Il browser invia soltanto il messaggio e gli ultimi otto passaggi della conversazione alla rotta protetta `/api/assistant`. La chiave Gemini resta sul server. Il modello riceve il catalogo autorevole, non può proporre ID inesistenti e restituisce al massimo tre schede prodotto; il server filtra comunque il risultato prima di mostrarlo.
+
+Senza `GEMINI_API_KEY`, in caso di limite gratuito o di errore del provider, la chat continua con risposte locali su budget, collezioni, colori, prodotti e informazioni del progetto. Non inserire dati personali nella chat. Dopo aver aggiunto la variabile su Vercel occorre creare un nuovo deployment perché venga applicata.
+
 ## Pagine
 
 `/`, `/collezioni`, `/shop`, `/prodotto/ondina` (e altri nove prodotti), `/chi-siamo`, `/contatti`, `/preferiti`, `/carrello`, `/checkout`, `/conferma`, `/informazioni`, stato pagina/prodotto non trovato.
@@ -86,7 +93,7 @@ Nome ed email sono obbligatori; messaggio facoltativo. Validazione nel browser e
 - `src/pages` e `src/components`: pagine e controlli condivisi.
 - `server`: API, validazione, cookie e server locale.
 - `api`: adattatori serverless per Vercel.
-- `tests/core.test.mjs` e `tests/journey.test.mjs`: 18 controlli con provider simulati, catalogo e FAQ.
+- `tests/core.test.mjs` e `tests/journey.test.mjs`: 22 controlli con provider simulati, catalogo, concierge e FAQ.
 
 ## GitHub e Vercel
 
@@ -96,7 +103,7 @@ Importa quel repository in Vercel. Root directory: cartella che contiene `packag
 
 Queste istruzioni non costituiscono un deploy eseguito. Dopo la pubblicazione occorre verificare cookie, redirect, Stripe, email e rate limiting sull’ambiente reale. Per le anteprime social imposta `og:image` in `index.html` con l’URL assoluto dell’asset sul dominio definitivo e verifica l’anteprima nel servizio destinatario.
 
-Riferimenti ufficiali: [Vite su Vercel](https://vercel.com/docs/frameworks/frontend/vite), [deploy Vite](https://vite.dev/guide/static-deploy), [Stripe Checkout](https://docs.stripe.com/payments/checkout), [Stripe testing](https://docs.stripe.com/testing), [Resend](https://resend.com/docs/api-reference/emails/send-email).
+Riferimenti ufficiali: [Vite su Vercel](https://vercel.com/docs/frameworks/frontend/vite), [deploy Vite](https://vite.dev/guide/static-deploy), [Gemini API](https://ai.google.dev/gemini-api/docs), [variabili Vercel](https://vercel.com/docs/environment-variables), [Stripe Checkout](https://docs.stripe.com/payments/checkout), [Stripe testing](https://docs.stripe.com/testing), [Resend](https://resend.com/docs/api-reference/emails/send-email).
 
 ## Materiali di consegna
 
