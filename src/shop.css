@@ -128,6 +128,29 @@
  .product-card:hover .product-image img{transform:none}
 }
 
+/* Le azioni del carrello restano comode anche su tablet e telefoni stretti. */
+.cart-drawer-controls .quantity{height:42px}
+.cart-drawer-controls .quantity button{width:40px;height:40px}
+.cart-drawer-remove{min-height:40px}
+
+@media(max-width:900px) and (min-width:601px){
+ .cart-row{grid-template-columns:80px minmax(0,1fr) 40px}
+ .cart-row .quantity{height:44px}
+ .cart-row .quantity button{width:40px;height:42px}
+ .cart-row>.icon-button{width:40px;height:44px}
+}
+
+@media(max-width:600px){
+ .cart-row{grid-template-columns:76px minmax(0,1fr) 40px}
+ .cart-row .quantity{height:44px}
+ .cart-row .quantity button{width:40px;height:42px}
+ .cart-row>.icon-button{width:40px;height:44px}
+}
+
+@media(max-width:370px){
+ .cart-row{grid-template-columns:62px minmax(0,1fr) 40px}
+}
+
 /* ---------- Shop editoriale ---------- */
 .shop-v2{padding-top:32px;padding-bottom:96px}
 .shop-v2 .breadcrumb{margin-bottom:34px}
@@ -181,3 +204,8 @@
  .shop-v2 .catalog{width:100%}.shop-v2 .catalog-toolbar{align-items:flex-end}.shop-v2 .catalog-toolbar label{display:grid;gap:3px;text-align:right}.shop-v2 .catalog-search input{font-size:15px!important}.shop-v2 .products-grid.three{gap:28px 12px}.shop-v2 .product-image{aspect-ratio:.9;margin-bottom:11px}.shop-v2 .product-name{font-size:17px}.shop-v2 .product-card-collection{font-size:8px;letter-spacing:.13em}.shop-v2 .quick-add{left:auto;right:8px;bottom:8px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%}.shop-v2 .quick-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .active-filters{margin-bottom:20px}.shop-empty{min-height:420px;padding:45px 20px}.shop-empty h2{font-size:34px}
 }
+
+/* Il campione resta minuto, ma l'area cliccabile rispetta l'uso touch. */
+.shop-v2 .swatches{gap:4px}
+.shop-v2 .swatches button{width:40px;height:40px}
+@media(max-width:600px){.shop-v2 .quick-add{width:42px;height:42px}}

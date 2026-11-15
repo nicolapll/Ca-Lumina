@@ -1,128 +1,141 @@
-/* Tablet */
-@media (max-width: 900px) {
-  .contatti-hero,
-  .contatti-atelier,
-  .contatti-form-section {
-    grid-template-columns: 1fr;
+@media (max-width: 1050px) {
+  .contatti-opening {
+    grid-template-columns: minmax(0, 0.8fr) minmax(470px, 1.2fr);
+    gap: 48px;
   }
 
-  .contatti-hero {
-    margin-bottom: 56px;
+  .contatti-intro h1 {
+    font-size: clamp(50px, 6vw, 68px);
   }
 
-  .contatti-hero-img,
-  .contatti-atelier-img,
-  .contatti-process-img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .contatti-hero-figure {
-    order: 2;
-  }
-
-  .contatti-section-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .contatti-section-head > p {
-    text-align: left;
-  }
-
-  .contatti-help-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .contatti-help-card:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .contatti-help-card:last-child .contatti-help-img,
-  .contatti-aside-img {
-    aspect-ratio: 16 / 9;
-  }
-
-  .contatti-process-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .contatti-process-figure {
-    position: static;
+  .contatti-process li {
+    padding-left: 22px;
+    padding-right: 22px;
   }
 }
 
-/* Telefono */
-@media (max-width: 600px) {
-  .contatti-hero {
-    margin-top: 16px;
-    gap: 28px;
-  }
-
-  .contatti-hero-copy h1 {
-    font-size: 38px;
-  }
-
-  .contatti-hero-actions,
-  .contatti-final-actions {
-    flex-direction: column;
-  }
-
-  .contatti-hero-actions .button,
-  .contatti-final-actions .button {
-    width: 100%;
-    min-height: 48px;
-  }
-
-  .contatti-help-grid,
-  .contatti-inspire-grid {
+@media (max-width: 900px) {
+  .contatti-opening {
     grid-template-columns: 1fr;
+    padding-top: 62px;
   }
 
-  .contatti-help-card:last-child {
-    grid-column: auto;
-  }
-
-  .contatti-help-card:last-child .contatti-help-img {
-    aspect-ratio: 4 / 5;
-  }
-
-  .contatti-process {
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-
-  .contatti-step {
-    gap: 16px;
-  }
-
-  .contatti-step-num {
-    min-width: 32px;
-    font-size: 24px;
+  .contatti-intro {
+    max-width: 720px;
   }
 
   .contatti-form-panel {
-    padding: 22px 18px;
+    min-height: 0;
   }
 
-  .contatti-page .contatti-submit {
-    width: 100%;
+  .contatti-process ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
   }
 
-  .contatti-final-actions {
-    gap: 16px;
+  .contatti-process li {
+    padding: 40px 32px 48px 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .contatti-process li:nth-child(even) {
+    padding-left: 32px;
+    padding-right: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .contatti-transparency > div {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .contatti-transparency-copy {
+    padding: 32px 0 0;
+    border-top: 1px solid #817a70;
+    border-left: 0;
+  }
+
+  .contatti-final {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contatti-page [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+@media (max-width: 600px) {
+  .contatti-opening {
+    padding-top: 52px;
+    padding-bottom: 76px;
+    gap: 48px;
   }
 
-  .contatti-frame img {
-    transition: none;
+  .contatti-intro h1 {
+    max-width: 340px;
+    font-size: 44px;
+  }
+
+  .contatti-intro-rule {
+    width: 62px;
+    margin: 28px 0;
+  }
+
+  .contatti-intro > p {
+    font-size: 14px;
+    margin-bottom: 34px;
+  }
+
+  .contatti-assistant-link {
+    width: 100%;
+  }
+
+  .contatti-form-panel {
+    margin: 0 calc(-1 * var(--space));
+    padding: 36px var(--space);
+  }
+
+  .contatti-form-heading h2 {
+    font-size: 22px;
+  }
+
+  .contatti-process {
+    padding-bottom: 76px;
+  }
+
+  .contatti-process ol {
+    grid-template-columns: 1fr;
+  }
+
+  .contatti-process li,
+  .contatti-process li:nth-child(even) {
+    padding: 30px 0 36px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .contatti-process li > span {
+    font-size: 42px;
+    margin-bottom: 16px;
+  }
+
+  .contatti-process h3 {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .contatti-transparency h2 {
+    font-size: 38px;
+  }
+
+  .contatti-transparency-copy > div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contatti-final h2 {
+    font-size: 39px;
+  }
+
+  .contatti-final .button {
+    width: 100%;
   }
 }
