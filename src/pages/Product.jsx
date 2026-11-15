@@ -22,35 +22,40 @@ function ProductDetails({product:p}){
   <Breadcrumb items={[{label:'Shop',to:'/shop'},{label:p.category,to:'/shop?categoria='+encodeURIComponent(p.category)},{label:p.name}]}/>
   <div className="product-layout">
    <div className="gallery">
-    <div className="gallery-main">
-     <Photo key={p.image} eager src={p.image} alt={p.name+(detail?' — ingrandimento della stessa immagine illustrativa':' — vista completa, immagine illustrativa')} className={detail?'detail':''} width="900" height="900"/>
-     <button ref={zoomButton} className="zoom-button icon-button" aria-label="Ingrandisci immagine" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><Maximize2 size={20}/></button>
-    </div>
-    <div className="gallery-controls" role="group" aria-label="Vista della creazione">
-     <button className={!detail?'selected':''} aria-pressed={!detail} onClick={()=>setDetail(false)}>Vista completa</button>
-     <button className={detail?'selected':''} aria-pressed={detail} onClick={()=>setDetail(true)}>Dettaglio ingrandito</button>
+    <div className="gallery-stage">
+     <div className="gallery-thumbnails" role="group" aria-label="Vista della creazione">
+      <button className={!detail?'selected':''} aria-pressed={!detail} onClick={()=>setDetail(false)}><span><Photo src={p.image} alt="" width="120" height="120"/></span><small>Intera</small></button>
+      <button className={detail?'selected':''} aria-pressed={detail} onClick={()=>setDetail(true)}><span><Photo src={p.image} alt="" className="detail" width="120" height="120"/></span><small>Dettaglio</small></button>
+     </div>
+     <div className="gallery-main">
+      <Photo key={p.image} eager src={p.image} alt={p.name+(detail?' — ingrandimento della stessa immagine illustrativa':' — vista completa, immagine illustrativa')} className={detail?'detail':''} width="900" height="900"/>
+      <span className="gallery-counter" aria-hidden="true">{detail?'02':'01'} / 02</span>
+      <button ref={zoomButton} className="zoom-button icon-button" aria-label="Ingrandisci immagine" aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><Maximize2 size={20}/></button>
+     </div>
     </div>
     <p className="product-image-note" aria-live="polite">{detail?'Ritaglio ingrandito della stessa immagine illustrativa.':'Immagine illustrativa generata per il catalogo dimostrativo.'}</p>
    </div>
    <div className="product-info">
-    <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}>COLLEZIONE {p.collection.toUpperCase()}</Link>
+    <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}><span>Collezione</span>{p.collection}</Link>
     <h1>{p.name}</h1>
-    <p className="product-description">{p.description}</p>
-    <p className="product-price">{money(p.price)}<span>Prezzo unitario</span></p>
-    <dl className="product-specifications">
-     <div><dt>Materiale</dt><dd>{p.material}</dd></div>
-     <div><dt>Colore</dt><dd>{p.color}</dd></div>
-     <div><dt>Dimensioni</dt><dd>{p.dimensions}</dd></div>
-    </dl>
     <div className="product-purchase">
-     <div className="purchase-quantity"><span>Quantità</span><Quantity value={quantity} onChange={setQuantity}/></div>
-     {quantity>1&&<p className="purchase-total" role="status">Totale per {quantity} creazioni <strong>{money(p.price*quantity)}</strong></p>}
-     <div className="buy-row">
-      <button className="button" onClick={()=>add(p.id,quantity)}>Aggiungi al carrello<ArrowRight size={18}/></button>
-      <button className="icon-button wish-button" aria-label={saved?'Rimuovi prodotto dai preferiti':'Salva prodotto nei preferiti'} aria-pressed={saved} onClick={()=>favorite(p.id)}><Heart size={20} fill={saved?'currentColor':'none'}/></button>
+     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo unitario</span></p><span className="purchase-caption">Acquisto esclusivamente test</span></div>
+     <div className="purchase-actions">
+      <div className="purchase-quantity"><span>Quantità</span><Quantity value={quantity} onChange={setQuantity}/></div>
+      <div className="buy-row">
+       <button className="button" onClick={()=>add(p.id,quantity)}>Aggiungi al carrello<ArrowRight size={18}/></button>
+       <button className="icon-button wish-button" aria-label={saved?'Rimuovi prodotto dai preferiti':'Salva prodotto nei preferiti'} aria-pressed={saved} onClick={()=>favorite(p.id)}><Heart size={20} fill={saved?'currentColor':'none'}/></button>
+      </div>
      </div>
+     {quantity>1&&<p className="purchase-total" role="status">Totale per {quantity} creazioni <strong>{money(p.price*quantity)}</strong></p>}
      <DemoNote/>
     </div>
+    <p className="product-description">{p.description}</p>
+    <dl className="product-specifications">
+     <div><dt><span>01</span>Materiale</dt><dd>{p.material}</dd></div>
+     <div><dt><span>02</span>Colore</dt><dd>{p.color}</dd></div>
+     <div><dt><span>03</span>Dimensioni</dt><dd>{p.dimensions}</dd></div>
+    </dl>
     <div className="product-disclosures">
      <details><summary>Informazioni sulla creazione</summary><p>Questa creazione fa parte del catalogo immaginario Ca’ Lumina. Materiali, misure e prezzo sono stati definiti per il progetto accademico. L’immagine illustrativa è generata.</p></details>
      <details><summary>Spedizioni e resi</summary><p>{info.shipping}</p><p>{info.returns}</p></details>

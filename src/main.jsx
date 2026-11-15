@@ -12,4 +12,5 @@ import './collections.css';
 import './about.css';
 import './product.css';
 import './shop.css';
+import './contact.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
