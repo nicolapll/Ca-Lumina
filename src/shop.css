@@ -10,6 +10,10 @@
 .cart-drawer.is-open .cart-drawer-backdrop{opacity:1}
 .cart-drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);display:flex;flex-direction:column;box-shadow:-18px 0 48px rgba(52,32,15,.14);transform:translateX(102%);transition:transform .55s cubic-bezier(.22,1,.36,1);overflow:hidden}
 .cart-drawer.is-open .cart-drawer-panel{transform:none}
+/* Da chiuso il pannello è invisibile: girando il telefono o cambiando larghezza
+   non si vede scorrere. "visibility" cambia solo a fine animazione di chiusura. */
+.cart-drawer:not(.is-open) .cart-drawer-panel{visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s}
+.cart-drawer.is-open .cart-drawer-panel{visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s}
 .cart-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;border-bottom:1px solid var(--line)}
 .cart-drawer-head h2{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.02em}
 .cart-drawer-head h2 svg{color:var(--copper);border:1px solid var(--copper);border-radius:50%;padding:3px;width:24px;height:24px}
@@ -119,6 +123,7 @@
 
 @media(prefers-reduced-motion:reduce){
  .cart-drawer-panel,.cart-drawer-backdrop,.quick-add,.product-image img{transition:none}
+ .cart-drawer:not(.is-open) .cart-drawer-panel,.cart-drawer.is-open .cart-drawer-panel{transition:none}
  .cart-drawer-added,.confirmed>svg{animation:none}
  .product-card:hover .product-image img{transform:none}
 }
