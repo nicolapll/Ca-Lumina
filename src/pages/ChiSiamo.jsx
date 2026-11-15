@@ -45,25 +45,25 @@ function useReveal(scope) {
 
 const timeline = [
   {
-    period: '1920s',
+    period: 'Anni Venti',
     image: '/assets/ondina.webp',
     imageAlt: 'Vaso ambrato, collezione Classica — immagine illustrativa',
     text: 'L’atelier nasce sull’isola, in uno spazio piccolo affacciato sul canale. I primi pezzi escono dalla fornace come esperimenti: forme semplici, superfici irregolari, luce che entra e si spezza in modi imprevisti.',
   },
   {
-    period: '1950s',
+    period: 'Anni Cinquanta',
     image: '/assets/canaletto.webp',
     imageAlt: 'Vaso Canaletto con filamenti rossi e ambrati — immagine illustrativa',
     text: 'Il dopoguerra porta nuove materie prime e nuovi occhi. I maestri vetrai cominciano a dialogare con il disegno industriale, senza abbandonare il gesto manuale. La tavolozza si allarga: ambra, blu profondo, verde acqua.',
   },
   {
-    period: '1980s',
+    period: 'Anni Ottanta',
     image: '/assets/millefiori.webp',
     imageAlt: 'Vaso Millefiori con motivi multicolore — immagine illustrativa',
     text: 'L’atelier diventa una piccola maison. Si consolida il metodo: ogni pezzo nasce da un disegno condiviso tra chi progetta e chi lavora il vetro. Nulla viene prodotto in serie; ogni oggetto rimane una variazione sul tema.',
   },
   {
-    period: '2000s',
+    period: 'Anni Duemila',
     image: '/assets/soffio.webp',
     imageAlt: 'Scultura Soffio in vetro trasparente e blu — immagine illustrativa',
     text: 'Il dialogo con designer esterni porta forme più essenziali. Il catalogo si riduce, la ricerca si approfondisce. Ca’ Lumina sceglie di fare poche cose, con cura: vasi, coppe, sculture, lampade.',
@@ -106,18 +106,6 @@ const process = [
 
 /* ─── Componenti locali ──────────────────────────────────────────────────── */
 
-/* Scrive i decenni come "1920s": la "s" è sempre minuscola. */
-function Decade({ value }) {
-  const m = /^(\d+)s$/.exec(value);
-  if (!m) return value;
-  return (
-    <>
-      {m[1]}
-      <span className="chisiamo-decade-s">s</span>
-    </>
-  );
-}
-
 function TimelineItem({ period, text, image, imageAlt, index }) {
   const isEven = index % 2 === 0;
   return (
@@ -136,7 +124,7 @@ function TimelineItem({ period, text, image, imageAlt, index }) {
         <span className="chisiamo-tl-dot" />
       </div>
       <div className="chisiamo-tl-body">
-        <p className="chisiamo-tl-period"><Decade value={period} /></p>
+        <p className="chisiamo-tl-period">{period}</p>
         <p>{text}</p>
       </div>
     </div>
@@ -157,7 +145,7 @@ function ProcessStep({ step, label, text }) {
 
 /* ─── Componente principale ──────────────────────────────────────────────── */
 
-export function About() {
+export function ChiSiamo() {
   useStickyHeader();
   useReveal('.chisiamo-page');
 
@@ -171,7 +159,7 @@ export function About() {
           <p className="eyebrow">LA NOSTRA STORIA</p>
           <h1 className="chisiamo-hero-title">
             La luce prende forma.<br />
-            A Murano, dai 1920<span className="chisiamo-decade-s">s</span>.
+            A Murano, dagli anni Venti.
           </h1>
           <p className="chisiamo-hero-lead">
             Fondata negli Anni Venti, Vetreria Ca’ Lumina è una maison di vetro

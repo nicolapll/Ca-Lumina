@@ -1,0 +1,128 @@
+/* Tablet */
+@media (max-width: 900px) {
+  .contatti-hero,
+  .contatti-atelier,
+  .contatti-form-section {
+    grid-template-columns: 1fr;
+  }
+
+  .contatti-hero {
+    margin-bottom: 56px;
+  }
+
+  .contatti-hero-img,
+  .contatti-atelier-img,
+  .contatti-process-img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .contatti-hero-figure {
+    order: 2;
+  }
+
+  .contatti-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .contatti-section-head > p {
+    text-align: left;
+  }
+
+  .contatti-help-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contatti-help-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .contatti-help-card:last-child .contatti-help-img,
+  .contatti-aside-img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .contatti-process-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contatti-process-figure {
+    position: static;
+  }
+}
+
+/* Telefono */
+@media (max-width: 600px) {
+  .contatti-hero {
+    margin-top: 16px;
+    gap: 28px;
+  }
+
+  .contatti-hero-copy h1 {
+    font-size: 38px;
+  }
+
+  .contatti-hero-actions,
+  .contatti-final-actions {
+    flex-direction: column;
+  }
+
+  .contatti-hero-actions .button,
+  .contatti-final-actions .button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .contatti-help-grid,
+  .contatti-inspire-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contatti-help-card:last-child {
+    grid-column: auto;
+  }
+
+  .contatti-help-card:last-child .contatti-help-img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .contatti-process {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .contatti-step {
+    gap: 16px;
+  }
+
+  .contatti-step-num {
+    min-width: 32px;
+    font-size: 24px;
+  }
+
+  .contatti-form-panel {
+    padding: 22px 18px;
+  }
+
+  .contatti-page .contatti-submit {
+    width: 100%;
+  }
+
+  .contatti-final-actions {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contatti-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .contatti-frame img {
+    transition: none;
+  }
+}
