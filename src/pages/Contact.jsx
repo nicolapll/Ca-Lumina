@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ContactForm } from '../components/ContactForm.jsx';
 import {
-  ContactAtelier,
-  ContactHelp,
-  ContactHero,
-  ContactInspiration,
+  ContactFinal,
+  ContactIntro,
   ContactProcess,
+  ContactTransparency,
 } from '../components/ContactSections.jsx';
-import { Breadcrumb } from '../components/UI.jsx';
 import { EMPTY_CONTACT } from '../data/contact.js';
 import { request } from '../utils.js';
 import '../contatti.css';
@@ -50,6 +48,11 @@ export function Contact() {
   const requestId = useRef(crypto.randomUUID());
 
   useReveal('.contatti-page');
+
+  useEffect(() => {
+    document.body.classList.add('contact-page-active');
+    return () => document.body.classList.remove('contact-page-active');
+  }, []);
 
   const renewRequest = () => {
     requestId.current = crypto.randomUUID();
@@ -114,23 +117,23 @@ export function Contact() {
   }
 
   return (
-    <div className="container page contatti-page">
-      <Breadcrumb items={[{ label: 'Contatti' }]} />
-      <ContactHero />
-      <ContactAtelier />
-      <ContactHelp />
+    <div className="contatti-page">
+      <section className="contatti-opening" aria-label="Contatti Ca’ Lumina">
+        <ContactIntro />
+        <ContactForm
+          data={data}
+          errors={errors}
+          state={state}
+          error={error}
+          onChange={change}
+          onTopicChange={changeTopic}
+          onSubmit={submit}
+          onReset={reset}
+        />
+      </section>
       <ContactProcess />
-      <ContactForm
-        data={data}
-        errors={errors}
-        state={state}
-        error={error}
-        onChange={change}
-        onTopicChange={changeTopic}
-        onSubmit={submit}
-        onReset={reset}
-      />
-      <ContactInspiration />
+      <ContactTransparency />
+      <ContactFinal />
     </div>
   );
 }

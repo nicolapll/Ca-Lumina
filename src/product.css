@@ -40,7 +40,7 @@
 .purchase-total{display:flex;justify-content:space-between;gap:20px;font-size:var(--text-control);margin:16px 0 0}
 .purchase-total strong{font-weight:500;white-space:nowrap}
 .product-editorial .buy-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;margin:0}
-.product-editorial .buy-row>.button{min-height:50px;border-radius:0;font-size:var(--text-control);gap:18px;padding:14px 18px}
+.product-editorial .buy-row>.button{order:0;flex:0 1 auto;min-height:50px;border-radius:0;font-size:var(--text-control);gap:16px;padding:14px 18px}
 .product-editorial .wish-button{width:48px;height:50px;border-radius:0}
 .product-editorial .wish-button[aria-pressed=true]{color:var(--copper-dark);border-color:var(--copper)}
 .product-editorial .product-info .demo-note{font-size:var(--text-caption);line-height:1.7;margin:13px 0 0}
@@ -70,11 +70,11 @@
  .product-editorial .breadcrumb{margin-bottom:22px;font-size:var(--text-caption)}
  .product-editorial .product-layout{grid-template-columns:1fr;gap:32px}
  .product-editorial .gallery{position:static}
- .gallery-stage{grid-template-columns:1fr}.gallery-main{order:1}.gallery-thumbnails{order:2;flex-direction:row}.gallery-thumbnails button{width:64px}.product-image-note{margin-left:0}
+ .gallery-stage{position:relative;display:block}.gallery-main{width:100%}.gallery-thumbnails{position:absolute;z-index:2;left:12px;bottom:12px;flex-direction:row;gap:8px}.gallery-thumbnails button{width:48px;color:var(--ink)}.gallery-thumbnails button>span{background:rgba(255,253,250,.94)}.gallery-thumbnails button small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gallery-counter{left:auto;right:12px;bottom:12px}.product-image-note{margin:10px 0 0;font-size:10px}
  .product-editorial .product-info{padding-top:0}
- .product-editorial .product-info h1{font-size:42px;margin-bottom:20px}
+ .product-editorial .product-info h1{font-size:42px;margin-bottom:16px}
  .product-editorial .product-collection{margin-bottom:16px}
- .product-editorial .product-description{font-size:var(--text-body);margin-bottom:24px}
+ .product-editorial .product-description{font-size:var(--text-body);margin-top:25px;margin-bottom:24px}
  .product-specifications>div{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);gap:12px}.product-specifications dt{margin:0}
  .product-editorial .buy-row>.button{font-size:var(--text-control);gap:14px}
  .product-editorial .related{padding-top:54px}
