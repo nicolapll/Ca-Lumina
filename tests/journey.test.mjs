@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {createApi} from '../server/api.mjs';
 import {products} from '../src/data/catalog.js';
+import {getSeo,sitemapPaths} from '../src/data/seo.js';
 import {normalizeItems} from '../server/validation.mjs';
 import {answerQuestion,info} from '../src/data/info.js';
 const env={STRIPE_SECRET_KEY:'sk_test_fixture',SESSION_SECRET:'academic-only-integration-secret-32chars',SITE_URL:'https://calumina.example',NODE_ENV:'test'};
@@ -39,7 +40,8 @@ test('Percorso API con provider simulato: due Ondina, cookie, attesa, conferma e
 });
 test('Tutti i dieci articoli hanno asset, identità univoca e prezzi autorevoli',()=>{
  assert.equal(products.length,10);assert.equal(new Set(products.map(p=>p.id)).size,10);
- for(const p of products){assert.ok(existsSync(new URL('../public'+p.image,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions)}
+ for(const p of products){assert.ok(existsSync(new URL('../public'+p.image,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions);const seo=getSeo('/prodotto/'+p.id);assert.equal(seo.title,p.name);assert.ok(seo.description.length>80);assert.ok(sitemapPaths.includes('/prodotto/'+p.id))}
+ assert.equal(new Set(sitemapPaths).size,sitemapPaths.length);assert.equal(getSeo('/carrello').index,false);assert.equal(getSeo('/pagina-inesistente').index,false);
 });
 test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()=>{
  assert.equal(answerQuestion('Scultura Soffio').product,'soffio');
