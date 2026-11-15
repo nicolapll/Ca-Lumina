@@ -1,0 +1,667 @@
+/* =========================================================
+   chi-siamo.css — stili esclusivi della pagina Chi siamo
+   Prefisso: .chisiamo-
+   Variabili: solo quelle definite in styles.css
+   ========================================================= */
+
+/* ── Comparsa allo scroll ─────────────────────────────────
+   Stesso pattern di home.css: [data-reveal] parte opaco
+   e traslato, diventa visibile quando .is-visible viene
+   aggiunto dall'IntersectionObserver.
+   prefers-reduced-motion: l'hook JS aggiunge subito
+   is-visible, quindi non serve un secondo override qui.
+   ────────────────────────────────────────────────────── */
+.chisiamo-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s cubic-bezier(0.2, 0.65, 0.3, 1),
+    transform 0.85s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.chisiamo-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hero apertura ────────────────────────────────────────
+   Due colonne: testo a sinistra, immagine a destra.
+   Desktop: 55% / 45%.
+   ────────────────────────────────────────────────────── */
+.chisiamo-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin: 36px 0 80px;
+}
+
+.chisiamo-hero-copy {
+  max-width: 560px;
+}
+
+.chisiamo-hero-title {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 0 0 24px;
+}
+
+.chisiamo-hero-lead {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0;
+  max-width: 520px;
+}
+
+.chisiamo-hero-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--mineral);
+}
+
+.chisiamo-hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.chisiamo-hero-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: var(--text-caption);
+  color: white;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chisiamo-hero-visual:hover .chisiamo-hero-img {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Bridge / manifesto ───────────────────────────────────
+   Blocco scuro a tutta larghezza, stile home-material.
+   Si estende oltre il .container con margini negativi
+   calcolati su --space.
+   ────────────────────────────────────────────────────── */
+.chisiamo-bridge {
+  background: var(--ink);
+  color: var(--ivory);
+  margin: 0 calc(-1 * var(--space));
+  padding: clamp(72px, 8vw, 120px) var(--space);
+}
+
+.chisiamo-bridge-inner {
+  max-width: 920px;
+  margin: auto;
+}
+
+.chisiamo-bridge-inner .eyebrow {
+  color: var(--copper);
+  margin-bottom: 20px;
+}
+
+.chisiamo-bridge-heading {
+  font-size: clamp(36px, 4.8vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 0 0 28px;
+}
+
+.chisiamo-bridge-heading em {
+  font-weight: 400;
+  color: var(--amber);
+  font-style: normal;
+}
+
+.chisiamo-bridge-text {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.75;
+  color: #d8d1c8;
+  max-width: 680px;
+  margin: 0;
+}
+
+/* ── Sezione timeline ─────────────────────────────────────
+   Intestazione sezione
+   ────────────────────────────────────────────────────── */
+.chisiamo-timeline-section {
+  padding-top: clamp(72px, 8vw, 112px);
+}
+
+.chisiamo-section-head {
+  margin-bottom: 56px;
+}
+
+/* ── Timeline — layout desktop a due lati ─────────────────
+   Ogni item: tre colonne [visual | dot+line | body].
+   Item pari: visual a sinistra, body a destra.
+   Item dispari: body a sinistra, visual a destra.
+   La linea verticale decorativa è uno pseudo-elemento
+   sul wrapper .chisiamo-timeline.
+   ────────────────────────────────────────────────────── */
+.chisiamo-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: clamp(72px, 8vw, 112px);
+}
+
+/* Linea verticale centrale */
+.chisiamo-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.chisiamo-tl-item {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  gap: 0 0;
+  align-items: center;
+  padding: clamp(32px, 4vw, 56px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chisiamo-tl-item:first-child {
+  padding-top: 0;
+}
+
+.chisiamo-tl-item:last-child {
+  border-bottom: none;
+}
+
+/* Dot centrale */
+.chisiamo-tl-connector {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.chisiamo-tl-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--copper);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 0 0 1px var(--copper);
+  flex-shrink: 0;
+}
+
+/* Immagine tappa */
+.chisiamo-tl-visual {
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--mineral);
+}
+
+.chisiamo-tl-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chisiamo-tl-visual:hover .chisiamo-tl-img {
+    transform: scale(1.04);
+  }
+}
+
+/* Testo tappa */
+.chisiamo-tl-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.chisiamo-tl-period {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 36px);
+  color: var(--copper);
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+
+.chisiamo-tl-body > p:last-child {
+  margin: 0;
+}
+
+/* Item pari: visual colonna 1, connettore 2, body 3 */
+.chisiamo-tl-item--left .chisiamo-tl-visual {
+  grid-column: 1;
+  grid-row: 1;
+  margin-right: 28px;
+}
+.chisiamo-tl-item--left .chisiamo-tl-connector {
+  grid-column: 2;
+  grid-row: 1;
+}
+.chisiamo-tl-item--left .chisiamo-tl-body {
+  grid-column: 3;
+  grid-row: 1;
+  padding-left: 28px;
+}
+
+/* Item dispari: body colonna 1, connettore 2, visual 3 */
+.chisiamo-tl-item--right .chisiamo-tl-body {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+  padding-right: 28px;
+}
+.chisiamo-tl-item--right .chisiamo-tl-connector {
+  grid-column: 2;
+  grid-row: 1;
+}
+.chisiamo-tl-item--right .chisiamo-tl-visual {
+  grid-column: 3;
+  grid-row: 1;
+  margin-left: 28px;
+}
+
+/* Il periodo era già nel body; su desktop per il lato destro
+   il testo è allineato a destra, la data rimane leggibile. */
+
+/* ── Sezione processo ─────────────────────────────────────
+   Layout: immagine a sinistra sticky, lista a destra.
+   ────────────────────────────────────────────────────── */
+.chisiamo-process-section {
+  padding-top: clamp(72px, 8vw, 112px);
+  border-top: 1px solid var(--line);
+}
+
+.chisiamo-process-head {
+  margin-bottom: 48px;
+}
+
+.chisiamo-process-lead {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0;
+}
+
+.chisiamo-process-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+  padding-bottom: clamp(72px, 8vw, 112px);
+}
+
+.chisiamo-process-figure {
+  margin: 0;
+  position: sticky;
+  top: 28px;
+}
+
+.chisiamo-process-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.chisiamo-process-figure {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chisiamo-process-figure:hover .chisiamo-process-img {
+    transform: scale(1.04);
+  }
+}
+
+.chisiamo-process-caption {
+  display: block;
+  font-size: var(--text-caption);
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.5;
+  padding: 0 2px;
+  /* Il figcaption è fuori dal overflow:hidden del figure */
+}
+
+/* Lista fasi */
+.chisiamo-process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chisiamo-process-step {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chisiamo-process-step:first-child {
+  padding-top: 0;
+  border-top: 1px solid var(--line);
+}
+
+.chisiamo-process-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  color: var(--amber);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 42px;
+  padding-top: 2px;
+}
+
+.chisiamo-process-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.chisiamo-process-label {
+  font-family: var(--sans);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.chisiamo-process-content p {
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Sezione CTA finale ───────────────────────────────────
+   Blocco immagine a tutta larghezza con testo sovrapposto,
+   come home-origin.
+   ────────────────────────────────────────────────────── */
+.chisiamo-cta-section {
+  position: relative;
+  margin: 0 calc(-1 * var(--space));
+  min-height: min(76vh, 820px);
+  display: flex;
+  align-items: flex-end;
+  color: white;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.chisiamo-cta-visual {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.chisiamo-cta-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chisiamo-cta-section:hover .chisiamo-cta-img {
+    transform: scale(1.04);
+  }
+}
+
+.chisiamo-cta-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(18, 16, 13, 0.82), rgba(18, 16, 13, 0.18) 72%),
+    linear-gradient(0deg, rgba(18, 16, 13, 0.65), transparent 55%);
+}
+
+.chisiamo-cta-copy {
+  width: min(1312px, calc(100% - 2 * var(--space)));
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 148px) 0;
+}
+
+.chisiamo-cta-copy .eyebrow {
+  color: var(--amber);
+  margin-bottom: 20px;
+}
+
+.chisiamo-cta-title {
+  font-size: clamp(40px, 5.6vw, 82px);
+  line-height: 1.06;
+  margin: 0 0 26px;
+  max-width: 760px;
+}
+
+.chisiamo-cta-text {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.75;
+  max-width: 560px;
+  color: #e8e0d7;
+  margin: 0 0 14px;
+}
+
+.chisiamo-cta-note {
+  font-size: var(--text-caption);
+  color: #a09890;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 0 36px;
+}
+
+.chisiamo-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.chisiamo-cta-actions .button.secondary {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(20, 18, 14, 0.12);
+}
+
+.chisiamo-cta-actions .button.secondary:hover {
+  background: white;
+  color: var(--ink);
+}
+
+/* ── Responsive: 900px ────────────────────────────────────
+   - Hero: colonna singola
+   - Timeline: colonna singola, immagini full-width
+   - Processo: colonna singola
+   ────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Hero */
+  .chisiamo-hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-bottom: 56px;
+  }
+
+  .chisiamo-hero-copy {
+    max-width: none;
+  }
+
+  /* Bridge */
+  .chisiamo-bridge {
+    margin: 0 calc(-1 * var(--space));
+  }
+
+  /* Timeline: colonna singola, alternanza rimossa */
+  .chisiamo-timeline::before {
+    left: 20px;
+    transform: none;
+  }
+
+  .chisiamo-tl-item,
+  .chisiamo-tl-item--left,
+  .chisiamo-tl-item--right {
+    display: block;
+    padding: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 48px) 48px;
+    position: relative;
+  }
+
+  .chisiamo-tl-item--left .chisiamo-tl-visual,
+  .chisiamo-tl-item--right .chisiamo-tl-visual {
+    margin: 0 0 20px;
+  }
+
+  .chisiamo-tl-item--right .chisiamo-tl-body {
+    text-align: left;
+    padding-right: 0;
+  }
+
+  .chisiamo-tl-connector {
+    display: none;
+  }
+
+  /* Dot laterale sinistro */
+  .chisiamo-tl-item::before {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: clamp(28px, 4vw, 48px);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--copper);
+    border: 2px solid var(--ivory);
+    box-shadow: 0 0 0 1px var(--copper);
+  }
+
+  /* Processo: una colonna */
+  .chisiamo-process-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .chisiamo-process-figure {
+    position: static;
+  }
+}
+
+/* ── Responsive: 600px ────────────────────────────────────
+   - Font ridotti al minimo (mai sotto 14px nel testo)
+   - Bottoni a tutta larghezza con area tocco ≥ 44px
+   - Nessuno scroll orizzontale
+   ────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .chisiamo-hero {
+    margin-top: 16px;
+    margin-bottom: 40px;
+    gap: 28px;
+  }
+
+  .chisiamo-hero-title {
+    font-size: 36px;
+  }
+
+  .chisiamo-bridge {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .chisiamo-bridge-heading {
+    font-size: 36px;
+  }
+
+  .chisiamo-timeline-section {
+    padding-top: 56px;
+  }
+
+  .chisiamo-tl-item,
+  .chisiamo-tl-item--left,
+  .chisiamo-tl-item--right {
+    padding-left: 36px;
+  }
+
+  .chisiamo-tl-item::before {
+    left: 9px;
+    top: clamp(24px, 4vw, 48px);
+  }
+
+  .chisiamo-timeline::before {
+    left: 16px;
+  }
+
+  .chisiamo-tl-period {
+    font-size: 22px;
+  }
+
+  .chisiamo-process-section {
+    padding-top: 56px;
+  }
+
+  .chisiamo-process-num {
+    font-size: 24px;
+    min-width: 32px;
+  }
+
+  /* CTA finale: bottoni a tutta larghezza */
+  .chisiamo-cta-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chisiamo-cta-actions .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .chisiamo-cta-title {
+    font-size: 38px;
+  }
+}
+
+/* ── prefers-reduced-motion ───────────────────────────────
+   L'hook React aggiunge subito is-visible quando
+   matchMedia reduce è attivo, quindi non serve un secondo
+   override qui. Le transizioni transform delle immagini
+   vengono azzerate per sicurezza.
+   ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .chisiamo-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .chisiamo-hero-img,
+  .chisiamo-tl-img,
+  .chisiamo-process-img,
+  .chisiamo-cta-img {
+    transition: none;
+  }
+}
