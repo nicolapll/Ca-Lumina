@@ -84,16 +84,6 @@ body.chisiamo-sticky-header .site-header {
   padding: 0 2px;
 }
 
-/* La "s" di 1920s, 1950s... è alta metà dei numeri */
-.chisiamo-page .chisiamo-decade-s {
-  font-size: 0.7em;
-  line-height: 0;
-  text-transform: none;
-  font-variant-caps: normal;
-  font-feature-settings: normal;
-  margin-left: 0.04em;
-}
-
 /* ── Apertura ─────────────────────────────────────────────
    Testo a sinistra, immagine con didascalia a destra.
    ────────────────────────────────────────────────────── */
