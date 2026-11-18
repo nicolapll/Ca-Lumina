@@ -4,6 +4,7 @@ import {Heart,ArrowRight,Maximize2,X} from 'lucide-react';
 import {products,productById,productGallery,money} from '../data/catalog.js';
 import {info} from '../data/info.js';
 import {useStore} from '../store.jsx';
+import {track,gaItem} from '../analytics.js';
 import {Breadcrumb,Quantity,Photo,ProductCard,SectionTitle,DemoNote,Empty} from '../components/UI.jsx';
 
 export function Product(){
@@ -19,6 +20,7 @@ function ProductDetails({product:p}){
  const saved=favorites.includes(p.id),gallery=productGallery(p),activeImage=gallery[selected];
  const related=products.filter(x=>x.id!==p.id).map(x=>({product:x,score:(x.collection===p.collection?3:0)+(x.category===p.category?2:0)+(x.color===p.color?1:0)})).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.product);
  useEffect(()=>{const modal=dialog.current;return()=>modal?.close()},[]);
+ useEffect(()=>{const id=setTimeout(()=>track('view_item',{currency:'EUR',value:p.price/100,items:[gaItem(p)]}),80);return()=>clearTimeout(id)},[p]);
 
  return <div className="container page product-page product-editorial">
   <Breadcrumb items={[{label:'Shop',to:'/shop'},{label:p.category,to:'/shop?categoria='+encodeURIComponent(p.category)},{label:p.name}]}/>
