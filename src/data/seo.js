@@ -39,3 +39,10 @@ export const sitemapPaths=[
  '/informazioni',
  ...products.map(product=>`/prodotto/${product.id}`)
 ];
+
+// Vite genera un documento HTML dedicato anche per le pagine escluse dalla sitemap.
+// In questo modo titolo, canonicale e direttiva robots sono corretti prima di React.
+export const prerenderPaths=[
+ ...Object.keys(seoPages),
+ ...products.map(product=>`/prodotto/${product.id}`)
+];
