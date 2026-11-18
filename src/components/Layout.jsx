@@ -5,6 +5,8 @@ import { Logo } from './UI.jsx';
 import { Header } from './Header.jsx';
 import { Chatbot } from './Chatbot.jsx';
 import { CartDrawer } from './CartDrawer.jsx';
+import { CookieBanner, openCookieSettings } from './CookieBanner.jsx';
+import { initAnalytics, trackPageView } from '../analytics.js';
 import { useStore } from '../store.jsx';
 
 const links = [
@@ -35,6 +37,14 @@ export function Layout() {
     );
     return () => clearTimeout(id);
   }, [location.pathname, location.hash]);
+
+  useEffect(() => { initAnalytics(); }, []);
+
+  // Una visita in GA4 a ogni cambio di pagina; il ritardo lascia aggiornare il titolo.
+  useEffect(() => {
+    const id = setTimeout(trackPageView, 50);
+    return () => clearTimeout(id);
+  }, [location.pathname]);
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -95,11 +105,15 @@ export function Layout() {
           <span>
             © {new Date().getFullYear()} Vetreria Ca’ Lumina · Progetto accademico JEVE · Maison immaginaria
           </span>
-          <Link to="/informazioni">Informazioni sul progetto e privacy</Link>
+          <span className="footer-legal">
+            <Link to="/informazioni">Informazioni sul progetto e privacy</Link>
+            <button type="button" className="footer-cookie-link" onClick={openCookieSettings}>Preferenze cookie</button>
+          </span>
         </div>
       </footer>
       <Chatbot />
       <CartDrawer />
+      <CookieBanner />
       {toast ? (
         <div className="toast" role="status">
           {toast}<Link to="/carrello">Vedi carrello →</Link>

@@ -209,3 +209,15 @@
 .shop-v2 .swatches{gap:4px}
 .shop-v2 .swatches button{width:40px;height:40px}
 @media(max-width:600px){.shop-v2 .quick-add{width:42px;height:42px}}
+
+/* Banner cookie (Google Analytics solo con consenso) */
+.cookie-banner{position:fixed;left:24px;bottom:24px;z-index:70;width:min(440px,calc(100% - 48px));background:var(--surface);border:1px solid #c7b29c;border-radius:6px;box-shadow:0 8px 32px #38251226;padding:20px 22px;font-size:var(--text-control);line-height:1.6}
+.cookie-banner p{margin:0 0 14px}
+.cookie-banner a{text-decoration:underline}
+.cookie-banner-title{font-family:var(--serif);font-size:20px;letter-spacing:-.02em}
+.cookie-banner-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookie-banner-actions .button{min-height:44px;padding:10px 16px}
+.footer-legal{display:inline-flex;flex-wrap:wrap;gap:6px 20px}
+.footer-cookie-link{padding:0;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer-cookie-link:hover{color:#f6bc76}
+@media(max-width:600px){.cookie-banner{left:12px;right:12px;bottom:12px;width:auto;padding:16px 18px}.cookie-banner-title{font-size:18px}}
