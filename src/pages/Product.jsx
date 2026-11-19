@@ -58,11 +58,13 @@ function ProductDetails({product:p}){
      <div><dt><span>01</span>Materiale</dt><dd>{p.material}</dd></div>
      <div><dt><span>02</span>Colore</dt><dd>{p.color}</dd></div>
      <div><dt><span>03</span>Dimensioni</dt><dd>{p.dimensions}</dd></div>
+     <div><dt><span>04</span>Tecnica</dt><dd>{p.technique}</dd></div>
+     <div><dt><span>05</span>Lavorazione</dt><dd>A mano, {p.hours}</dd></div>
     </dl>
-    <div className="product-availability" aria-label="Disponibilità e consegna">
-     <p><span>Disponibilità</span>Nel catalogo dimostrativo</p>
-     <p><span>Produzione</span>Non prevista nel prototipo</p>
-     <p><span>Consegna</span>Simulata, nessuna spedizione reale</p>
+    <div className="product-availability" aria-label="Pensato per regalare">
+     <p><span>Perfetto per</span>{p.occasions}</p>
+     <p><span>Nella confezione</span>Scatola regalo, biglietto e certificato numerato</p>
+     <p><span>Consegna</span>Simulata nel prototipo, nessuna spedizione reale</p>
     </div>
     <div className="product-disclosures">
      <details><summary>Identità e provenienza</summary><p>{p.name} è un concept originale del catalogo immaginario Ca’ Lumina, sviluppato per il progetto accademico JEVE e ispirato alla cultura del vetro muranese. Non corrisponde a un prodotto fisico, non è firmato e non include un certificato di autenticità reale.</p></details>
@@ -74,12 +76,12 @@ function ProductDetails({product:p}){
   </div>
 
   <section className="product-story" aria-labelledby="product-story-title">
-   <div className="product-story-heading"><p className="eyebrow">Materia e luce</p><h2 id="product-story-title">Il carattere di<br/>{p.name}</h2></div>
+   <div className="product-story-heading"><p className="eyebrow">La storia del pezzo</p><h2 id="product-story-title">Il carattere di<br/>{p.name}</h2></div>
    <div className="product-story-copy"><article><span>01 · Il gesto</span><p>{p.gesture}</p></article><article><span>02 · Nella luce</span><p>{p.light}</p></article></div>
-   <aside className="product-project-card" aria-label="Scheda del prototipo"><p className="eyebrow">Scheda del prototipo</p><dl><div><dt>Provenienza</dt><dd>Concept accademico ispirato a Murano</dd></div><div><dt>Autenticità</dt><dd>Nessuna certificazione reale</dd></div><div><dt>Natura</dt><dd>Creazione e immagini illustrative</dd></div></dl></aside>
+   <aside className="product-project-card" aria-label="Perché è un pezzo unico"><p className="eyebrow">Perché è unico</p><p>Ogni esemplare nasce a mano: piccole bolle e lievi differenze di colore e di forma sono il segno della lavorazione, non un difetto.</p><dl><div><dt>Tecnica</dt><dd>{p.technique}</dd></div><div><dt>Tempo</dt><dd>{p.hours} di lavoro</dd></div><div><dt>Bottega</dt><dd>Fornace Tezzan, Murano</dd></div></dl></aside>
   </section>
 
-  <section className="section related"><SectionTitle to="/shop" label="Tutte le creazioni">In dialogo con {p.name}</SectionTitle><p className="related-intro">Una selezione per affinità di collezione, categoria e colore.</p><div className="products-grid four">{related.map(x=><ProductCard key={x.id} product={x}/>)}</div></section>
+  <section className="section related"><SectionTitle to="/shop" label="Tutte le creazioni">Se ti piace {p.name}</SectionTitle><p className="related-intro">Altri pezzi della stessa collezione o negli stessi colori: utili se cerchi un’alternativa o un regalo da abbinare.</p><div className="products-grid four">{related.map(x=><ProductCard key={x.id} product={x}/>)}</div></section>
   <dialog ref={dialog} className="image-dialog product-image-dialog" onClose={()=>zoomButton.current?.focus()} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} aria-label={'Ingrandimento '+activeImage.label.toLowerCase()+' di '+p.name}>
    <button className="icon-button" aria-label="Chiudi immagine" onClick={()=>dialog.current.close()}><X/></button>
    <div className="product-dialog-frame"><Photo src={activeImage.src} alt={activeImage.alt} eager/></div>

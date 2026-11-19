@@ -82,7 +82,7 @@ export function CartDrawer(){
     </footer>
    </>:<div className="cart-drawer-empty">
     <ShoppingBag size={28} aria-hidden="true"/>
-    <p>Il tuo carrello è ancora vuoto.</p>
+    <p>Il tuo carrello è vuoto. Cerchi un’idea regalo?</p>
     <Link to="/shop" className="button">Esplora lo shop<ArrowRight size={17}/></Link>
    </div>}
   </aside>

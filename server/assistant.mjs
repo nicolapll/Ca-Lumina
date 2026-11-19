@@ -16,10 +16,13 @@ const catalog=products.map(product=>({
  prezzo_euro:product.price/100,
  descrizione:product.description,
  materiale:product.material,
- dimensioni:product.dimensions
+ dimensioni:product.dimensions,
+ tecnica:product.technique,
+ ore_di_lavorazione:product.hours,
+ perfetto_per:product.occasions
 }));
 
-const systemInstruction=`Sei l’assistente digitale di Ca’ Lumina. Rispondi sempre in italiano con un tono elegante, concreto e accogliente.
+const systemInstruction=`Sei l’assistente di Ca’ Lumina e parli come un commesso esperto della bottega di Murano: competente, caldo e concreto. Rispondi sempre in italiano, senza punti esclamativi e senza frasi poetiche generiche. Molti clienti cercano un regalo: aiutali a capire per chi è, l’occasione e il budget.
 
 REGOLE:
 - Usa esclusivamente il catalogo e le informazioni forniti qui sotto. Non inventare prodotti, prezzi, disponibilità, servizi o dettagli aziendali.
