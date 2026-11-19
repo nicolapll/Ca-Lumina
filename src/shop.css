@@ -221,3 +221,7 @@
 .footer-cookie-link{padding:0;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
 .footer-cookie-link:hover{color:#f6bc76}
 @media(max-width:600px){.cookie-banner{left:12px;right:12px;bottom:12px;width:auto;padding:16px 18px}.cookie-banner-title{font-size:18px}}
+
+/* Scheda prodotto: "Perché è unico" (brand identity) */
+.product-project-card>p:not(.eyebrow){margin:0 0 18px;color:rgba(255,255,255,.82);font-size:var(--text-control);line-height:1.7}
+@media(min-width:701px) and (max-width:900px){.product-project-card>p:not(.eyebrow),.product-project-card dl{grid-column:2}}

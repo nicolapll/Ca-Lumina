@@ -1,7 +1,7 @@
 import {money,products} from './catalog.js';
 
 export const info={
- origin:'Fondata negli anni ’20, Vetreria Ca’ Lumina è una maison di vetro artistico di Murano. La sua storia incontra oggi la ricerca e le collaborazioni con designer contemporanei.',
+ origin:'Nel racconto del progetto, Ca’ Lumina nasce nel 1924 quando Mauro Tezzan, maestro vetraio, e sua moglie Laura aprono una piccola fornace a Murano. Oggi la guida la nipote Elena, con quattro maestri vetrai.',
  hours:'Ca’ Lumina è una maison immaginaria creata per un progetto accademico: non esistono un atelier visitabile o orari di apertura reali.',
  shipping:'Nel percorso di acquisto dimostrativo la spedizione è gratuita. Gli ordini sono di prova: non vengono preparati o consegnati prodotti.',
  returns:'Il sito non effettua vendite reali. Non essendoci consegne o addebiti effettivi, non sono previsti resi o rimborsi reali.',

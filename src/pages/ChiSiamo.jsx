@@ -6,39 +6,39 @@ import '../chi-siamo.css';
 
 const timeline = [
   {
-    period: 'Anni Venti',
-    title: 'Le origini narrative',
-    text: 'Il brief colloca la nascita della maison nella Murano degli anni Venti: una memoria immaginaria che dà profondità al racconto.',
+    period: '1924',
+    title: 'La prima fornace',
+    text: 'Mauro Tezzan, maestro vetraio, apre una bottega di due stanze a Murano. Sua moglie Laura disegna i decori e segue i clienti.',
   },
   {
-    period: 'Anni Cinquanta',
-    title: 'Materia e nuovi linguaggi',
-    text: 'La tradizione incontra il disegno moderno. Colore, proporzione e trasparenza diventano un modo nuovo di osservare il vetro.',
+    period: '1958',
+    title: 'La seconda generazione',
+    text: 'Il figlio Giorgio porta in bottega le murrine e i colori vivi. Nascono i primi pezzi della collezione Millefiori.',
   },
   {
-    period: 'Anni Ottanta',
-    title: 'Una maison contemporanea',
-    text: 'Nel racconto Ca’ Lumina, il dialogo tra progettista e maestro vetraio costruisce un metodo fatto di variazioni, non di serie.',
+    period: '1989',
+    title: 'Forme nuove',
+    text: 'Giorgio lavora con giovani designer veneziani: linee più essenziali e blu profondi danno vita alla collezione Contemporanea.',
   },
   {
-    period: 'Anni Duemila',
-    title: 'La ricerca continua',
-    text: 'Forme più essenziali e una selezione più raccolta portano la cultura del vetro negli spazi contemporanei.',
+    period: 'Oggi',
+    title: 'Un regalo che resta',
+    text: 'La nipote Elena guida la bottega con quattro maestri vetrai e porta i pezzi online, pronti da regalare.',
   },
 ];
 
 const principles = [
   {
-    label: 'Segno',
-    text: 'Il disegno definisce ritmo, equilibrio e proporzioni prima che la materia entri in scena.',
+    label: 'Disegno',
+    text: 'Elena e i maestri decidono forma, proporzioni e colori su carta e con piccoli campioni di vetro.',
   },
   {
-    label: 'Colore',
-    text: 'Campioni, canne e murrine immaginano profondità, trasparenze e passaggi cromatici.',
+    label: 'Fuoco',
+    text: 'Il maestro raccoglie il vetro fuso a circa 1.100 °C e lo soffia con la canna: da 4 a 12 ore per un pezzo.',
   },
   {
-    label: 'Materia',
-    text: 'La luce completa il progetto e rende ogni forma diversa durante il corso della giornata.',
+    label: 'Riposo',
+    text: 'Il pezzo si raffredda lentamente in forno per una notte intera, così il vetro non si crepa. Poi viene controllato, firmato e certificato.',
   },
 ];
 
@@ -85,13 +85,13 @@ export function ChiSiamo() {
         />
         <div className="chisiamo-hero-copy" data-reveal>
           <h1 id="chisiamo-title">
-            La luce prende forma.
+            Tre generazioni.
             <br />
-            A Murano, dagli anni Venti.
+            Una fornace a Murano.
           </h1>
           <p>
-            Ca’ Lumina racconta una maison muranese immaginaria, nata
-            dall’incontro tra cultura del vetro e sensibilità contemporanea.
+            Dal 1924 la famiglia Tezzan soffia il vetro a mano. Pochi pezzi
+            al mese, ognuno firmato e accompagnato dal suo certificato.
           </p>
           <a className="chisiamo-line-link" href="#storia">
             Scopri la storia <ArrowDown size={17} />
@@ -102,19 +102,19 @@ export function ChiSiamo() {
       <section className="chisiamo-manifesto" aria-labelledby="manifesto-title">
         <div className="chisiamo-manifesto-inner" data-reveal>
           <h2 id="manifesto-title">
-            La materia non trattiene la luce.
+            Il vetro non si produce.
             <br />
-            <em>La lascia diventare racconto.</em>
+            <em>Si lavora a mano.</em>
           </h2>
           <div>
             <p>
-              Nel progetto Ca’ Lumina, il vetro è una materia viva: attraversa
-              il tempo, cambia con il punto di osservazione e conserva l’energia
-              del gesto che gli dà forma.
+              In bottega non ci sono stampi in serie né macchine. Ogni vaso
+              nasce da una goccia di vetro fuso, soffiata e girata a mano
+              finché prende la sua forma.
             </p>
             <p>
-              La tradizione non viene trattata come un’immagine ferma, ma come
-              un sapere capace di dialogare con il disegno e con gli interni di oggi.
+              Per questo due pezzi dello stesso modello non sono mai identici.
+              È ciò che rende un oggetto Ca’ Lumina un regalo da tramandare.
             </p>
           </div>
         </div>
@@ -124,8 +124,8 @@ export function ChiSiamo() {
         <div className="chisiamo-story-heading" data-reveal>
           <h2 id="story-title">Una storia di vetro</h2>
           <p>
-            Quattro momenti narrativi raccontano come memoria, ricerca e design
-            costruiscono l’identità della maison.
+            Quattro date raccontano come una bottega di due stanze è diventata
+            Ca’ Lumina.
           </p>
         </div>
         <ol className="chisiamo-timeline">
@@ -148,7 +148,7 @@ export function ChiSiamo() {
               height="1024"
               className="chisiamo-story-image"
             />
-            <figcaption>Il gesto precede la materia · Rappresentazione illustrativa</figcaption>
+            <figcaption>Il disegno di una nuova forma, prima del fuoco</figcaption>
           </figure>
           <figure className="chisiamo-story-place" data-reveal>
             <Photo
@@ -158,7 +158,7 @@ export function ChiSiamo() {
               height="1024"
               className="chisiamo-story-image"
             />
-            <figcaption>Murano, luce e riflessi · Rappresentazione illustrativa</figcaption>
+            <figcaption>La laguna davanti alla fornace, a Murano</figcaption>
           </figure>
         </div>
       </section>
@@ -173,15 +173,14 @@ export function ChiSiamo() {
             className="chisiamo-process-image"
           />
           <figcaption>
-            Segni, campioni e materia · Rappresentazione illustrativa
+            Campioni di colore e canne di vetro sul tavolo della bottega
           </figcaption>
         </figure>
         <div className="chisiamo-process-copy" data-reveal>
-          <h2 id="process-title">Il nostro processo creativo</h2>
+          <h2 id="process-title">Come nasce un pezzo</h2>
           <p className="chisiamo-process-lead">
-            Prima del fuoco, ogni forma è un’intuizione. Nel racconto della
-            maison, il progetto accompagna la materia senza cancellarne
-            l’imprevedibilità.
+            Dal primo disegno al pezzo finito passano da due a tre settimane.
+            Il lavoro si divide in tre fasi.
           </p>
           <dl>
             {principles.map((item) => (
@@ -197,7 +196,7 @@ export function ChiSiamo() {
       <section className="chisiamo-final" aria-labelledby="chisiamo-final-title">
         <div data-reveal>
           <h2 id="chisiamo-final-title">Scopri le nostre collezioni.</h2>
-          <p>Tre linguaggi, una sola materia: tradizione, essenzialità e colore.</p>
+          <p>Classica, Contemporanea e Millefiori: tre stili nati in tre generazioni.</p>
           <ButtonLink to="/collezioni">
             Esplora le collezioni
           </ButtonLink>

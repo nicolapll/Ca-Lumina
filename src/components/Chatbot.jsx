@@ -6,7 +6,7 @@ import {productById,money} from '../data/catalog.js';
 import {request} from '../utils.js';
 
 const welcome={
- text:'Ciao! Sono l’assistente digitale di Ca’ Lumina. Raccontami cosa cerchi: posso consigliarti forme, colori e collezioni anche in base al tuo budget.',
+ text:'Ciao, benvenuto nella bottega Ca’ Lumina. Per chi è il regalo, e per quale occasione? Dimmi anche il budget e ti propongo i pezzi più adatti.',
  role:'assistant'
 };
 const firstSuggestions=['Cerco un regalo entro 450 €','Vorrei un oggetto blu e minimale','Quale collezione fa per me?'];
