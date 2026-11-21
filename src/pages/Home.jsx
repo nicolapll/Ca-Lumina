@@ -39,10 +39,20 @@ function Concierge(){const prompts=['Cerco un regalo sotto i 500 euro','Un regal
 
 export function Home(){
  const[photoReady,setPhotoReady]=useState(false);
+ const[solid,setSolid]=useState(false);
  useEditorialReveal('.home-v2');
+ // Header trasparente sopra la foto; appena si scorre oltre la sentinella diventa pieno (senza listener di scroll).
+ useEffect(()=>{
+  const sentinel=document.getElementById('home-top-sentinel');
+  if(!sentinel||!('IntersectionObserver'in window)){setSolid(true);return}
+  const observer=new IntersectionObserver(([entry])=>setSolid(!entry.isIntersecting),{threshold:0});
+  observer.observe(sentinel);
+  return()=>observer.disconnect();
+ },[]);
  return <div className="home-v2">
+  <Header immersive solid={solid}/>
   <section className="hero immersive-hero home-hero" aria-label="Vetri di Murano">
-   <Header immersive/>
+   <div id="home-top-sentinel" className="home-top-sentinel" aria-hidden="true"/>
    <picture className={'hero-picture'+(photoReady?' photo-ready':'')}><source media="(max-aspect-ratio: 1/1)" srcSet="/assets/hero-portrait.webp"/><img src="/assets/hero-immersive.webp" alt="Vaso ambrato sulla laguna, immagine illustrativa generata" className="hero-image" width="1536" height="1024" fetchPriority="high" onLoad={()=>setPhotoReady(true)}/></picture>
    <div className="hero-content"><p className="eyebrow">VETRI DI MURANO · DAL 1924</p><h1>Un regalo<span className="hero-title-continuation"> che resta.</span></h1><p className="hero-description">Vasi, coppe e lampade soffiati a mano<br className="desktop-break"/> nella nostra fornace di Murano.<br className="desktop-break"/> In confezione regalo, con certificato.</p><div className="hero-buttons"><ButtonLink to="/shop">Trova il regalo</ButtonLink><ButtonLink to="/chi-siamo" secondary>Come nasce un pezzo</ButtonLink></div></div>
    <a className="home-scroll-cue" href="#materia"><span>SCOPRI LA BOTTEGA</span><ArrowDown size={18}/></a>

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { ArrowDown } from 'lucide-react';
-import { Header } from '../components/Header.jsx';
 import { ButtonLink, Photo } from '../components/UI.jsx';
 import '../chi-siamo.css';
 
@@ -68,13 +67,22 @@ function useReveal() {
   }, []);
 }
 
+/* Header sempre visibile anche su desktop, solo in questa pagina: la classe sul <body>
+   la aggiunge e la toglie questa pagina, quindi Layout e Header restano uguali per le altre. */
+function useStickyHeader() {
+  useEffect(() => {
+    document.body.classList.add('chisiamo-sticky-header');
+    return () => document.body.classList.remove('chisiamo-sticky-header');
+  }, []);
+}
+
 export function ChiSiamo() {
+  useStickyHeader();
   useReveal();
 
   return (
     <div className="chisiamo-page">
       <section className="chisiamo-hero" aria-labelledby="chisiamo-title">
-        <Header immersive />
         <Photo
           src="/assets/about-glass-abstract-v2.webp"
           alt="Dettaglio astratto di vetro ambrato attraversato dalla luce, rappresentazione illustrativa"

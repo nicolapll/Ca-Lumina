@@ -18,46 +18,12 @@
 
 .chisiamo-hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 640px;
+  min-height: max(640px, calc(100svh - 112px));
   display: flex;
   align-items: center;
   isolation: isolate;
   overflow: hidden;
-}
-
-/* La navigazione resta immersa nella fotografia, con un velo luminoso
-   appena percettibile che protegge la leggibilità sui riflessi del vetro. */
-.chisiamo-hero::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  height: clamp(132px, 16vw, 210px);
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(249, 246, 241, 0.74) 0%,
-    rgba(249, 246, 241, 0.38) 48%,
-    rgba(249, 246, 241, 0) 100%
-  );
-}
-
-.chisiamo-hero .immersive-header {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 3;
-  background: transparent;
-  border: 0;
-}
-
-.chisiamo-hero .immersive-header .brand,
-.chisiamo-hero .immersive-header .navigation a {
-  text-shadow: 0 1px 12px rgba(249, 246, 241, 0.65);
-}
-
-.chisiamo-hero .immersive-header .header-actions svg {
-  filter: drop-shadow(0 1px 5px rgba(249, 246, 241, 0.72));
 }
 
 .chisiamo-hero-image {
@@ -76,14 +42,14 @@
   z-index: 2;
   width: min(1312px, calc(100% - 2 * var(--space)));
   margin: 0 auto;
-  padding: clamp(150px, 14vw, 210px) 0 88px;
+  padding: clamp(72px, 8vw, 120px) 0 88px;
 }
 
 .chisiamo-hero-copy::before {
   content: '';
   position: absolute;
   z-index: -1;
-  top: clamp(88px, 10vw, 140px);
+  top: clamp(16px, 3vw, 48px);
   left: clamp(-64px, -4vw, -28px);
   width: min(780px, 75vw);
   height: clamp(360px, 45vw, 520px);
@@ -356,7 +322,7 @@
 
 @media (max-width: 900px) {
   .chisiamo-hero {
-    min-height: 900px;
+    min-height: 720px;
     align-items: flex-start;
   }
 
@@ -365,11 +331,11 @@
   }
 
   .chisiamo-hero-copy {
-    padding-top: 142px;
+    padding-top: 64px;
   }
 
   .chisiamo-hero-copy::before {
-    top: 72px;
+    top: 8px;
     left: -28px;
     width: min(720px, calc(100% + 56px));
     height: 470px;
@@ -424,7 +390,7 @@
 
 @media (max-width: 600px) {
   .chisiamo-hero {
-    min-height: 790px;
+    min-height: 640px;
   }
 
   .chisiamo-hero-image {
@@ -432,7 +398,7 @@
   }
 
   .chisiamo-hero-copy {
-    padding-top: 126px;
+    padding-top: 56px;
     padding-bottom: 64px;
   }
 
@@ -524,4 +490,15 @@
     transform: none;
     transition: none;
   }
+}
+
+/* Header della pagina: sempre visibile in alto anche su desktop (su telefono lo è già per tutto il sito). */
+:root:has(body.chisiamo-sticky-header) {
+  scroll-padding-top: 104px;
+}
+
+body.chisiamo-sticky-header .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
 }

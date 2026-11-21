@@ -2,7 +2,12 @@
 .immersive-hero.hero{position:relative;isolation:isolate;width:100%;max-width:none;min-height:100vh;min-height:100svh;aspect-ratio:auto;margin:0;overflow:visible;display:flex;align-items:center;background:#f3e4d9}
 .immersive-hero .hero-picture{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .immersive-hero .hero-image{width:100%;height:100%;inset:0;object-fit:cover;object-position:center center}
-.immersive-hero .immersive-header{position:absolute;inset:0 0 auto;z-index:20;background:transparent;border:0}
+.home-top-sentinel{position:absolute;top:0;left:0;width:1px;height:64px;pointer-events:none}
+/* Header della Home: fisso in alto. Trasparente sopra la foto, pieno (come nelle altre pagine) appena si scorre. */
+.site-header.immersive-header{position:fixed;inset:0 0 auto;z-index:30;background:transparent;border:0;transition:background-color 240ms ease,box-shadow 240ms ease}
+.site-header.immersive-header.is-solid{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(51,36,17,.07)}
+@media(min-width:901px){.immersive-header .header-inner{transition:height 240ms ease}.immersive-header.is-solid .header-inner{height:88px}}
+html:has(.home-v2){scroll-padding-top:104px}
 .immersive-header .header-inner{max-width:none;height:112px;padding:0 5vw}
 .immersive-header .brand img{width:64px;height:64px}
 .immersive-header .brand>span{font-size:25px}.immersive-header .brand small{font-size:8px}
@@ -80,4 +85,5 @@
 @media(prefers-reduced-motion:reduce){
  .immersive-hero .hero-image,.immersive-hero .hero-content> *{animation:none;transform:none;opacity:1}
  .immersive-header .navigation{transform:none;transition:none}
+ .site-header.immersive-header,.immersive-header .header-inner{transition:none}
 }

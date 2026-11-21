@@ -21,7 +21,7 @@ export function Layout() {
   const { toast, storageError } = useStore();
   const location = useLocation();
   const footerRef = useRef();
-  const hasEmbeddedHeader = ['/', '/chi-siamo'].includes(location.pathname);
+  const hasEmbeddedHeader = location.pathname === '/';
 
   useEffect(() => {
     if (location.hash) {
