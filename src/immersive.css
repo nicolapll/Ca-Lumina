@@ -6,8 +6,10 @@
 /* Header della Home: fisso in alto. Trasparente sopra la foto, pieno (come nelle altre pagine) appena si scorre. */
 .site-header.immersive-header{position:fixed;inset:0 0 auto;z-index:30;background:transparent;border:0;transition:background-color 240ms ease,box-shadow 240ms ease}
 .site-header.immersive-header.is-solid{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(51,36,17,.07)}
+/* Nelle altre pagine l'header è nel flusso, sempre pieno, e resta fisso in alto scorrendo. */
+.site-header.immersive-header.is-inflow{position:sticky;top:0}
 @media(min-width:901px){.immersive-header .header-inner{transition:height 240ms ease}.immersive-header.is-solid .header-inner{height:88px}}
-html:has(.home-v2){scroll-padding-top:104px}
+html{scroll-padding-top:104px}
 .immersive-header .header-inner{max-width:none;height:112px;padding:0 5vw}
 .immersive-header .brand img{width:64px;height:64px}
 .immersive-header .brand>span{font-size:25px}.immersive-header .brand small{font-size:8px}

@@ -67,17 +67,7 @@ function useReveal() {
   }, []);
 }
 
-/* Header sempre visibile anche su desktop, solo in questa pagina: la classe sul <body>
-   la aggiunge e la toglie questa pagina, quindi Layout e Header restano uguali per le altre. */
-function useStickyHeader() {
-  useEffect(() => {
-    document.body.classList.add('chisiamo-sticky-header');
-    return () => document.body.classList.remove('chisiamo-sticky-header');
-  }, []);
-}
-
 export function ChiSiamo() {
-  useStickyHeader();
   useReveal();
 
   return (

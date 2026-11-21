@@ -2,7 +2,7 @@
 .product-editorial{padding-top:32px;padding-bottom:88px}
 .product-editorial .breadcrumb{margin-bottom:32px;font-size:var(--text-caption)}
 .product-editorial .product-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,5.8vw,86px)}
-.product-editorial .gallery{display:block;position:sticky;top:24px}
+.product-editorial .gallery{display:block;position:sticky;top:112px}
 .gallery-stage{display:grid;grid-template-columns:68px minmax(0,1fr);gap:15px;align-items:start}
 .gallery-thumbnails{display:flex;flex-direction:column;gap:13px}
 .gallery-thumbnails button{position:relative;display:grid;gap:7px;width:100%;padding:0;color:var(--muted);font-size:9px;letter-spacing:.06em;text-align:left;text-transform:uppercase}
