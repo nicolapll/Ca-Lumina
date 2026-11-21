@@ -376,6 +376,27 @@ body.contact-page-active .chat-launcher {
   border-radius: 0;
 }
 
+.contatti-professionals {
+  width: min(1312px, calc(100% - 2 * var(--space)));
+  margin: 0 auto;
+  padding: 0 0 clamp(86px, 9vw, 132px);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(48px, 7vw, 104px);
+  align-items: start;
+}
+.contatti-professionals-heading .eyebrow { color: var(--copper-dark); }
+.contatti-professionals-heading h2 { font-size: clamp(40px, 4.2vw, 62px); line-height: 1.08; }
+.contatti-professionals-heading > p:last-child { max-width: 470px; margin: 25px 0 0; color: var(--muted); line-height: 1.8; }
+.contatti-professional-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.contatti-professional-grid button { display: flex; min-height: 330px; flex-direction: column; align-items: flex-start; padding: 26px 24px; border-left: 1px solid var(--line); text-align: left; transition: background-color 180ms ease, transform 180ms ease; }
+.contatti-professional-grid button:first-child { border-left: 0; }
+.contatti-professional-grid button:hover { background: #efe6da; transform: translateY(-3px); }
+.contatti-professional-grid button > span { color: var(--copper); font-family: var(--serif); font-size: 30px; }
+.contatti-professional-grid strong { margin: 54px 0 15px; font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.2; }
+.contatti-professional-grid p { flex: 1; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.contatti-professional-grid small { display: flex; align-items: center; gap: 9px; padding-bottom: 5px; border-bottom: 1px solid var(--copper); font-weight: 600; }
+
 @media (prefers-reduced-motion: reduce) {
   .contatti-page [data-reveal] {
     opacity: 1;

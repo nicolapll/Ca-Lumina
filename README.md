@@ -6,11 +6,11 @@ Ca’ Lumina è una maison di fantasia della consegna: immagini generate e catal
 
 ## Stato della consegna — 14 novembre 2026
 
-Il codice delle pagine e delle funzionalità è implementato. Catalogo, ricerca, filtri, preferiti, galleria e carrello persistente funzionano senza credenziali esterne. Il concierge usa Gemini quando è configurato e passa automaticamente a risposte locali quando non lo è. Checkout Stripe test e form Resend sono implementati sul server: per usarli occorre configurare le variabili sotto. In loro assenza viene mostrato un errore esplicito, senza false conferme.
+Il codice delle pagine e delle funzionalità è implementato. Catalogo, ricerca, filtri, preferiti, galleria e carrello persistente funzionano senza credenziali esterne. Il concierge usa Gemini quando è configurato e passa automaticamente a risposte locali quando non lo è. Checkout Stripe test, modulo contatti e richiesta newsletter tramite Resend sono implementati sul server: per usarli occorre configurare le variabili sotto. In loro assenza viene mostrato un errore esplicito, senza false conferme.
 
 Il repository GitHub è presente; credenziali private e verifiche dei servizi esterni restano separate dal codice. Il progetto non è stato aperto in Google Antigravity. Google Doc e presentazione sono forniti come contenuti Markdown da trasferire e completare con i contributi effettivi del gruppo.
 
-22 test automatici superati e build riuscita. Le pagine principali sono state ricontrollate anche nel browser: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`.
+25 test automatici superati e build riuscita. Le pagine principali sono state ricontrollate anche nel browser: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`.
 
 ## Avvio sul tuo PC Windows
 
@@ -47,6 +47,7 @@ Copia `.env.example` in `.env.local`, compila i valori privati e riavvia il serv
 | `RESEND_API_KEY` | Chiave privata del servizio di recapito |
 | `CONTACT_FROM` | Mittente verificato su Resend |
 | `CONTACT_TO` | Indirizzo del gruppo autorizzato a ricevere i messaggi di prova |
+| `VITE_GA_MEASUREMENT_ID` | Identificatore pubblico GA4 `G-...`; non è una chiave segreta |
 | `UPSTASH_REDIS_REST_URL` | Facoltativo: endpoint Redis REST per i limiti delle richieste |
 | `UPSTASH_REDIS_REST_TOKEN` | Facoltativo: token privato Redis REST |
 
@@ -60,7 +61,9 @@ Il limite alle richieste ripetute funziona in memoria, anche su Vercel; Upstash 
 
 ### Percorso Stripe test
 
-Il server crea una Checkout Session con prezzi in centesimi ricavati dal proprio catalogo. La spedizione di prova è gratuita e limitata all’Italia. Il checkout ospitato raccoglie indirizzo e carta test; il sito non registra dati di carta.
+Il server crea una Checkout Session con prezzi in centesimi ricavati dal proprio catalogo. La spedizione protetta dimostrativa costa 18 € sotto 500 € ed è gratuita dalla soglia; il calcolo viene ripetuto dal server. Il checkout ospitato raccoglie indirizzo e carta test, permette codici promozionali e non espone i dati della carta al sito. Confezione regalo e biglietto vengono convalidati e conservati nei metadati della sessione.
+
+Per provare `BENVENUTO10`, creare nel pannello Stripe in modalità test un coupon del 10% e un promotion code con quel codice. L’interfaccia accetta codici promozionali, ma non crea automaticamente il coupon nell’account Stripe.
 
 Il ritorno a `/conferma?session_id=...` non basta per confermare l’ordine: l’API interroga Stripe, controlla la modalità test, il proprietario della sessione tramite cookie firmato HttpOnly, stato completato e pagato, valuta e totali. Un altro browser non può leggere quella conferma. Il carrello viene aggiornato solo dopo verifica. La chiave di idempotenza evita duplicati nei tentativi ripetuti con lo stesso carrello, email e identificativo del tentativo.
 
@@ -70,7 +73,11 @@ Non ci sono webhook, gestione magazzino, evasione ordini o database clienti: le 
 
 ### Modulo contatti
 
-Nome ed email sono obbligatori; messaggio facoltativo. Validazione nel browser e sul server, honeypot, limite richieste e idempotenza. La conferma compare solo dopo l’accettazione da parte di Resend, che non equivale a una garanzia di consegna nella casella. Verificare ricezione e cartella spam del destinatario con un invio autorizzato dopo la configurazione.
+Nome ed email sono obbligatori; messaggio facoltativo. Per i concept personalizzati il modulo distingue privati, interior/architettura e hospitality. Validazione nel browser e sul server, honeypot, limite richieste e idempotenza. La conferma compare solo dopo l’accettazione da parte di Resend, che non equivale a una garanzia di consegna nella casella. Verificare ricezione e cartella spam del destinatario con un invio autorizzato dopo la configurazione.
+
+### Newsletter dimostrativa
+
+Il modulo nel footer invia al gruppo, tramite Resend, una richiesta dimostrativa e mostra il codice test `BENVENUTO10`. Non crea una mailing list e non invia campagne: per un utilizzo reale servirebbero un gestore iscritti, informativa completa, cancellazione e prova del consenso.
 
 ### Concierge AI
 
@@ -114,4 +121,4 @@ Riferimenti ufficiali: [Vite su Vercel](https://vercel.com/docs/frameworks/front
 - `docs/STATO_PROGETTO.md`: punto di ripresa e attività esterne da completare.
 - `docs/reference`: mockup e prompt forniti, conservati per continuità.
 
-Il brief ha precedenza sul mockup: la fondazione è negli anni ’20, non nel 1968. Non sono stati inventati telefono, indirizzo stradale, certificazioni, disponibilità, social o politiche commerciali. GA4 e Power BI, facoltativi, non sono stati integrati.
+Il brief ha precedenza sul mockup: la fondazione è negli anni ’20, non nel 1968. Non sono stati inventati telefono, indirizzo stradale o profili social. Certificato, disponibilità, recensioni e condizioni commerciali sono presentati esplicitamente come fac-simile o scenari dimostrativi. GA4 è integrato con consenso; la dashboard Power BI non è inclusa nella repository.

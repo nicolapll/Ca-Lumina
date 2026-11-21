@@ -101,25 +101,46 @@ export function ContactForm({
 
           <div aria-live="polite">
             {data.topic === 'custom' ? (
-              <ContactField
-                label={<>Modalità immaginata <span>(facoltativo)</span></>}
-                error={errors.meeting}
-                errorId="meeting-error"
-                hint="La selezione non genera un appuntamento reale."
-              >
-                <select
-                  id="meeting"
-                  name="meeting"
-                  value={data.meeting}
-                  onChange={(event) => onChange('meeting', event.target.value)}
-                  aria-invalid={!!errors.meeting}
-                  aria-describedby={errors.meeting ? 'meeting-error' : 'meeting-hint'}
+              <>
+                <ContactField
+                  label={<>Profilo del progetto <span>(facoltativo)</span></>}
+                  error={errors.profile}
+                  errorId="profile-error"
                 >
-                  <option value="">Nessuna preferenza</option>
-                  <option value="inperson">Incontro in atelier (simulazione)</option>
-                  <option value="video">Videochiamata (simulazione)</option>
-                </select>
-              </ContactField>
+                  <select
+                    id="profile"
+                    name="profile"
+                    value={data.profile}
+                    onChange={(event) => onChange('profile', event.target.value)}
+                    aria-invalid={!!errors.profile}
+                    aria-describedby={errors.profile ? 'profile-error' : undefined}
+                  >
+                    <option value="">Scegli il profilo</option>
+                    <option value="private">Privato o collezionista</option>
+                    <option value="interior">Interior designer o architetto</option>
+                    <option value="hospitality">Hotel o hospitality</option>
+                  </select>
+                </ContactField>
+                <ContactField
+                  label={<>Modalità immaginata <span>(facoltativo)</span></>}
+                  error={errors.meeting}
+                  errorId="meeting-error"
+                  hint="La selezione non genera un appuntamento reale."
+                >
+                  <select
+                    id="meeting"
+                    name="meeting"
+                    value={data.meeting}
+                    onChange={(event) => onChange('meeting', event.target.value)}
+                    aria-invalid={!!errors.meeting}
+                    aria-describedby={errors.meeting ? 'meeting-error' : 'meeting-hint'}
+                  >
+                    <option value="">Nessuna preferenza</option>
+                    <option value="inperson">Incontro in atelier (simulazione)</option>
+                    <option value="video">Videochiamata (simulazione)</option>
+                  </select>
+                </ContactField>
+              </>
             ) : null}
           </div>
 

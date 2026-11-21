@@ -1,10 +1,11 @@
 import {money,products} from './catalog.js';
+import {commercePolicy} from './commerce.js';
 
 export const info={
  origin:'Nel racconto del progetto, Ca’ Lumina nasce nel 1924 quando Mauro Tezzan, maestro vetraio, e sua moglie Laura aprono una piccola fornace a Murano. Oggi la guida la nipote Elena, con quattro maestri vetrai.',
  hours:'Ca’ Lumina è una maison immaginaria creata per un progetto accademico: non esistono un atelier visitabile o orari di apertura reali.',
- shipping:'Nel percorso di acquisto dimostrativo la spedizione è gratuita. Gli ordini sono di prova: non vengono preparati o consegnati prodotti.',
- returns:'Il sito non effettua vendite reali. Non essendoci consegne o addebiti effettivi, non sono previsti resi o rimborsi reali.',
+ shipping:`${commercePolicy.shipping} ${commercePolicy.disclosure}`,
+ returns:`${commercePolicy.returns} ${commercePolicy.disclosure}`,
  materials:'Il catalogo immaginario propone vasi, coppe e sculture in vetro artistico; la Lampada Rio comprende una base in metallo. Materiali, misure e prezzi sono dati progettuali della consegna.',
  contacts:'Puoi provare il modulo nella pagina Contatti usando dati di fantasia. Ca’ Lumina è un progetto accademico e non dispone di telefono, indirizzo o profili aziendali reali.',
 };

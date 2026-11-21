@@ -26,6 +26,13 @@
 .cart-drawer-items{list-style:none;margin:0;padding:0 28px;overflow:auto;flex:1;overscroll-behavior:contain}
 .cart-drawer-items li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 .cart-drawer-items li:last-child{border-bottom:0}
+.cart-drawer-pairing{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 28px;border-top:1px solid var(--line);background:#f4eee6}
+.cart-drawer-pairing img{width:50px;height:56px;object-fit:cover}
+.cart-drawer-pairing>div{display:grid;min-width:0}
+.cart-drawer-pairing span{color:var(--copper-dark);font-size:8px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.cart-drawer-pairing a{font-family:var(--serif);font-size:16px;line-height:1.25}
+.cart-drawer-pairing small{color:var(--muted);font-size:10px}
+.cart-drawer-pairing button{min-height:40px;padding:8px;border-bottom:1px solid var(--copper);font-size:10px;font-weight:600}
 .cart-drawer-thumb img{width:64px;height:74px;object-fit:cover;border-radius:2px}
 .cart-drawer-info{display:flex;flex-direction:column;gap:3px;min-width:0}
 .cart-drawer-name{font-weight:500;font-size:var(--text-body);line-height:1.35}
@@ -42,6 +49,13 @@
 .cart-drawer-foot dl>div:first-child{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
 .cart-drawer-foot dd{margin:0}
 .cart-drawer-foot .button{width:100%}
+.shipping-progress{margin:18px 0 22px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shipping-progress.compact{margin:0 0 16px;padding:0 0 14px;border-top:0}
+.shipping-progress-copy{display:flex;gap:9px;align-items:flex-start;font-size:10px;line-height:1.55}
+.shipping-progress-copy svg{color:var(--copper);margin-top:1px}
+.shipping-progress-track{height:3px;margin:10px 0 7px;overflow:hidden;background:#ddd1c4}
+.shipping-progress-track span{display:block;height:100%;background:var(--copper);transition:width .45s ease}
+.shipping-progress small{color:var(--muted);font-size:9px}
 .cart-drawer-secondary{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
 .cart-drawer-secondary .text-link{text-decoration:underline;text-underline-offset:4px;padding:6px 0}
 .cart-drawer-note{font-size:var(--text-caption);color:var(--muted);margin:14px 0 0;text-align:center}
@@ -56,6 +70,7 @@
  .cart-drawer-count{margin:16px 20px 2px}
  .cart-drawer-added img{width:64px;height:74px}
  .cart-drawer-added-name{font-size:19px}
+ .cart-drawer-pairing{padding-left:20px;padding-right:20px}
 }
 
 /* ---------- Schede prodotto ---------- */
@@ -86,10 +101,28 @@
 .order-summary h2{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.02em}
 .order-summary .total{font-weight:500}
 .order-summary .total dd{font-family:var(--serif);font-size:22px;letter-spacing:-.02em}
+.promotion-hint{display:flex;gap:9px;margin:16px 0 0;padding:13px;background:#f2e7d8;color:var(--muted);font-size:10px;line-height:1.6}
+.promotion-hint svg{color:var(--copper);margin-top:1px}
 .summary-assurance{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
 .summary-assurance li{display:flex;gap:11px;align-items:flex-start;font-size:var(--text-caption);color:var(--muted);line-height:1.5}
 .summary-assurance svg{color:var(--copper);margin-top:1px}
 .summary-items img{width:52px;height:60px;border-radius:2px}
+.cart-pairings{display:grid;grid-template-columns:minmax(230px,.65fr) minmax(0,1.35fr);gap:clamp(34px,6vw,88px);margin-top:80px;padding-top:48px;border-top:1px solid var(--line)}
+.cart-pairings>div:first-child>p:last-child{max-width:360px;color:var(--muted);font-size:var(--text-control);line-height:1.75}
+.products-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gift-options{margin:28px 0;padding:22px;border:1px solid var(--line);background:#f7f2eb}
+.gift-options legend{display:flex;align-items:center;gap:10px;padding:0 8px;font-family:var(--serif);font-size:20px}
+.gift-options legend svg{color:var(--copper)}
+.gift-checkbox{display:flex!important;gap:12px;align-items:flex-start;margin:0!important;cursor:pointer}
+.gift-checkbox input{width:18px;height:18px;margin-top:2px}
+.gift-checkbox span{display:grid;gap:3px}
+.gift-checkbox small{color:var(--muted);font-weight:400}
+.gift-options>label[for=gift-message]{display:grid;gap:8px;margin:20px 0 0!important}
+.gift-options textarea{min-height:96px}
+.gift-options>label[for=gift-message]>span{color:var(--muted);font-size:10px;text-align:right}
+.checkout-promotion{display:flex;gap:12px;margin:22px 0;padding:16px;border-left:2px solid var(--amber);background:#f3e8da}
+.checkout-promotion svg{color:var(--copper)}
+.checkout-promotion p{margin:0;font-size:var(--text-control);line-height:1.65}
 @media(max-width:1150px){
  .cart-row{grid-template-columns:80px 1fr auto 28px}
  .cart-row img{width:80px;height:94px}
@@ -119,6 +152,10 @@
 .verified-items .verified-total{font-weight:500}
 .verified-items .verified-total strong{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:-.02em}
 .confirmed-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.confirmed-gift{display:flex;gap:13px;max-width:560px;margin:26px auto;padding:18px;background:#f1e8dd;text-align:left}
+.confirmed-gift svg{color:var(--copper)}
+.confirmed-gift p{margin:4px 0 0;color:var(--muted);font-size:var(--text-control)}
+.verified-discount{color:#51704e}
 @keyframes confirm-pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 
 @media(prefers-reduced-motion:reduce){
@@ -126,6 +163,11 @@
  .cart-drawer:not(.is-open) .cart-drawer-panel,.cart-drawer.is-open .cart-drawer-panel{transition:none}
  .cart-drawer-added,.confirmed>svg{animation:none}
  .product-card:hover .product-image img{transform:none}
+}
+
+@media(max-width:700px){
+ .cart-pairings{grid-template-columns:1fr;margin-top:56px}.products-grid.two{gap:12px}.cart-pairings h2{font-size:34px}
+ .gift-options{padding:18px}
 }
 
 /* Le azioni del carrello restano comode anche su tablet e telefoni stretti. */

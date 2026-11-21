@@ -1,5 +1,6 @@
 import {products,productById} from '../src/data/catalog.js';
 import {info} from '../src/data/info.js';
+import {getAvailability} from '../src/data/commerce.js';
 import {AppError} from './validation.mjs';
 
 const MODEL='gemini-3.5-flash-lite';
@@ -19,7 +20,8 @@ const catalog=products.map(product=>({
  dimensioni:product.dimensions,
  tecnica:product.technique,
  ore_di_lavorazione:product.hours,
- perfetto_per:product.occasions
+ perfetto_per:product.occasions,
+ disponibilita_dimostrativa:getAvailability(product.id)
 }));
 
 const systemInstruction=`Sei l’assistente di Ca’ Lumina e parli come un commesso esperto della bottega di Murano: competente, caldo e concreto. Rispondi sempre in italiano, senza punti esclamativi e senza frasi poetiche generiche. Molti clienti cercano un regalo: aiutali a capire per chi è, l’occasione e il budget.

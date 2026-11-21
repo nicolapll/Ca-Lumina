@@ -2,12 +2,14 @@ import {useEffect,useRef} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {X,Check,ArrowRight,ShoppingBag} from 'lucide-react';
 import {useStore} from '../store.jsx';
-import {productById,money} from '../data/catalog.js';
+import {products,productById,money} from '../data/catalog.js';
+import {shippingCost} from '../data/commerce.js';
 import {Quantity} from './UI.jsx';
+import {ShippingProgress} from './ShippingProgress.jsx';
 
 // Pannello che scorre da destra dopo "Aggiungi al carrello": riepilogo rapido senza lasciare la pagina.
 export function CartDrawer(){
- const{cart,total,count,change,drawer,closeDrawer}=useStore();
+ const{cart,total,count,add,change,drawer,closeDrawer}=useStore();
  const{open,added}=drawer;
  const panel=useRef(),closeButton=useRef(),returnFocus=useRef(null);
  const location=useLocation();
@@ -35,6 +37,9 @@ export function CartDrawer(){
  },[open,closeDrawer]);
 
  const highlight=added&&productById[added.id];
+ const cartIds=new Set(cart.map(item=>item.id));
+ const suggestion=products.filter(product=>!cartIds.has(product.id)).map(product=>({product,score:cart.reduce((best,item)=>{const current=productById[item.id];return Math.max(best,(current.collection===product.collection?4:0)+(current.color===product.color?2:0)+(current.category!==product.category?1:0))},0)})).sort((a,b)=>b.score-a.score||a.product.price-b.product.price)[0]?.product;
+ const delivery=shippingCost(total);
  return <div className={'cart-drawer'+(open?' is-open':'')} inert={!open} aria-hidden={!open}>
   <div className="cart-drawer-backdrop" onClick={closeDrawer}/>
   <aside ref={panel} className="cart-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
@@ -68,10 +73,17 @@ export function CartDrawer(){
       <strong className="cart-drawer-line">{money(p.price*item.quantity)}</strong>
      </li>})}
     </ul>
+    {suggestion&&<div className="cart-drawer-pairing">
+     <img src={suggestion.image} alt=""/>
+     <div><span>Si abbina bene con</span><Link to={'/prodotto/'+suggestion.id}>{suggestion.name}</Link><small>{money(suggestion.price)}</small></div>
+     <button type="button" onClick={()=>add(suggestion.id,1)}>Aggiungi</button>
+    </div>}
     <footer className="cart-drawer-foot">
+     <ShippingProgress subtotal={total} compact/>
      <dl>
       <div><dt>Subtotale</dt><dd>{money(total)}</dd></div>
-      <div><dt>Spedizione test</dt><dd>Gratuita</dd></div>
+      <div><dt>Spedizione protetta</dt><dd>{delivery?money(delivery):'Gratuita'}</dd></div>
+      <div><dt>Totale</dt><dd>{money(total+delivery)}</dd></div>
      </dl>
      <Link to="/checkout" className="button">Procedi al checkout<ArrowRight size={17}/></Link>
      <div className="cart-drawer-secondary">
