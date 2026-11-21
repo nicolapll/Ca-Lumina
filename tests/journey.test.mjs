@@ -6,6 +6,7 @@ import {products,productGallery} from '../src/data/catalog.js';
 import {getSeo,prerenderPaths,sitemapPaths} from '../src/data/seo.js';
 import {normalizeItems} from '../server/validation.mjs';
 import {answerQuestion,info} from '../src/data/info.js';
+import {getAvailability} from '../src/data/commerce.js';
 const env={STRIPE_SECRET_KEY:'sk_test_fixture',SESSION_SECRET:'academic-only-integration-secret-32chars',SITE_URL:'https://calumina.example',NODE_ENV:'test'};
 const uuid='12345678-1234-4234-9234-123456789012';
 const reply=data=>new Response(JSON.stringify(data),{status:200});
@@ -40,7 +41,8 @@ test('Percorso API con provider simulato: due Ondina, cookie, attesa, conferma e
 });
 test('Tutti i dieci articoli hanno asset, identità univoca e prezzi autorevoli',()=>{
  assert.equal(products.length,10);assert.equal(new Set(products.map(p=>p.id)).size,10);
- for(const p of products){const gallery=productGallery(p);assert.equal(gallery.length,3);for(const image of gallery)assert.ok(existsSync(new URL('../public'+image.src,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions&&p.gesture&&p.light);const path='/prodotto/'+p.id,seo=getSeo(path);assert.equal(seo.title,p.name);assert.ok(seo.description.length>80);assert.ok(sitemapPaths.includes(path));assert.ok(prerenderPaths.includes(path))}
+ for(const p of products){const gallery=productGallery(p),availability=getAvailability(p.id);assert.equal(gallery.length,3);for(const image of gallery)assert.ok(existsSync(new URL('../public'+image.src,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions&&p.gesture&&p.light);assert.ok(availability.label&&availability.detail);const path='/prodotto/'+p.id,seo=getSeo(path);assert.equal(seo.title,p.name);assert.ok(seo.description.length>80);assert.ok(sitemapPaths.includes(path));assert.ok(prerenderPaths.includes(path))}
+ assert.ok(existsSync(new URL('../public/assets/certificato-autenticita-facsimile.svg',import.meta.url)));
  assert.equal(new Set(sitemapPaths).size,sitemapPaths.length);assert.equal(getSeo('/carrello').index,false);assert.equal(getSeo('/pagina-inesistente').index,false);
 });
 test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()=>{

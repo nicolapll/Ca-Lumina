@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">Fac-simile del certificato Ca' Lumina</title>
+  <desc id="desc">Certificato dimostrativo per il progetto accademico Ca' Lumina, non valido come autenticazione reale.</desc>
+  <rect width="1200" height="850" fill="#f9f6f1"/>
+  <rect x="42" y="42" width="1116" height="766" fill="none" stroke="#874414" stroke-width="2"/>
+  <rect x="58" y="58" width="1084" height="734" fill="none" stroke="#d8c7b5"/>
+  <text x="600" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#1c1c18">Vetreria Ca’ Lumina</text>
+  <text x="600" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" letter-spacing="5" fill="#874414">VETRI DI MURANO · PROGETTO ACCADEMICO</text>
+  <path d="M390 205H810" stroke="#d8c7b5"/>
+  <text x="600" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="58" fill="#1c1c18">Certificato di autenticità</text>
+  <text x="600" y="331" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#625d55">fac-simile dimostrativo</text>
+  <text x="165" y="425" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#874414">CREAZIONE</text>
+  <line x1="165" y1="455" x2="1035" y2="455" stroke="#b9aa9a"/>
+  <text x="165" y="525" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#874414">TECNICA E MATERIALI</text>
+  <line x1="165" y1="555" x2="1035" y2="555" stroke="#b9aa9a"/>
+  <text x="165" y="625" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#874414">NUMERO DEL PEZZO</text>
+  <line x1="165" y1="655" x2="560" y2="655" stroke="#b9aa9a"/>
+  <text x="660" y="625" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#874414">FIRMA DELLA BOTTEGA</text>
+  <line x1="660" y1="655" x2="1035" y2="655" stroke="#b9aa9a"/>
+  <rect x="360" y="704" width="480" height="50" fill="#1c1c18"/>
+  <text x="600" y="736" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#f9f6f1">NON VALIDO · FAC-SIMILE ACCADEMICO</text>
+</svg>

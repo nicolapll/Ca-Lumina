@@ -8,6 +8,7 @@ import { CartDrawer } from './CartDrawer.jsx';
 import { CookieBanner, openCookieSettings } from './CookieBanner.jsx';
 import { initAnalytics, trackPageView } from '../analytics.js';
 import { useStore } from '../store.jsx';
+import { Newsletter } from './Newsletter.jsx';
 
 const links = [
   ['/', 'Home'],
@@ -76,6 +77,7 @@ export function Layout() {
       {!hasEmbeddedHeader ? <Header /> : null}
       <main id="main" tabIndex="-1"><Outlet /></main>
       <footer ref={footerRef} className="site-footer">
+        <Newsletter />
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo />
@@ -91,6 +93,7 @@ export function Layout() {
             <Link to="/informazioni#faq">Domande frequenti</Link>
             <Link to="/preferiti">Le tue creazioni preferite</Link>
             <Link to="/contatti">Contattaci</Link>
+            <Link to="/contatti?percorso=su-misura&profilo=interior#scrivici">Su misura e professionisti</Link>
           </div>
           <div>
             <h3>L’atelier</h3>
