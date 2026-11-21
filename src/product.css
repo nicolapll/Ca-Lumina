@@ -76,7 +76,7 @@
  .product-editorial .product-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
  .product-editorial .product-info h1{font-size:38px}
  .product-editorial .product-description{font-size:var(--text-body)}
- .purchase-actions{grid-template-columns:1fr}.purchase-quantity{display:flex;align-items:center;justify-content:space-between}.product-specifications{grid-template-columns:1fr}.product-specifications>div{padding:13px 0}.product-specifications>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .purchase-actions{grid-template-columns:1fr}.purchase-quantity{display:flex;align-items:center;justify-content:space-between;font-size:var(--text-body)}.product-editorial .quantity button{width:44px;height:44px}.product-specifications{grid-template-columns:1fr}.product-specifications>div{padding:13px 0}.product-specifications>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
  .product-editorial .buy-row>.button{font-size:var(--text-control);padding:12px;gap:8px}
  .product-story{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)}
  .product-project-card{grid-column:1/-1;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px}

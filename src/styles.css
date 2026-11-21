@@ -92,3 +92,7 @@
 
 .chat-heading .icon-button,.chat-input .icon-button{width:42px;height:42px}
 .suggestions button,.chat-followups button{min-height:40px}
+
+/* Ricerca nell'header: aspetto uniforme su iOS con type=search. Classe di servizio per titoli solo per screen reader. */
+.header-search input[type=search]{-webkit-appearance:none;appearance:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
