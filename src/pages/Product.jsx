@@ -1,11 +1,15 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
-import {Heart,ArrowRight,Maximize2,X} from 'lucide-react';
+import {Heart,ArrowRight,Maximize2,X,BadgeCheck,LockKeyhole,MessageCircle,PackageCheck,RotateCcw,Truck} from 'lucide-react';
 import {products,productById,productGallery,money} from '../data/catalog.js';
-import {info} from '../data/info.js';
 import {useStore} from '../store.jsx';
 import {track,gaItem} from '../analytics.js';
 import {Breadcrumb,Quantity,Photo,ProductCard,SectionTitle,DemoNote,Empty} from '../components/UI.jsx';
+import {commercePolicy,demonstrationTestimonials,getAvailability} from '../data/commerce.js';
+
+function openAssistant(product) {
+ window.dispatchEvent(new CustomEvent('calumina:open-chat',{detail:{prompt:`Ho una domanda su ${product.name}: mi aiuti a valutare disponibilità, confezione e consegna?`}}));
+}
 
 export function Product(){
  const {id}=useParams();
@@ -17,7 +21,7 @@ function ProductDetails({product:p}){
  const [quantity,setQuantity]=useState(1),[selected,setSelected]=useState(0);
  const {add,favorite,favorites}=useStore();
  const dialog=useRef(),zoomButton=useRef();
- const saved=favorites.includes(p.id),gallery=productGallery(p),activeImage=gallery[selected];
+ const saved=favorites.includes(p.id),gallery=productGallery(p),activeImage=gallery[selected],availability=getAvailability(p.id);
  const related=products.filter(x=>x.id!==p.id).map(x=>({product:x,score:(x.collection===p.collection?3:0)+(x.category===p.category?2:0)+(x.color===p.color?1:0)})).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.product);
  useEffect(()=>{const modal=dialog.current;return()=>modal?.close()},[]);
  useEffect(()=>{const id=setTimeout(()=>track('view_item',{currency:'EUR',value:p.price/100,items:[gaItem(p)]}),80);return()=>clearTimeout(id)},[p]);
@@ -42,7 +46,7 @@ function ProductDetails({product:p}){
     <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}><span>Collezione</span>{p.collection}</Link>
     <h1>{p.name}</h1>
     <div className="product-purchase">
-     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo dimostrativo</span></p><span className="purchase-caption">Acquisto esclusivamente test</span></div>
+     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo dimostrativo</span></p><div className="product-stock"><strong>{availability.label}</strong><span>{availability.detail}</span></div></div>
      <div className="purchase-actions">
       <div className="purchase-quantity"><span>Quantità</span><Quantity value={quantity} onChange={setQuantity}/></div>
       <div className="buy-row">
@@ -52,6 +56,12 @@ function ProductDetails({product:p}){
      </div>
      {quantity>1?<p className="purchase-total" role="status">Totale per {quantity} creazioni <strong>{money(p.price*quantity)}</strong></p>:null}
      <DemoNote/>
+    </div>
+    <div className="product-trust" aria-label="Condizioni commerciali dimostrative">
+     <article><PackageCheck size={20}/><div><strong>Imballaggio protettivo</strong><span>Su misura, con copertura simulata contro la rottura</span></div></article>
+     <article><Truck size={20}/><div><strong>Consegna tracciata</strong><span>{availability.detail}</span></div></article>
+     <article><RotateCcw size={20}/><div><strong>Reso entro 14 giorni</strong><span>Scenario previsto per creazioni non personalizzate</span></div></article>
+     <article><LockKeyhole size={20}/><div><strong>Pagamento protetto</strong><span>Checkout Stripe esclusivamente in modalità test</span></div></article>
     </div>
     <p className="product-description">{p.description}</p>
     <dl className="product-specifications">
@@ -63,22 +73,31 @@ function ProductDetails({product:p}){
     </dl>
     <div className="product-availability" aria-label="Pensato per regalare">
      <p><span>Perfetto per</span>{p.occasions}</p>
-     <p><span>Nella confezione</span>Scatola regalo, biglietto e certificato numerato</p>
-     <p><span>Consegna</span>Simulata nel prototipo, nessuna spedizione reale</p>
+     <p><span>Nella confezione</span>Scatola regalo, biglietto e fac-simile del certificato numerato</p>
+     <p><span>Disponibilità</span>{availability.label} · {availability.detail}</p>
     </div>
     <div className="product-disclosures">
-     <details><summary>Identità e provenienza</summary><p>{p.name} è un concept originale del catalogo immaginario Ca’ Lumina, sviluppato per il progetto accademico JEVE e ispirato alla cultura del vetro muranese. Non corrisponde a un prodotto fisico, non è firmato e non include un certificato di autenticità reale.</p></details>
+     <details><summary>Identità, provenienza e certificato</summary><p>{p.name} è un concept originale del catalogo immaginario Ca’ Lumina, sviluppato per il progetto accademico JEVE e ispirato alla cultura del vetro muranese. Il certificato mostrato è un fac-simile e non autentica un prodotto fisico reale.</p><a className="text-link" href="/assets/certificato-autenticita-facsimile.svg" target="_blank" rel="noreferrer">Vedi il certificato fac-simile<ArrowRight size={16}/></a></details>
      <details><summary>Cura consigliata</summary><p>Per un oggetto in vetro con caratteristiche analoghe: spolverare con un panno morbido, evitare urti e sbalzi termici e non usare detergenti abrasivi. Indicazioni editoriali, non istruzioni di un produttore reale.</p></details>
-     <details><summary>Spedizioni e resi</summary><p>{info.shipping}</p><p>{info.returns}</p></details>
-     <details><summary>Hai una domanda?</summary><p>Per informazioni su {p.name}, scrivici attraverso la pagina Contatti indicando il nome della creazione.</p><Link className="text-link" to="/contatti">Vai ai contatti<ArrowRight size={16}/></Link></details>
+     <details><summary>Spedizioni e resi</summary><p>{commercePolicy.shipping}</p><p>{commercePolicy.returns}</p><p><small>{commercePolicy.disclosure}</small></p></details>
     </div>
+    <aside className="product-human-help" aria-label="Assistenza sulla creazione">
+     <MessageCircle size={24} aria-hidden="true"/>
+     <div><strong>Hai domande prima di scegliere?</strong><p>Scrivici oppure chiedi all’assistente informazioni su colore, dimensioni e consegna.</p></div>
+     <div className="product-human-actions"><Link to={`/contatti?percorso=su-misura&profilo=private&prodotto=${p.id}#scrivici`}>Scrivici</Link><button type="button" onClick={()=>openAssistant(p)}>Chiedi all’assistente</button></div>
+    </aside>
    </div>
   </div>
 
   <section className="product-story" aria-labelledby="product-story-title">
    <div className="product-story-heading"><p className="eyebrow">La storia del pezzo</p><h2 id="product-story-title">Il carattere di<br/>{p.name}</h2></div>
    <div className="product-story-copy"><article><span>01 · Il gesto</span><p>{p.gesture}</p></article><article><span>02 · Nella luce</span><p>{p.light}</p></article></div>
-   <aside className="product-project-card" aria-label="Perché è un pezzo unico"><p className="eyebrow">Perché è unico</p><p>Ogni esemplare nasce a mano: piccole bolle e lievi differenze di colore e di forma sono il segno della lavorazione, non un difetto.</p><dl><div><dt>Tecnica</dt><dd>{p.technique}</dd></div><div><dt>Tempo</dt><dd>{p.hours} di lavoro</dd></div><div><dt>Bottega</dt><dd>Fornace Tezzan, Murano</dd></div></dl></aside>
+   <aside className="product-project-card" aria-label="Perché è un pezzo unico"><p className="eyebrow">Perché è unico</p><p>Ogni esemplare nasce a mano: piccole bolle e lievi differenze di colore e di forma sono il segno della lavorazione, non un difetto.</p><dl><div><dt>Tecnica</dt><dd>{p.technique}</dd></div><div><dt>Tempo</dt><dd>{p.hours} di lavoro</dd></div><div><dt>Origine narrativa</dt><dd>Maison immaginaria di Murano</dd></div></dl></aside>
+  </section>
+
+  <section className="product-testimonials" aria-labelledby="testimonial-title">
+   <div className="product-testimonials-heading"><p className="eyebrow">PROVA SOCIALE · PROTOTIPO</p><h2 id="testimonial-title">La fiducia, vista da chi sceglie.</h2><p>Testimonianze dimostrative create per mostrare il ruolo delle recensioni in un e-commerce reale. Non provengono da clienti o acquisti effettivi.</p></div>
+   <div className="product-testimonial-grid">{demonstrationTestimonials.map(item=><blockquote key={item.context}><BadgeCheck size={19} aria-hidden="true"/><p>“{item.quote}”</p><footer>{item.context}</footer></blockquote>)}</div>
   </section>
 
   <section className="section related"><SectionTitle to="/shop" label="Tutte le creazioni">Se ti piace {p.name}</SectionTitle><p className="related-intro">Altri pezzi della stessa collezione o negli stessi colori: utili se cerchi un’alternativa o un regalo da abbinare.</p><div className="products-grid four">{related.map(x=><ProductCard key={x.id} product={x}/>)}</div></section>

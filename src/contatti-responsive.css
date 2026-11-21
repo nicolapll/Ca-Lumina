@@ -15,6 +15,7 @@
 }
 
 @media (max-width: 900px) {
+  .contatti-professionals { grid-template-columns: 1fr; gap: 38px; }
   .contatti-opening {
     grid-template-columns: 1fr;
     padding-top: 62px;
@@ -63,6 +64,11 @@
 }
 
 @media (max-width: 600px) {
+  .contatti-professionals { padding-bottom: 76px; }
+  .contatti-professional-grid { grid-template-columns: 1fr; }
+  .contatti-professional-grid button { min-height: 0; padding: 24px 0; border-top: 1px solid var(--line); border-left: 0; }
+  .contatti-professional-grid button:first-child { border-top: 0; }
+  .contatti-professional-grid strong { margin: 22px 0 12px; font-size: 27px; }
   .contatti-opening {
     padding-top: 52px;
     padding-bottom: 76px;

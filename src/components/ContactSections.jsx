@@ -1,6 +1,6 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { contactProcessSteps } from '../data/contact.js';
+import { contactProcessSteps, professionalProfiles } from '../data/contact.js';
 import { ButtonLink } from './UI.jsx';
 
 function openAssistant() {
@@ -46,6 +46,31 @@ export function ContactProcess() {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+export function ContactProfessionals({ onSelect }) {
+  return (
+    <section className="contatti-professionals" aria-labelledby="professionals-title">
+      <div className="contatti-professionals-heading" data-reveal>
+        <p className="eyebrow">SU MISURA E PROGETTI</p>
+        <h2 id="professionals-title">Una forma pensata<br />per uno spazio preciso.</h2>
+        <p>
+          Tre percorsi per descrivere esigenze diverse. La selezione prepara il
+          modulo e simula l’avvio di un brief, senza preventivo o produzione reale.
+        </p>
+      </div>
+      <div className="contatti-professional-grid">
+        {professionalProfiles.map((profile) => (
+          <button key={profile.id} type="button" onClick={() => onSelect(profile.id)} data-reveal>
+            <span>{profile.number}</span>
+            <strong>{profile.title}</strong>
+            <p>{profile.text}</p>
+            <small>Imposta il brief <ArrowRight size={15} /></small>
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

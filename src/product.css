@@ -33,6 +33,9 @@
 .product-availability span{color:var(--ink);font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .product-purchase{margin-top:27px;padding:22px 0 23px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .product-price-row{display:flex;align-items:start;justify-content:space-between;gap:18px;margin-bottom:20px}
+.product-stock{display:grid;max-width:210px;gap:3px;padding-left:16px;border-left:2px solid var(--amber);text-align:right}
+.product-stock strong{font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.25}
+.product-stock span{color:var(--muted);font-size:9px;line-height:1.55;text-transform:uppercase;letter-spacing:.06em}
 .purchase-caption{max-width:150px;color:var(--muted);font-size:9px;letter-spacing:.08em;line-height:1.55;text-align:right;text-transform:uppercase}
 .purchase-actions{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:end}
 .purchase-quantity{display:grid;gap:7px;font-size:var(--text-caption);color:var(--muted)}
@@ -45,10 +48,24 @@
 .product-editorial .wish-button{width:48px;height:50px;border-radius:0}
 .product-editorial .wish-button[aria-pressed=true]{color:var(--copper-dark);border-color:var(--copper)}
 .product-editorial .product-info .demo-note{font-size:var(--text-caption);line-height:1.7;margin:13px 0 0}
+.product-trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.product-trust article{display:grid;grid-template-columns:24px minmax(0,1fr);gap:11px;padding:17px 16px 17px 0;align-items:start}
+.product-trust article:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.product-trust article:nth-child(n+3){border-top:1px solid var(--line)}
+.product-trust svg{color:var(--copper);margin-top:2px}
+.product-trust div{display:grid;gap:4px}
+.product-trust strong{font-size:11px;line-height:1.45}
+.product-trust span{color:var(--muted);font-size:9px;line-height:1.6}
 .product-disclosures details{padding:0!important}
 .product-disclosures summary{padding:18px 0;min-height:54px;font-size:var(--text-control);line-height:1.6}
 .product-disclosures details p{margin:0 0 18px;line-height:1.85}
 .product-disclosures .text-link{margin:0 0 20px;font-size:var(--text-control)}
+.product-human-help{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;margin-top:24px;padding:22px;background:#eee5da}
+.product-human-help>svg{color:var(--copper)}
+.product-human-help strong{font-family:var(--serif);font-size:18px;font-weight:400}
+.product-human-help p{margin:5px 0 0;color:var(--muted);font-size:var(--text-caption);line-height:1.7}
+.product-human-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:10px 22px}
+.product-human-actions a,.product-human-actions button{padding:4px 0;border-bottom:1px solid var(--copper);font-size:11px;font-weight:600}
 .product-story{display:grid;grid-template-columns:minmax(230px,.82fr) minmax(280px,1.15fr) minmax(230px,.78fr);gap:clamp(32px,5vw,76px);align-items:start;margin-top:clamp(80px,10vw,138px);padding:clamp(42px,5vw,68px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .product-story-heading .eyebrow{margin:0 0 22px}
 .product-story-heading h2{margin:0;font-size:clamp(34px,3.4vw,50px);line-height:1.06;letter-spacing:-.035em}
@@ -64,6 +81,15 @@
 .product-project-card dt{margin-bottom:5px;font-size:9px;letter-spacing:.11em;text-transform:uppercase}
 .product-project-card dd{margin:0;color:rgba(255,255,255,.7);font-size:var(--text-caption);line-height:1.65}
 .product-editorial .related{margin-top:90px;padding-top:48px;border-top:1px solid var(--line)}
+.product-testimonials{display:grid;grid-template-columns:minmax(250px,.75fr) minmax(0,1.25fr);gap:clamp(40px,6vw,90px);margin-top:90px;padding:64px 0;background:linear-gradient(90deg,transparent 0,#f1e9df 13%,#f1e9df 87%,transparent 100%)}
+.product-testimonials-heading{padding-left:clamp(20px,4vw,60px)}
+.product-testimonials-heading h2{max-width:460px;font-size:clamp(34px,3.6vw,50px)}
+.product-testimonials-heading>p:last-child{max-width:470px;margin:22px 0 0;color:var(--muted);font-size:var(--text-control);line-height:1.8}
+.product-testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#cfc2b3}
+.product-testimonial-grid blockquote{display:flex;min-width:0;flex-direction:column;margin:0;padding:28px 22px;background:#f8f3ed}
+.product-testimonial-grid svg{color:var(--copper);margin-bottom:24px}
+.product-testimonial-grid p{flex:1;margin:0 0 24px;font-family:var(--serif);font-size:16px;line-height:1.7}
+.product-testimonial-grid footer{color:var(--copper-dark);font-size:9px;font-weight:600;letter-spacing:.08em;line-height:1.5;text-transform:uppercase}
 .product-editorial .related .section-heading{margin-bottom:16px}
 .product-editorial .related .section-heading h2{font-size:clamp(28px,3vw,42px)}
 .related-intro{font-size:var(--text-control);color:var(--muted);margin-bottom:30px}
@@ -82,6 +108,7 @@
  .product-project-card{grid-column:1/-1;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px}
  .product-project-card dl{display:grid;grid-template-columns:repeat(3,1fr)}
  .product-project-card dl>div{padding:14px 14px 0 0}
+ .product-testimonials{grid-template-columns:1fr;padding:48px 0}.product-testimonials-heading{padding:0 24px}.product-testimonial-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){
  .product-editorial{padding-top:22px;padding-bottom:54px}
@@ -93,6 +120,7 @@
  .product-editorial .product-info h1{font-size:42px;margin-bottom:16px}
  .product-editorial .product-collection{margin-bottom:16px}
  .product-editorial .product-description{font-size:var(--text-body);margin-top:25px;margin-bottom:24px}
+ .product-stock{max-width:170px}.product-trust{grid-template-columns:1fr}.product-trust article,.product-trust article:nth-child(even){padding:15px 0;border-left:0}.product-trust article:nth-child(n+2){border-top:1px solid var(--line)}
  .product-specifications>div{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);gap:12px}.product-specifications dt{margin:0}
  .product-editorial .buy-row>.button{font-size:var(--text-control);gap:14px}
  .product-editorial .related{padding-top:54px}
@@ -106,4 +134,5 @@
  .product-editorial .related .section-heading h2{font-size:28px}
  .related-intro{font-size:var(--text-control);line-height:1.8;margin-bottom:24px}
  .product-editorial .product-card-collection{font-size:8px;letter-spacing:.06em}
+ .product-human-help{grid-template-columns:24px minmax(0,1fr);padding:20px}.product-testimonials{margin-top:64px;background:#f1e9df}.product-testimonial-grid{grid-template-columns:1fr}.product-testimonial-grid blockquote{padding:24px}.product-testimonials-heading{padding:0 20px}
 }

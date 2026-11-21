@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ContactForm } from '../components/ContactForm.jsx';
 import {
   ContactFinal,
   ContactIntro,
+  ContactProfessionals,
   ContactProcess,
   ContactTransparency,
 } from '../components/ContactSections.jsx';
@@ -41,7 +43,19 @@ function useReveal(scope) {
 }
 
 export function Contact() {
-  const [data, setData] = useState(EMPTY_CONTACT);
+  const [params] = useSearchParams();
+  const profileParam = ['private', 'interior', 'hospitality'].includes(params.get('profilo')) ? params.get('profilo') : '';
+  const productParam = (params.get('prodotto') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 50);
+  const [data, setData] = useState(() => ({
+    ...EMPTY_CONTACT,
+    ...(params.get('percorso') === 'su-misura' || profileParam || productParam
+      ? {
+          topic: 'custom',
+          profile: profileParam || 'private',
+          message: productParam ? `Vorrei partire dalla creazione ${productParam} per immaginare un concept personalizzato.` : '',
+        }
+      : {}),
+  }));
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
@@ -69,11 +83,21 @@ export function Contact() {
     setData((current) => ({
       ...current,
       topic: value,
+      profile: value === 'custom' ? current.profile : '',
       meeting: value === 'custom' ? current.meeting : '',
     }));
-    setErrors((current) => ({ ...current, topic: '', meeting: '' }));
+    setErrors((current) => ({ ...current, topic: '', profile: '', meeting: '' }));
     setError('');
     renewRequest();
+  };
+
+  const selectProfessional = (profile) => {
+    setData((current) => ({ ...current, topic: 'custom', profile }));
+    setErrors((current) => ({ ...current, topic: '', profile: '' }));
+    setError('');
+    renewRequest();
+    document.getElementById('scrivici')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => document.getElementById('profile')?.focus({ preventScroll: true }));
   };
 
   const reset = () => {
@@ -131,6 +155,7 @@ export function Contact() {
           onReset={reset}
         />
       </section>
+      <ContactProfessionals onSelect={selectProfessional} />
       <ContactProcess />
       <ContactTransparency />
       <ContactFinal />

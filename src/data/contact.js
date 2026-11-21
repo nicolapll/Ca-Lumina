@@ -2,10 +2,32 @@ export const EMPTY_CONTACT = {
   name: '',
   email: '',
   topic: '',
+  profile: '',
   meeting: '',
   message: '',
   website: '',
 };
+
+export const professionalProfiles = [
+  {
+    id: 'private',
+    number: '01',
+    title: 'Privati e collezionisti',
+    text: 'Un pezzo per una casa, un’occasione importante o una collezione personale.',
+  },
+  {
+    id: 'interior',
+    number: '02',
+    title: 'Interior e architettura',
+    text: 'Proporzioni, palette e inserimento della creazione in un ambiente progettato.',
+  },
+  {
+    id: 'hospitality',
+    number: '03',
+    title: 'Hotel e hospitality',
+    text: 'Concept coordinati per hall, suite, ristorazione e spazi di accoglienza.',
+  },
+];
 
 export const contactProcessSteps = [
   {
