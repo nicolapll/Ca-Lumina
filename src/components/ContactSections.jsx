@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { contactProcessSteps, professionalProfiles } from '../data/contact.js';
-import { ButtonLink } from './UI.jsx';
+import { ButtonLink, Photo } from './UI.jsx';
 
 function openAssistant() {
   window.dispatchEvent(
@@ -19,6 +19,15 @@ export function ContactIntro() {
         il brief di un concept personalizzato. Raccontaci un colore, uno spazio
         o l’occasione che hai in mente.
       </p>
+      <figure className="contatti-intro-visual">
+        <Photo
+          src="/assets/about-glass-light.webp"
+          alt="Riflessi di luce su un dettaglio di vetro ambrato, rappresentazione illustrativa"
+          width="1024"
+          height="1536"
+        />
+        <figcaption><span>Materia e luce</span> Dettaglio illustrativo del vetro</figcaption>
+      </figure>
       <button type="button" className="contatti-assistant-link" onClick={openAssistant}>
         <MessageCircle size={25} />
         <span>

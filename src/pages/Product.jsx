@@ -18,13 +18,29 @@ export function Product(){
 }
 
 function ProductDetails({product:p}){
- const [quantity,setQuantity]=useState(1),[selected,setSelected]=useState(0);
+ const [quantity,setQuantity]=useState(1),[selected,setSelected]=useState(0),[mobilePurchaseVisible,setMobilePurchaseVisible]=useState(false);
  const {add,favorite,favorites}=useStore();
- const dialog=useRef(),zoomButton=useRef();
+ const dialog=useRef(),zoomButton=useRef(),purchasePanel=useRef();
  const saved=favorites.includes(p.id),gallery=productGallery(p),activeImage=gallery[selected],availability=getAvailability(p.id);
  const related=products.filter(x=>x.id!==p.id).map(x=>({product:x,score:(x.collection===p.collection?3:0)+(x.category===p.category?2:0)+(x.color===p.color?1:0)})).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.product);
  useEffect(()=>{const modal=dialog.current;return()=>modal?.close()},[]);
  useEffect(()=>{const id=setTimeout(()=>track('view_item',{currency:'EUR',value:p.price/100,items:[gaItem(p)]}),80);return()=>clearTimeout(id)},[p]);
+ useEffect(()=>{
+  const mobile=window.matchMedia('(max-width: 700px)');
+  const update=()=>{
+   const panel=purchasePanel.current;
+   setMobilePurchaseVisible(Boolean(mobile.matches&&panel&&panel.getBoundingClientRect().bottom<92));
+  };
+  update();
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  mobile.addEventListener?.('change',update);
+  return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);mobile.removeEventListener?.('change',update)};
+ },[p.id]);
+ useEffect(()=>{
+  document.body.classList.toggle('mobile-purchase-visible',mobilePurchaseVisible);
+  return()=>document.body.classList.remove('mobile-purchase-visible');
+ },[mobilePurchaseVisible]);
 
  return <div className="container page product-page product-editorial">
   <Breadcrumb items={[{label:'Shop',to:'/shop'},{label:p.category,to:'/shop?categoria='+encodeURIComponent(p.category)},{label:p.name}]}/>
@@ -45,7 +61,7 @@ function ProductDetails({product:p}){
    <div className="product-info">
     <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}><span>Collezione</span>{p.collection}</Link>
     <h1>{p.name}</h1>
-    <div className="product-purchase">
+    <div className="product-purchase" ref={purchasePanel}>
      <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo dimostrativo</span></p><div className="product-stock"><strong>{availability.label}</strong><span>{availability.detail}</span></div></div>
      <div className="purchase-actions">
       <div className="purchase-quantity"><span>Quantità</span><Quantity value={quantity} onChange={setQuantity}/></div>
@@ -88,6 +104,11 @@ function ProductDetails({product:p}){
     </aside>
    </div>
   </div>
+
+  <aside className={'product-mobile-purchase'+(mobilePurchaseVisible?' is-visible':'')} aria-label="Acquisto rapido" aria-hidden={!mobilePurchaseVisible}>
+   <div><span>{quantity>1?`${quantity} creazioni`:'Prezzo'}</span><strong>{money(p.price*quantity)}</strong></div>
+   <button type="button" onClick={()=>add(p.id,quantity)} tabIndex={mobilePurchaseVisible?0:-1}>Aggiungi al carrello<ArrowRight size={17}/></button>
+  </aside>
 
   <section className="product-story" aria-labelledby="product-story-title">
    <div className="product-story-heading"><p className="eyebrow">La storia del pezzo</p><h2 id="product-story-title">Il carattere di<br/>{p.name}</h2></div>
