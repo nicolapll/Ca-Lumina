@@ -4,7 +4,7 @@
  */
 
 /* ---------- Carrello laterale ---------- */
-.cart-drawer{position:fixed;inset:0;z-index:70;pointer-events:none}
+.cart-drawer{position:fixed;inset:0;z-index:80;pointer-events:none}
 .cart-drawer.is-open{pointer-events:auto}
 .cart-drawer-backdrop{position:absolute;inset:0;background:rgba(28,28,24,.38);opacity:0;transition:opacity .45s ease}
 .cart-drawer.is-open .cart-drawer-backdrop{opacity:1}
@@ -14,15 +14,15 @@
    non si vede scorrere. "visibility" cambia solo a fine animazione di chiusura. */
 .cart-drawer:not(.is-open) .cart-drawer-panel{visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s}
 .cart-drawer.is-open .cart-drawer-panel{visibility:visible;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility 0s}
-.cart-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;border-bottom:1px solid var(--line)}
+.cart-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line)}
 .cart-drawer-head h2{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.02em}
 .cart-drawer-head h2 svg{color:var(--copper);border:1px solid var(--copper);border-radius:50%;padding:3px;width:24px;height:24px}
-.cart-drawer-added{display:flex;gap:18px;align-items:center;padding:22px 28px;background:#f4eee6;border-bottom:1px solid var(--line);animation:drawer-rise .6s .15s both cubic-bezier(.22,1,.36,1)}
-.cart-drawer-added img{width:84px;height:96px;object-fit:cover;border-radius:2px}
+.cart-drawer-added{display:flex;gap:16px;align-items:center;padding:16px 28px;background:#f4eee6;border-bottom:1px solid var(--line);animation:drawer-rise .6s .15s both cubic-bezier(.22,1,.36,1)}
+.cart-drawer-added img{width:72px;height:82px;object-fit:cover;border-radius:2px}
 .cart-drawer-added .eyebrow{font-size:10px;letter-spacing:.2em;margin:0 0 6px;color:var(--copper);text-transform:uppercase}
 .cart-drawer-added-name{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;margin:0 0 4px;line-height:1.2}
 .cart-drawer-added-meta{font-size:var(--text-control);color:var(--muted);margin:0}
-.cart-drawer-count{font-size:var(--text-caption);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 28px 6px}
+.cart-drawer-count{font-size:var(--text-caption);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 28px 2px}
 .cart-drawer-items{list-style:none;margin:0;padding:0 28px;overflow:auto;flex:1;overscroll-behavior:contain}
 .cart-drawer-items li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 .cart-drawer-items li:last-child{border-bottom:0}
@@ -43,22 +43,22 @@
 .cart-drawer-remove{font-size:var(--text-caption);color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .cart-drawer-remove:hover{color:var(--copper-dark)}
 .cart-drawer-line{font-size:var(--text-control);font-weight:500;white-space:nowrap}
-.cart-drawer-foot{padding:20px 28px 24px;border-top:1px solid var(--line);background:var(--surface)}
-.cart-drawer-foot dl{margin:0 0 18px}
-.cart-drawer-foot dl>div{display:flex;justify-content:space-between;font-size:var(--text-control);margin-bottom:6px}
-.cart-drawer-foot dl>div:first-child{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.cart-drawer-foot{padding:14px 28px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.cart-drawer-foot dl{margin:0 0 12px}
+.cart-drawer-foot dl>div{display:flex;justify-content:space-between;font-size:var(--text-control);margin-bottom:3px}
+.cart-drawer-foot dl>div:first-child{font-family:var(--serif);font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
 .cart-drawer-foot dd{margin:0}
-.cart-drawer-foot .button{width:100%}
+.cart-drawer-foot .button{width:100%;min-height:48px;padding-top:12px;padding-bottom:12px}
 .shipping-progress{margin:18px 0 22px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.shipping-progress.compact{margin:0 0 16px;padding:0 0 14px;border-top:0}
+.shipping-progress.compact{margin:0 0 12px;padding:0 0 10px;border-top:0}
 .shipping-progress-copy{display:flex;gap:9px;align-items:flex-start;font-size:10px;line-height:1.55}
 .shipping-progress-copy svg{color:var(--copper);margin-top:1px}
 .shipping-progress-track{height:3px;margin:10px 0 7px;overflow:hidden;background:#ddd1c4}
 .shipping-progress-track span{display:block;height:100%;background:var(--copper);transition:width .45s ease}
 .shipping-progress small{color:var(--muted);font-size:9px}
-.cart-drawer-secondary{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.cart-drawer-secondary{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
 .cart-drawer-secondary .text-link{text-decoration:underline;text-underline-offset:4px;padding:6px 0}
-.cart-drawer-note{font-size:var(--text-caption);color:var(--muted);margin:14px 0 0;text-align:center}
+.cart-drawer-note{font-size:var(--text-caption);color:var(--muted);margin:8px 0 0;text-align:center}
 .cart-drawer-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 28px;text-align:center;color:var(--muted)}
 .cart-drawer-empty svg{color:var(--copper)}
 .cart-drawer-empty p{margin:0 0 8px}
@@ -67,7 +67,7 @@
  .cart-drawer-panel{width:100%;top:auto;max-height:92dvh;border-radius:14px 14px 0 0;transform:translateY(102%)}
  .cart-drawer-head,.cart-drawer-added,.cart-drawer-foot{padding-left:20px;padding-right:20px}
  .cart-drawer-items{padding:0 20px}
- .cart-drawer-count{margin:16px 20px 2px}
+ .cart-drawer-count{margin:12px 20px 2px}
  .cart-drawer-added img{width:64px;height:74px}
  .cart-drawer-added-name{font-size:19px}
  .cart-drawer-pairing{padding-left:20px;padding-right:20px}
@@ -82,7 +82,7 @@
 .product-card:hover .quick-add,.quick-add:focus-visible,.product-card:focus-within .quick-add{opacity:1;transform:none}
 /* Schermi touch: niente "hover", quindi il pulsante è sempre visibile come icona compatta */
 @media(hover:none){
- .quick-add{opacity:1;transform:none;left:auto;right:8px;bottom:8px;width:38px;height:38px;min-height:0;padding:0;border-radius:50%}
+ .quick-add{opacity:1;transform:none;left:auto;right:8px;bottom:8px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%}
  .quick-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 
@@ -127,11 +127,7 @@
  .cart-row{grid-template-columns:80px 1fr auto 28px}
  .cart-row img{width:80px;height:94px}
 }
-@media(max-width:900px) and (min-width:601px){
- .cart-row{grid-template-columns:80px 1fr 30px}
-}
 @media(max-width:600px){
- .cart-row{grid-template-columns:76px minmax(0,1fr) 28px}
  .cart-row img{width:76px;height:90px}
  .cart-item-name>a{font-size:19px}
  .cart-item-collection{letter-spacing:.1em;white-space:nowrap}
@@ -139,7 +135,6 @@
  .order-summary{padding:22px}
 }
 @media(max-width:370px){
- .cart-row{grid-template-columns:62px minmax(0,1fr) 28px}
  .cart-row img{width:62px;height:74px}
 }
 
@@ -176,21 +171,21 @@
 .cart-drawer-remove{min-height:40px}
 
 @media(max-width:900px) and (min-width:601px){
- .cart-row{grid-template-columns:80px minmax(0,1fr) 40px}
+ .cart-row{grid-template-columns:80px minmax(0,1fr) 44px}
  .cart-row .quantity{height:44px}
- .cart-row .quantity button{width:40px;height:42px}
- .cart-row>.icon-button{width:40px;height:44px}
+ .cart-row .quantity button{width:44px;height:44px}
+ .cart-row>.icon-button{width:44px;height:44px}
 }
 
 @media(max-width:600px){
- .cart-row{grid-template-columns:76px minmax(0,1fr) 40px}
+ .cart-row{grid-template-columns:76px minmax(0,1fr) 44px}
  .cart-row .quantity{height:44px}
- .cart-row .quantity button{width:40px;height:42px}
- .cart-row>.icon-button{width:40px;height:44px}
+ .cart-row .quantity button{width:44px;height:44px}
+ .cart-row>.icon-button{width:44px;height:44px}
 }
 
 @media(max-width:370px){
- .cart-row{grid-template-columns:62px minmax(0,1fr) 40px}
+ .cart-row{grid-template-columns:62px minmax(0,1fr) 44px}
 }
 
 /* ---------- Shop editoriale ---------- */
@@ -202,7 +197,7 @@
 .shop-intro>p:first-child{max-width:480px;margin:0;color:#62594f;font-family:var(--serif);font-size:clamp(17px,1.35vw,21px);line-height:1.7}
 .shop-intro .demo-note{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .shop-v2 .shop-layout{grid-template-columns:210px minmax(0,1fr);gap:clamp(34px,4.3vw,64px);margin-top:42px;align-items:start}
-.shop-v2 .filters{position:sticky;top:24px;padding:0 28px 0 0;border-right:1px solid var(--line)}
+.shop-v2 .filters{position:sticky;top:112px;max-height:calc(100svh - 136px);overflow-y:auto;overscroll-behavior:contain;padding:0 28px 0 0;border-right:1px solid var(--line)}
 .filters-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
 .filters-heading .icon-button{display:none;width:34px;height:34px}
 .shop-v2 .filters fieldset{margin-bottom:30px}
@@ -242,15 +237,17 @@
 @media(max-width:600px){
  .shop-v2{padding-top:22px;padding-bottom:65px}.shop-v2 .breadcrumb{margin-bottom:24px}.shop-masthead{gap:24px;padding:4px 0 34px}.shop-masthead h1{font-size:48px}.shop-intro>p:first-child{font-size:17px}
  .shop-v2 .shop-layout{display:flex;flex-direction:column;gap:18px;margin-top:26px}.shop-v2 .mobile-filter{display:flex;width:100%;align-items:center;justify-content:flex-start;border-radius:0}.shop-v2 .mobile-filter strong{display:grid;place-items:center;width:22px;height:22px;margin-left:auto;border-radius:50%;background:var(--copper);color:white;font-size:10px}
- .shop-v2 .filters{position:static;display:none;width:100%;padding:25px 22px;border:1px solid var(--line);background:#f4eee6}.shop-v2 .filters.expanded{display:grid;grid-template-columns:1fr 1fr;gap:27px 22px}.filters-heading{display:flex;grid-column:1/-1;margin:0}.filters-heading .icon-button{display:grid}.shop-v2 .filters fieldset{margin:0}.shop-v2 .reset{grid-column:1/-1}
- .shop-v2 .catalog{width:100%}.shop-v2 .catalog-toolbar{align-items:flex-end}.shop-v2 .catalog-toolbar label{display:grid;gap:3px;text-align:right}.shop-v2 .catalog-search input{font-size:15px!important}.shop-v2 .products-grid.three{gap:28px 12px}.shop-v2 .product-image{aspect-ratio:.9;margin-bottom:11px}.shop-v2 .product-name{font-size:17px}.shop-v2 .product-card-collection{font-size:8px;letter-spacing:.13em}.shop-v2 .quick-add{left:auto;right:8px;bottom:8px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%}.shop-v2 .quick-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .shop-v2 .filters{position:static;max-height:none;overflow:visible;display:none;width:100%;padding:25px 22px;border:1px solid var(--line);background:#f4eee6}.shop-v2 .filters.expanded{display:grid;grid-template-columns:1fr 1fr;gap:27px 22px}.filters-heading{display:flex;grid-column:1/-1;margin:0}.filters-heading .icon-button{display:grid}.shop-v2 .filters fieldset{margin:0}.shop-v2 .reset{grid-column:1/-1}
+ .shop-v2 .catalog{width:100%}.shop-v2 .catalog-toolbar{align-items:flex-end}.shop-v2 .catalog-toolbar label{display:grid;gap:3px;text-align:right}.shop-v2 .catalog-search input{font-size:15px!important}.shop-v2 .products-grid.three{gap:28px 12px}.shop-v2 .product-image{aspect-ratio:.9;margin-bottom:11px}.shop-v2 .product-name{font-size:17px}.shop-v2 .product-card-collection{font-size:8px;letter-spacing:.13em}.shop-v2 .quick-add{left:auto;right:8px;bottom:8px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%}.shop-v2 .quick-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .active-filters{margin-bottom:20px}.shop-empty{min-height:420px;padding:45px 20px}.shop-empty h2{font-size:34px}
 }
 
 /* Il campione resta minuto, ma l'area cliccabile rispetta l'uso touch. */
 .shop-v2 .swatches{gap:4px}
 .shop-v2 .swatches button{width:40px;height:40px}
-@media(max-width:600px){.shop-v2 .quick-add{width:42px;height:42px}}
+@media(max-width:600px){.shop-v2 .quick-add{width:44px;height:44px}}
+/* Tablet e schermi touch: anche nello shop il pulsante resta compatto (la regola a tutta larghezza è solo per il mouse) */
+@media(hover:none){.shop-v2 .quick-add{left:auto;right:8px;bottom:8px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%}}
 
 /* Banner cookie (Google Analytics solo con consenso) */
 .cookie-banner{position:fixed;left:24px;bottom:24px;z-index:70;width:min(440px,calc(100% - 48px));background:var(--surface);border:1px solid #c7b29c;border-radius:6px;box-shadow:0 8px 32px #38251226;padding:20px 22px;font-size:var(--text-control);line-height:1.6}
@@ -262,8 +259,35 @@
 .footer-legal{display:inline-flex;flex-wrap:wrap;gap:6px 20px}
 .footer-cookie-link{padding:0;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
 .footer-cookie-link:hover{color:#f6bc76}
-@media(max-width:600px){.cookie-banner{left:12px;right:12px;bottom:12px;width:auto;padding:16px 18px}.cookie-banner-title{font-size:18px}}
+@media(max-width:600px){.cookie-banner{left:12px;right:12px;bottom:12px;width:auto;padding:16px 18px}.cookie-banner-title{font-size:18px}.footer-legal a,.footer-cookie-link{display:inline-flex;align-items:center;min-height:44px}}
 
 /* Scheda prodotto: "Perché è unico" (brand identity) */
 .product-project-card>p:not(.eyebrow){margin:0 0 18px;color:rgba(255,255,255,.82);font-size:var(--text-control);line-height:1.7}
 @media(min-width:701px) and (max-width:900px){.product-project-card>p:not(.eyebrow),.product-project-card dl{grid-column:2}}
+
+/* Checkout: testo esplicativo leggibile e indicatore di caricamento sul pulsante */
+.checkout-form .checkout-help{font-size:var(--text-body);color:var(--ink)}
+.button-spinner{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:button-spin .8s linear infinite}
+@keyframes button-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.button-spinner{animation:none;border-right-color:currentColor;opacity:.6}}
+
+/* Carrello laterale: il riquadro "appena aggiunto" scivola a sinistra dissolvendosi, poi si chiude e l'elenco sale. */
+.cart-drawer-added-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s .2s cubic-bezier(.22,1,.36,1)}
+.cart-drawer-added-wrap>.cart-drawer-added{min-height:0;overflow:hidden;transition:padding .45s .2s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.cart-drawer-added-wrap.is-leaving{grid-template-rows:0fr}
+.cart-drawer-added-wrap.is-leaving>.cart-drawer-added{padding-top:0;padding-bottom:0;border-bottom-color:transparent;animation:drawer-dismiss .5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes drawer-dismiss{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-72px)}}
+@media(prefers-reduced-motion:reduce){.cart-drawer-added-wrap,.cart-drawer-added-wrap>.cart-drawer-added{transition:none}.cart-drawer-added-wrap.is-leaving>.cart-drawer-added{animation:none;opacity:0}}
+
+/* Carrello laterale su schermi poco alti (es. portatili): si compatta la parte fissa per lasciare più spazio ai prodotti. */
+.shipping-progress.compact .shipping-progress-track{margin:8px 0 5px}
+@media(max-height:760px){
+ .cart-drawer-head{padding-top:12px;padding-bottom:12px}
+ .cart-drawer-count{margin-top:10px}
+ .cart-drawer-foot{padding-top:10px;padding-bottom:12px}
+ .cart-drawer-secondary{margin-top:4px}
+ .cart-drawer-note{display:none}
+ .cart-drawer-pairing{padding-top:8px;padding-bottom:8px}
+ .cart-drawer-pairing img{width:40px;height:46px}
+}
+@media(max-height:600px){.cart-drawer-pairing{display:none}}

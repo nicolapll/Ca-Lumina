@@ -22,7 +22,7 @@ export function Layout() {
   const { toast, storageError } = useStore();
   const location = useLocation();
   const footerRef = useRef();
-  const hasEmbeddedHeader = ['/', '/chi-siamo'].includes(location.pathname);
+  const hasEmbeddedHeader = location.pathname === '/';
 
   useEffect(() => {
     if (location.hash) {
@@ -74,7 +74,7 @@ export function Layout() {
   return (
     <>
       <a href="#main" className="skip-link">Vai al contenuto</a>
-      {!hasEmbeddedHeader ? <Header /> : null}
+      {!hasEmbeddedHeader ? <Header immersive solid inflow /> : null}
       <main id="main" tabIndex="-1"><Outlet /></main>
       <footer ref={footerRef} className="site-footer">
         <Newsletter />

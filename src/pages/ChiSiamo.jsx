@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { ArrowDown } from 'lucide-react';
-import { Header } from '../components/Header.jsx';
 import { ButtonLink, Photo } from '../components/UI.jsx';
 import '../chi-siamo.css';
 
@@ -74,7 +73,6 @@ export function ChiSiamo() {
   return (
     <div className="chisiamo-page">
       <section className="chisiamo-hero" aria-labelledby="chisiamo-title">
-        <Header immersive />
         <Photo
           src="/assets/about-glass-abstract-v2.webp"
           alt="Dettaglio astratto di vetro ambrato attraversato dalla luce, rappresentazione illustrativa"

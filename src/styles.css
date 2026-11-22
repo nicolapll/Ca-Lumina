@@ -47,7 +47,6 @@
  .section-heading .text-link{max-width:none;text-align:left;justify-content:flex-start}
  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
  .filters label{line-height:1.6;min-height:32px}
- .cart-row{grid-template-columns:70px minmax(0,1fr) 28px}
  .cart-row>a:first-child{grid-row:1/4}
  .cart-row>.icon-button{grid-column:3;grid-row:1}
  .cart-row>strong{grid-column:2;grid-row:3;text-align:left}
@@ -56,10 +55,10 @@
 /* Header: libero su desktop, compatto e raggiungibile durante lo scroll su mobile. */
 @media(max-width:900px){
  .site-header:not(.immersive-header){position:sticky;top:0;z-index:30}
+ html{scroll-padding-top:96px}
 }
 @media(max-width:370px){
  .filters{grid-template-columns:minmax(0,1fr)}
- .cart-row{grid-template-columns:58px minmax(0,1fr) 28px}
 }
 /* Checkout: su telefono i tre passaggi stanno su tre colonne, numero sopra il testo */
 @media(max-width:600px){
@@ -83,7 +82,7 @@
 @media(max-width:600px){
  .header-inner{gap:8px}
  .header-actions .icon-button{flex:0 0 40px;width:40px;height:44px;padding:9px}
- .quick-add{width:42px!important;height:42px!important}
+ .quick-add{width:44px!important;height:44px!important}
 }
 
 @media(max-width:370px){
@@ -93,6 +92,10 @@
 
 .chat-heading .icon-button,.chat-input .icon-button{width:42px;height:42px}
 .suggestions button,.chat-followups button{min-height:40px}
+
+/* Ricerca nell'header: aspetto uniforme su iOS con type=search. Classe di servizio per titoli solo per screen reader. */
+.header-search input[type=search]{-webkit-appearance:none;appearance:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Newsletter commerciale dimostrativa: una fascia editoriale prima del footer. */
 .footer-newsletter{max-width:1312px;margin:0 auto 48px;padding:0 0 44px;border-bottom:1px solid #5b554c;display:grid;grid-template-columns:minmax(280px,.8fr) minmax(360px,1.2fr);gap:clamp(40px,8vw,120px);align-items:end}

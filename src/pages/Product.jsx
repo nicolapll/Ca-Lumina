@@ -14,7 +14,7 @@ function openAssistant(product) {
 export function Product(){
  const {id}=useParams();
  const product=Object.hasOwn(productById,id)?productById[id]:null;
- return product?<ProductDetails key={id} product={product}/>:<div className="container page"><Empty title="Creazione non trovata">Questo prodotto non è presente nel catalogo.</Empty></div>;
+ return product?<ProductDetails key={id} product={product}/>:<div className="container page"><h1 className="sr-only">Creazione non trovata</h1><Empty title="Creazione non trovata">Questo prodotto non è presente nel catalogo.</Empty></div>;
 }
 
 function ProductDetails({product:p}){

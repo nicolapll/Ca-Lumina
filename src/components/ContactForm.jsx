@@ -21,7 +21,7 @@ function ContactSuccess({ onReset }) {
         Il servizio di recapito ha accettato il messaggio di prova insieme alle
         preferenze selezionate.
       </p>
-      <button className="button secondary" onClick={onReset}>
+      <button type="button" className="button secondary" onClick={onReset}>
         Scrivi un nuovo messaggio
       </button>
     </div>
@@ -53,6 +53,7 @@ export function ContactForm({
             <input
               id="name"
               name="name"
+              type="text"
               autoComplete="name"
               required
               maxLength={100}
