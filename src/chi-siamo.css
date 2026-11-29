@@ -59,10 +59,10 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at 28% 48%,
-    rgba(249, 246, 241, 0.62) 0%,
-    rgba(249, 246, 241, 0.38) 44%,
-    rgba(249, 246, 241, 0.12) 64%,
-    rgba(249, 246, 241, 0) 80%
+    rgba(246,246,246, 0.62) 0%,
+    rgba(246,246,246, 0.38) 44%,
+    rgba(246,246,246, 0.12) 64%,
+    rgba(246,246,246, 0) 80%
   );
 }
 
@@ -80,7 +80,7 @@
   font-weight: 500;
   line-height: 1.75;
   margin-bottom: 34px;
-  text-shadow: 0 1px 14px rgba(249, 246, 241, 0.78);
+  text-shadow: 0 1px 14px rgba(246,246,246, 0.78);
 }
 
 .chisiamo-line-link {
@@ -91,11 +91,11 @@
   border-bottom: 1px solid var(--copper);
   font-size: 14px;
   font-weight: 600;
-  text-shadow: 0 1px 12px rgba(249, 246, 241, 0.74);
+  text-shadow: 0 1px 12px rgba(246,246,246, 0.74);
 }
 
 .chisiamo-manifesto {
-  background: #1b1b17;
+  background: #1b1b1b;
   color: var(--ivory);
   padding: clamp(88px, 10vw, 148px) var(--space);
 }
@@ -121,7 +121,7 @@
 }
 
 .chisiamo-manifesto p {
-  color: #d8d2c8;
+  color: #d3d3d3;
   font-family: var(--serif);
   font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.75;

@@ -61,7 +61,7 @@ body.contact-page-active .chat-launcher {
   max-width: 540px;
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.8;
-  color: #5f5a53;
+  color: #5b5b5b;
   margin-bottom: 30px;
 }
 
@@ -94,7 +94,7 @@ body.contact-page-active .chat-launcher {
   gap: 16px;
   margin: 0;
   padding: 26px 16px 11px;
-  background: linear-gradient(transparent, rgba(32, 28, 22, .62));
+  background: linear-gradient(transparent, rgba(29,29,29, .62));
   color: white;
   font-size: 9px;
   letter-spacing: .04em;
@@ -140,14 +140,14 @@ body.contact-page-active .chat-launcher {
 .contatti-form-panel {
   position: relative;
   border-top: 2px solid #a55d1c;
-  background: #23211c;
+  background: #212121;
   color: var(--ivory);
   padding: clamp(32px, 3vw, 44px);
   min-height: 590px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  box-shadow: 0 26px 70px rgba(52, 32, 15, .08);
+  box-shadow: 0 26px 70px rgba(36,36,36, .08);
 }
 
 .contatti-form-heading {
@@ -161,7 +161,7 @@ body.contact-page-active .chat-launcher {
 }
 
 .contatti-form-heading p {
-  color: #bdb6ab;
+  color: #b7b7b7;
   font-size: 13px;
   margin: 0;
 }
@@ -178,7 +178,7 @@ body.contact-page-active .chat-launcher {
 }
 
 .contatti-field > label span {
-  color: #aaa39a;
+  color: #a4a4a4;
   font-weight: 400;
 }
 
@@ -186,7 +186,7 @@ body.contact-page-active .chat-launcher {
 .contatti-form-panel .contatti-field select,
 .contatti-form-panel .contatti-field textarea {
   width: 100%;
-  border: 1px solid #8c867d;
+  border: 1px solid #878787;
   border-radius: 0;
   background: transparent;
   color: var(--ivory);
@@ -205,7 +205,7 @@ body.contact-page-active .chat-launcher {
 
 .contatti-form-panel .contatti-field input::placeholder,
 .contatti-form-panel .contatti-field textarea::placeholder {
-  color: #aaa39a;
+  color: #a4a4a4;
 }
 
 .contatti-form-panel .contatti-field select {
@@ -227,7 +227,7 @@ body.contact-page-active .chat-launcher {
 }
 
 .contatti-hint {
-  color: #aaa39a;
+  color: #a4a4a4;
 }
 
 .field-error {
@@ -235,7 +235,7 @@ body.contact-page-active .chat-launcher {
 }
 
 .contatti-privacy-note {
-  color: #aaa39a;
+  color: #a4a4a4;
   font-size: 11px;
   line-height: 1.6;
   margin: 4px 0 18px;
@@ -250,7 +250,7 @@ body.contact-page-active .chat-launcher {
 .contatti-form-panel .error-box {
   margin: 0 0 16px;
   padding: 11px 13px;
-  border: 1px solid #b16c55;
+  border: 1px solid #7e7e7e;
   color: #ffd2c1;
   font-size: 12px;
 }
@@ -285,13 +285,13 @@ body.contact-page-active .chat-launcher {
 }
 
 .contatti-success p {
-  color: #c9c2b8;
+  color: #c3c3c3;
   max-width: 430px;
   margin: 0 auto 28px;
 }
 
 .contatti-success .secondary {
-  border-color: #a79f94;
+  border-color: #a0a0a0;
   color: var(--ivory);
 }
 
@@ -346,7 +346,7 @@ body.contact-page-active .chat-launcher {
 }
 
 .contatti-transparency {
-  background: #1b1b17;
+  background: #1b1b1b;
   color: var(--ivory);
   padding: clamp(70px, 7.5vw, 112px) var(--space);
 }
@@ -372,11 +372,11 @@ body.contact-page-active .chat-launcher {
 
 .contatti-transparency-copy {
   padding-left: 44px;
-  border-left: 1px solid #817a70;
+  border-left: 1px solid #7b7b7b;
 }
 
 .contatti-transparency-copy p {
-  color: #d4cec4;
+  color: #cfcfcf;
   font-size: clamp(14px, 1.25vw, 17px);
   line-height: 1.8;
   margin-bottom: 28px;
@@ -435,10 +435,10 @@ body.contact-page-active .chat-launcher {
 .contatti-professional-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .contatti-professional-grid button { display: flex; min-height: 330px; flex-direction: column; align-items: flex-start; padding: 26px 24px; border-left: 1px solid var(--line); text-align: left; transition: background-color 180ms ease, transform 180ms ease; }
 .contatti-professional-grid button:first-child { border-left: 0; }
-.contatti-professional-grid button:hover { background: #efe6da; transform: translateY(-3px); }
+.contatti-professional-grid button:hover { background: #e7e7e7; transform: translateY(-3px); }
 .contatti-professional-grid button > span { color: var(--copper); font-family: var(--serif); font-size: 30px; }
 .contatti-professional-grid strong { margin: 54px 0 15px; font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.2; }
-.contatti-professional-grid p { flex: 1; color: #625d56; font-size: 13px; line-height: 1.75; }
+.contatti-professional-grid p { flex: 1; color: #5e5e5e; font-size: 13px; line-height: 1.75; }
 .contatti-professional-grid small { display: flex; align-items: center; gap: 9px; padding-bottom: 5px; border-bottom: 1px solid var(--copper); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {

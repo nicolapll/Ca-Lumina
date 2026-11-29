@@ -3,9 +3,8 @@ import {Header} from '../components/Header.jsx';
 import {Link} from 'react-router-dom';
 import {ArrowDown,ArrowRight,MessageCircle} from 'lucide-react';
 import {ButtonLink,ProductCard,Photo} from '../components/UI.jsx';
-import {products,collections,money} from '../data/catalog.js';
+import {products,collections} from '../data/catalog.js';
 
-const featured=products.find(product=>product.id==='ondina');
 const selectedIds=['laguna','rio','millefiori','soffio'];
 const selectedProducts=selectedIds.map(id=>products.find(product=>product.id===id)).filter(Boolean);
 const collectionStories=[
@@ -33,9 +32,9 @@ export function CollectionGrid(){return <div className="collection-grid">{collec
 
 export function Atelier(){return <section className="atelier"><Photo src="/assets/fornace.webp" alt="Rappresentazione della lavorazione del vetro in fornace, immagine generata" width="900" height="675"/><div className="atelier-copy"><p className="eyebrow">CHI SIAMO</p><h2>Una fornace di Murano,<br/>dal 1924</h2><p>Mauro e Laura Tezzan l’hanno fondata cento anni fa. Oggi la terza generazione soffia ancora ogni pezzo a mano.</p><ButtonLink to="/chi-siamo">Scopri la nostra storia</ButtonLink></div></section>}
 
-function EditorialCollections(){return <div className="home-collection-mosaic">{collections.map((collection,index)=><Link className={'home-collection-card home-collection-card-'+(index+1)} key={collection.name} to={'/shop?collezione='+encodeURIComponent(collection.name)} data-reveal><Photo src={'/assets/'+collection.image+'.webp'} alt={'Collezione '+collection.name+', immagine illustrativa'} width={index===0?'1000':'700'} height={index===0?'1200':'700'}/><span className="home-collection-shade"/><span className="home-collection-number">0{index+1}</span><span className="home-collection-copy"><small>COLLEZIONE</small><strong>{collection.name}</strong><em>{collection.description}</em><span>Esplora <ArrowRight size={18}/></span></span></Link>)}</div>}
 
-function Concierge(){const prompts=['Cerco un regalo sotto i 500 euro','Un regalo per un anniversario','Un pezzo per una casa nuova'];return <section className="home-concierge" aria-labelledby="concierge-title"><div className="home-concierge-image" data-reveal><Photo src="/assets/soffio.webp" alt="Scultura Soffio in vetro trasparente e blu, immagine illustrativa" width="900" height="1100"/><span>UN CONSIGLIO<br/>DALLA BOTTEGA</span></div><div className="home-concierge-copy" data-reveal><div className="home-concierge-icon"><MessageCircle size={23}/></div><p className="eyebrow">ASSISTENTE CA’ LUMINA</p><h2 id="concierge-title">Non sai cosa scegliere?<br/>Chiedi a noi.</h2><p>Dicci per chi è il regalo, l’occasione e il budget. L’assistente ti propone i pezzi più adatti del catalogo, come farebbe un commesso in bottega.</p><div className="home-concierge-prompts" aria-label="Domande suggerite">{prompts.map(prompt=><button key={prompt} onClick={()=>openConcierge(prompt)}>{prompt}<ArrowRight size={16}/></button>)}</div><button className="button home-concierge-button" onClick={()=>openConcierge()}>Parla con l’assistente<MessageCircle size={18}/></button></div></section>}
+
+function Section({id,label,title,cta,to,onClick,dark=false,children}){return <section className={'lv-section'+(dark?' lv-dark':'')} id={id} aria-labelledby={id+'-title'}><div className="lv-head" data-reveal><p className="lv-label">{label}</p><h2 id={id+'-title'}>{title}</h2>{cta?(to?<Link className="button" to={to}>{cta}</Link>:<button type="button" className="button" onClick={onClick}>{cta}</button>):null}</div>{children}</section>}
 
 export function Home(){
  const[photoReady,setPhotoReady]=useState(false);
@@ -49,31 +48,39 @@ export function Home(){
   observer.observe(sentinel);
   return()=>observer.disconnect();
  },[]);
- return <div className="home-v2">
+ return <div className="home-v2 home-lv">
   <Header immersive solid={solid}/>
   <section className="hero immersive-hero home-hero" aria-label="Vetri di Murano">
    <div id="home-top-sentinel" className="home-top-sentinel" aria-hidden="true"/>
    <picture className={'hero-picture'+(photoReady?' photo-ready':'')}><img src="/assets/foto/maestro-soffia.jpg" alt="Un maestro vetraio di Murano soffia nella canna per dare forma al vetro incandescente" className="hero-image" width="1920" height="1253" fetchPriority="high" onLoad={()=>setPhotoReady(true)}/></picture>
    <span className="hero-shade" aria-hidden="true"/>
-   <div className="hero-content"><p className="eyebrow">FORNACE TEZZAN · MURANO, DAL 1924</p><h1>Dentro ogni vaso,<span className="hero-title-continuation"> un respiro.</span></h1><p className="hero-description">Quello del maestro che l’ha soffiato,<br className="desktop-break"/> nella fornace che la famiglia Tezzan<br className="desktop-break"/> accende ogni mattina da cento anni.</p><div className="hero-buttons"><ButtonLink to="/shop">Scegli un pezzo</ButtonLink><ButtonLink to="/chi-siamo" secondary>Entra in fornace</ButtonLink></div></div>
-   <a className="home-scroll-cue" href="#materia"><span>SCOPRI LA BOTTEGA</span><ArrowDown size={18}/></a>
+   <div className="hero-content"><p className="eyebrow">FORNACE TEZZAN · MURANO, DAL 1924</p><h1>Dentro ogni vaso,<span className="hero-title-continuation"> un respiro.</span></h1><div className="hero-buttons"><Link className="button" to="/shop">Scopri le creazioni</Link></div></div>
+   <a className="home-scroll-cue" href="#collezioni"><span>SCOPRI LA BOTTEGA</span><ArrowDown size={18}/></a>
   </section>
 
-  <section className="home-bridge" id="materia" aria-labelledby="bridge-title"><div className="home-bridge-inner" data-reveal><p className="eyebrow">CA’ LUMINA · MURANO</p><h2 id="bridge-title">Nessun pezzo è uguale<br/><em>a un altro.</em></h2><p>Il vetro esce dal forno a 1.100 gradi e ha pochi minuti prima di indurirsi. In quel tempo il maestro lo gira, lo soffia, lo stringe con le pinze. Guardalo da vicino: una bolla, una riga più spessa, un colore che sfuma. È lì che si vede la mano.</p></div></section>
+  <Section id="collezioni" label="LE COLLEZIONI" title="Tre generazioni, tre stili" cta="Tutte le collezioni" to="/collezioni">
+   <div className="lv-tiles lv-tiles-3">{collections.map((collection,index)=><Link className="lv-tile lv-tile-light" key={collection.name} to={'/shop?collezione='+encodeURIComponent(collection.name)} data-reveal><span className="lv-tile-copy"><strong>{collection.name}</strong><small>{['Dal 1924','Dal 1989','Dal 1958'][index]} · {collection.description}</small></span><Photo src={'/assets/'+collection.image+'.webp'} alt={'Collezione '+collection.name+', immagine illustrativa'} width="700" height="700"/></Link>)}</div>
+  </Section>
 
-  <section className="home-material" aria-labelledby="material-title"><div className="home-material-inner"><div className="home-material-visual" data-reveal><Photo src="/assets/foto/fornace-bocca.jpg" alt="La bocca del forno di una fornace di Murano, con il vetro fuso che brilla all’interno" width="1300" height="975"/><span className="home-material-caption">La bocca del forno<br/>Murano, 1.100 °C</span></div><div className="home-material-copy" data-reveal><p className="eyebrow">DALLA FORNACE A CASA TUA</p><h2 id="material-title">Da noi<br/>a chi lo riceve.</h2><p className="home-material-intro">Lo prepariamo come se dovessimo portarlo noi, a mano, fino alla sua porta.</p><ol><li><span>01</span><div><strong>Firmato da chi l’ha fatto</strong><p>Sul fondo di ogni pezzo c’è la firma del maestro che l’ha soffiato.</p></div></li><li><span>02</span><div><strong>Pronto da regalare</strong><p>Una scatola chiara, un biglietto con le tue parole e il certificato numerato.</p></div></li><li><span>03</span><div><strong>Arriva intatto</strong><p>Imballo fatto su misura e spedizione assicurata contro la rottura.</p></div></li></ol><Link className="home-line-link" to="/chi-siamo">Conosci la famiglia Tezzan<ArrowRight size={18}/></Link></div></div></section>
+  <Section id="fornace" label="LA FORNACE" title="Cento anni nella stessa fornace" cta="La nostra storia" to="/chi-siamo">
+   <div className="lv-tiles lv-tiles-2">
+    <Link className="lv-tile lv-tile-photo" to="/chi-siamo#processo" data-reveal><Photo src="/assets/foto/fornace-bocca.jpg" alt="La bocca del forno di una fornace di Murano, con il vetro fuso che brilla all’interno" width="1300" height="975"/><span className="lv-tile-copy"><strong>Il forno a 1.100 gradi</strong><small>Il vetro ha pochi minuti prima di indurirsi</small></span></Link>
+    <Link className="lv-tile lv-tile-photo" to="/chi-siamo#storia" data-reveal><Photo src="/assets/foto/murano-canal-grande.jpg" alt="Il Canal Grande di Murano al tramonto, con le case affacciate sull’acqua" width="1920" height="1280"/><span className="lv-tile-copy"><strong>Murano, dal 1924</strong><small>Tre generazioni della famiglia Tezzan</small></span></Link>
+   </div>
+  </Section>
 
-  <section className="home-collections" aria-labelledby="collections-title"><div className="home-section-heading" data-reveal><div><p className="eyebrow">TRE STILI, PER OGNI CASA</p><h2 id="collections-title">Le collezioni</h2></div><p>Classica per chi ama i colori caldi,<br/>Contemporanea per gli interni moderni, Millefiori per chi vuole colore.</p></div><EditorialCollections/></section>
+  <Section id="regali" label="IDEE REGALO" title="I pezzi più scelti" cta="Tutto lo shop" to="/shop">
+   <div className="products-grid four" data-reveal>{selectedProducts.map(product=><ProductCard key={product.id} product={product}/>)}</div>
+  </Section>
 
-  <section className="home-featured" aria-labelledby="featured-title"><div className="home-featured-copy" data-reveal><p className="eyebrow">OPERA IN PRIMO PIANO · COLLEZIONE CLASSICA</p><h2 id="featured-title">{featured.name}</h2><p className="home-featured-lead">{featured.description}</p><dl><div><dt>Materia</dt><dd>{featured.material}</dd></div><div><dt>Dimensioni</dt><dd>{featured.dimensions}</dd></div><div><dt>Prezzo</dt><dd>{money(featured.price)}</dd></div></dl><ButtonLink to={'/prodotto/'+featured.id}>Scopri la creazione</ButtonLink></div><Link className="home-featured-image" to={'/prodotto/'+featured.id} aria-label={'Scopri '+featured.name} data-reveal><Photo src={featured.image} alt={featured.name+' in vetro ambrato, immagine illustrativa'} width="1100" height="1100"/><span>ON<br/>DI<br/>NA</span></Link></section>
-
-  <Concierge/>
-
-  <section className="home-selected" aria-labelledby="selected-title"><div className="home-section-heading" data-reveal><div><p className="eyebrow">I PIÙ SCELTI PER UN REGALO</p><h2 id="selected-title">Idee regalo</h2></div><Link className="home-line-link" to="/shop">Vai allo shop<ArrowRight size={18}/></Link></div><div className="products-grid four" data-reveal>{selectedProducts.map(product=><ProductCard key={product.id} product={product}/>)}</div></section>
-
-  <section className="home-origin" aria-labelledby="origin-title"><Photo src="/assets/foto/murano-canal-grande.jpg" alt="Il Canal Grande di Murano al tramonto, con le case affacciate sull’acqua" width="1920" height="1280"/><span className="home-origin-shade"/><div className="home-origin-copy" data-reveal><p className="eyebrow">MURANO · VENEZIA</p><h2 id="origin-title">Tre generazioni<br/>nella stessa fornace.</h2><p>Nel 1924 Mauro Tezzan accende il suo primo forno a due passi dal canale. Laura disegna i decori su un quaderno che la nipote Elena tiene ancora aperto sul banco.</p><ButtonLink to="/chi-siamo" secondary>La nostra storia</ButtonLink></div></section>
-
-  <section className="home-final" aria-labelledby="final-title" data-reveal><p className="eyebrow">DALLA FORNACE TEZZAN</p><h2 id="final-title">Fra cinquant’anni<br/>sarà ancora sul tavolo di qualcuno.</h2><div><ButtonLink to="/shop">Scegli un pezzo</ButtonLink></div></section>
+  <section className="lv-section lv-dark lv-manifesto" aria-labelledby="manifesto-title">
+   <div className="lv-manifesto-inner" data-reveal>
+    <p className="lv-label">DALLA BOTTEGA</p>
+    <h2 id="manifesto-title" className="sr-only">Nessun pezzo è uguale a un altro</h2>
+    <p className="lv-manifesto-text">Nessun pezzo è uguale a un altro. Il maestro gira, soffia e stringe il vetro finché prende forma: una bolla, una riga più spessa, un colore che sfuma. È lì che si vede la mano. Ogni pezzo è firmato sul fondo, arriva con il suo certificato numerato e in una scatola pronta da regalare.</p>
+    <div className="lv-manifesto-actions"><button type="button" className="button" onClick={()=>openConcierge()}>Chiedi all’assistente</button><Link className="button" to="/contatti?percorso=su-misura&profilo=private#scrivici">Un pezzo su misura</Link></div>
+   </div>
+  </section>
  </div>
 }
 

@@ -41,6 +41,21 @@ const principles = [
   },
 ];
 
+const people = [
+  { name: 'Elena Tezzan', role: 'Terza generazione, guida la bottega', text: 'Disegna le nuove forme con i maestri e segue ogni pezzo fino alla spedizione.' },
+  { name: 'Andrea Zennaro', role: 'Maestro vetraio · Classica', text: 'In fornace dal 1994. Le costolature a spirale dell’Ondina sono sue.' },
+  { name: 'Lucia Boscolo', role: 'Maestra delle murrine · Millefiori', text: 'Taglia a mano ogni fetta di canna. Ha imparato da Giorgio Tezzan.' },
+  { name: 'Davide Vianello', role: 'Maestro vetraio · Contemporanea', text: 'In fornace dal 2006. Lavora i blu e i pezzi sommersi.' },
+  { name: 'Paolo Bertoldo', role: 'Molatura e finitura', text: 'Controlla, firma e prepara ogni pezzo con il suo certificato.' },
+];
+
+const chapters = [
+  ['chi-siamo', 'Chi siamo'],
+  ['storia', 'La storia'],
+  ['processo', 'Come nasce un pezzo'],
+  ['persone', 'Le persone'],
+];
+
 function useReveal() {
   useEffect(() => {
     const elements = [...document.querySelectorAll('.chisiamo-page [data-reveal]')];
@@ -72,30 +87,28 @@ export function ChiSiamo() {
 
   return (
     <div className="chisiamo-page">
-      <section className="chisiamo-hero" aria-labelledby="chisiamo-title">
+      <section className="lv-about-intro" id="chi-siamo" aria-labelledby="chisiamo-title">
+        <p className="lv-label">Chi siamo</p>
+        <h1 id="chisiamo-title">Tre generazioni.<br />Una fornace a Murano.</h1>
+        <p>
+          Dal 1924 la famiglia Tezzan soffia il vetro a mano. Pochi pezzi al
+          mese, ognuno firmato e accompagnato dal suo certificato.
+        </p>
+      </section>
+
+      <nav className="lv-subnav lv-about-subnav" aria-label="Sezioni della pagina">
+        {chapters.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+      </nav>
+
+      <figure className="lv-about-photo">
         <Photo
-          src="/assets/about-glass-abstract-v2.webp"
-          alt="Dettaglio astratto di vetro ambrato attraversato dalla luce, rappresentazione illustrativa"
-          width="1536"
-          height="1024"
-          className="chisiamo-hero-image"
+          src="/assets/foto/vetro-canna.jpg"
+          alt="Vetro appena soffiato, ancora incandescente sulla canna, in bianco e nero"
+          width="1400"
+          height="933"
           eager
         />
-        <div className="chisiamo-hero-copy" data-reveal>
-          <h1 id="chisiamo-title">
-            Tre generazioni.
-            <br />
-            Una fornace a Murano.
-          </h1>
-          <p>
-            Dal 1924 la famiglia Tezzan soffia il vetro a mano. Pochi pezzi
-            al mese, ognuno firmato e accompagnato dal suo certificato.
-          </p>
-          <a className="chisiamo-line-link" href="#storia">
-            Scopri la storia <ArrowDown size={17} />
-          </a>
-        </div>
-      </section>
+      </figure>
 
       <section className="chisiamo-manifesto" aria-labelledby="manifesto-title">
         <div className="chisiamo-manifesto-inner" data-reveal>
@@ -140,13 +153,13 @@ export function ChiSiamo() {
         <div className="chisiamo-story-gallery" aria-label="Gesti e luoghi del racconto Ca’ Lumina">
           <figure className="chisiamo-story-gesture" data-reveal>
             <Photo
-              src="/assets/foto/vetro-canna.jpg"
-              alt="Vetro appena soffiato, ancora incandescente sulla canna"
-              width="1400"
-              height="933"
+              src="/assets/foto/fornace-bocca.jpg"
+              alt="La bocca del forno di una fornace di Murano"
+              width="1300"
+              height="975"
               className="chisiamo-story-image"
             />
-            <figcaption>Il vetro appena uscito dal forno, ancora sulla canna</figcaption>
+            <figcaption>La bocca del forno, a 1.100 gradi</figcaption>
           </figure>
           <figure className="chisiamo-story-place" data-reveal>
             <Photo
@@ -161,7 +174,7 @@ export function ChiSiamo() {
         </div>
       </section>
 
-      <section className="chisiamo-process" aria-labelledby="process-title">
+      <section className="chisiamo-process" id="processo" aria-labelledby="process-title">
         <figure className="chisiamo-process-visual" data-reveal>
           <Photo
             src="/assets/foto/canne-colore.jpg"
@@ -189,6 +202,22 @@ export function ChiSiamo() {
             ))}
           </dl>
         </div>
+      </section>
+
+      <section className="lv-people" id="persone" aria-labelledby="people-title">
+        <div className="lv-head" data-reveal>
+          <p className="lv-label">Le persone</p>
+          <h2 id="people-title">Chi lavora in fornace</h2>
+        </div>
+        <ul className="lv-people-grid">
+          {people.map((person) => (
+            <li key={person.name} data-reveal>
+              <h3>{person.name}</h3>
+              <p className="lv-people-role">{person.role}</p>
+              <p>{person.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="chisiamo-final" aria-labelledby="chisiamo-final-title">

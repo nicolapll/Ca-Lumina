@@ -1,7 +1,7 @@
 // Foto reali da Wikimedia Commons, con licenza libera: autore e licenza vanno sempre citati.
 export const photoCredits = [
   {
-    "use": "La bocca del forno (homepage)",
+    "use": "La bocca del forno (homepage e Chi siamo)",
     "title": "Murano furnace closeup.jpg",
     "author": "Wknight94",
     "license": "CC BY-SA 3.0",
@@ -22,7 +22,7 @@ export const photoCredits = [
     "url": "https://commons.wikimedia.org/wiki/File:Murano_Colours.jpg"
   },
   {
-    "use": "Vetro sulla canna (Chi siamo)",
+    "use": "Vetro sulla canna (apertura di Chi siamo)",
     "title": "Glass in progress.jpg",
     "author": "KamauxKamau",
     "license": "CC BY-SA 4.0",
