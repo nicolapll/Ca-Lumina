@@ -10,7 +10,8 @@ export const defaultSeo={
 export const seoPages={
  '/':defaultSeo,
  '/collezioni':{title:'Collezioni',description:'Scopri le collezioni Classica, Contemporanea e Millefiori di Ca’ Lumina, tre modi di raccontare luce, colore e vetro artistico.',image:'/assets/millefiori.webp',index:true},
- '/shop':{title:'Shop',description:'Esplora dieci creazioni dimostrative in vetro artistico, filtra per collezione, categoria e colore e confronta forme e prezzi.',image:'/assets/ondina.webp',index:true},
+ '/shop':{title:'Shop',description:'Esplora diciannove creazioni in vetro di Murano, in più colori, filtra per collezione, categoria e colore e confronta forme e prezzi.',image:'/assets/ondina.webp',index:true},
+ '/progetti':{title:'Progetti',description:'Progetti su misura di Ca’ Lumina per hotel, case e negozi: vetri di Murano pensati per uno spazio preciso, dal primo campione alla posa.',image:'/assets/laguna-ambiente.webp',index:true},
  '/chi-siamo':{title:'Chi siamo',description:'La storia immaginaria di Ca’ Lumina: memoria muranese, progetto, materia e ricerca contemporanea raccontati attraverso il vetro.',image:'/assets/about-glass-light.webp',index:true},
  '/contatti':{title:'Contatti',description:'Contatta Ca’ Lumina per provare il modulo dimostrativo e scoprire come nasce il progetto accademico dedicato al vetro di Murano.',image:'/assets/hero.webp',index:true},
  '/informazioni':{title:'Informazioni',description:'Informazioni su acquisti test, immagini illustrative, spedizioni simulate, assistente AI e trattamento dei dati nel progetto Ca’ Lumina.',image:'/assets/hero.webp',index:true},
@@ -34,6 +35,7 @@ export const sitemapPaths=[
  '/',
  '/collezioni',
  '/shop',
+ '/progetti',
  '/chi-siamo',
  '/contatti',
  '/informazioni',

@@ -328,3 +328,12 @@
  .cart-drawer-pairing img{width:40px;height:46px}
 }
 @media(max-height:600px){.cart-drawer-pairing{display:none}}
+
+/* Tipologie in alto, come nei cataloghi delle vetrerie: un tocco e si filtra. */
+.catalog-types{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.catalog-types button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px;letter-spacing:.02em;color:var(--ink);cursor:pointer;border-radius:999px;transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease}
+.catalog-types button span{font-size:11px;color:var(--muted)}
+.catalog-types button.is-active{background:var(--ink);border-color:var(--ink);color:var(--surface,#fff)}
+.catalog-types button.is-active span{color:inherit;opacity:.7}
+@media(hover:hover){.catalog-types button:not(.is-active):hover{border-color:var(--copper)}}
+@media(max-width:700px){.catalog-types{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 18px;padding:0 20px 4px;scrollbar-width:none}.catalog-types button{flex:none}}

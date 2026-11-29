@@ -149,3 +149,12 @@
 }
 @media(max-width:370px){.product-mobile-purchase{grid-template-columns:auto minmax(170px,1fr);gap:12px;padding-right:12px;padding-left:12px}.product-mobile-purchase strong{font-size:20px}.product-mobile-purchase button{padding-right:10px;padding-left:10px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.product-mobile-purchase,.product-mobile-purchase.is-visible{transition:none}}
+
+/* Scelta del colore: ogni pallino porta allo stesso modello in un altro vetro. */
+.product-colors{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.product-colors p{margin:0;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.product-colors p strong{margin-left:6px;color:var(--ink);font-weight:600}
+.product-colors>div{display:flex;gap:10px;flex-wrap:wrap}
+.product-color{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface,#fff);box-shadow:0 0 0 1px var(--line);transition:box-shadow 180ms ease}
+.product-color.is-active{box-shadow:0 0 0 2px var(--ink)}
+.product-color:hover,.product-color:focus-visible{box-shadow:0 0 0 2px var(--copper)}

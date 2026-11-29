@@ -1,8 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import {ArrowRight,SlidersHorizontal,Search,SearchX,X} from 'lucide-react';
-import {products,collections} from '../data/catalog.js';
-import {Breadcrumb,ProductCard,DemoNote} from '../components/UI.jsx';
+import {products,collections,colorSwatches} from '../data/catalog.js';
+import {Breadcrumb,ProductCard} from '../components/UI.jsx';
 import {useStore} from '../store.jsx';
 export function Shop({saved=false}){
  const[params,setParams]=useSearchParams();const[filtersOpen,setFiltersOpen]=useState(false);const{favorites}=useStore();
@@ -35,7 +35,7 @@ export function Shop({saved=false}){
   <Breadcrumb items={[{label:saved?'Preferiti':'Shop'}]}/>
   <header className="shop-masthead">
    <div><p className="shop-kicker">Catalogo Ca’ Lumina</p><h1>{saved?'Le tue creazioni preferite':'Forme nate dalla luce.'}</h1></div>
-   <div className="shop-intro"><p>{saved?'Gli oggetti che vuoi ritrovare, raccolti in un unico luogo.':'Vasi, coppe e sculture immaginarie: dieci creazioni in cui colore, gesto e materia cambiano a ogni sguardo.'}</p><DemoNote/></div>
+   <div className="shop-intro"><p>{saved?'Gli oggetti che vuoi ritrovare, raccolti in un unico luogo.':'Vasi, coppe, lampade e sculture soffiati nella fornace Tezzan. Ogni modello nasce in più colori di vetro: scegli quello che sta bene nella casa di chi lo riceve.'}</p></div>
   </header>
   <div className="shop-layout">
    <button ref={filterButton} className="button secondary mobile-filter" onClick={()=>setFiltersOpen(true)} aria-expanded={filtersOpen} aria-controls="shop-filters"><SlidersHorizontal size={18}/><span>Filtra le creazioni</span>{activeFilters.length>0&&<strong>{activeFilters.length}</strong>}</button>
@@ -44,9 +44,9 @@ export function Shop({saved=false}){
     <aside ref={filterPanel} id="shop-filters" className="filters" aria-label="Filtri prodotti" role={filtersOpen?'dialog':undefined} aria-modal={filtersOpen?'true':undefined}>
      <div className="filters-heading"><div><span>Affina la selezione</span><small>{filtered.length} {filtered.length===1?'creazione disponibile':'creazioni disponibili'}</small></div><button className="icon-button filters-close" aria-label="Chiudi filtri" onClick={()=>setFiltersOpen(false)}><X size={18}/></button></div>
      <div className="filters-body">
-      <fieldset><legend>Categorie</legend>{[...new Set(products.map(p=>p.category))].map(c=><label key={c}><input type="checkbox" checked={category===c} onChange={()=>update('categoria',category===c?'':c)}/>{c}<span>({products.filter(p=>p.category===c).length})</span></label>)}</fieldset>
+      
       <fieldset><legend>Collezioni</legend>{collections.map(c=><label key={c.name}><input type="checkbox" checked={collection===c.name} onChange={()=>update('collezione',collection===c.name?'':c.name)}/>{c.name}</label>)}</fieldset>
-      <fieldset><legend>Colore</legend><div className="swatches">{[['Ambra','#df9d3c'],['Rosso','#a72828'],['Blu','#1e6481'],['Multicolore','linear-gradient(135deg,#194776,#e7b357,#b32b25)']].map(([c,bg])=><button key={c} aria-label={c} aria-pressed={color===c} title={c} onClick={()=>update('colore',color===c?'':c)}><span style={{background:bg}}/></button>)}</div>{color&&<small>{color}</small>}</fieldset>
+      <fieldset><legend>Colore</legend><div className="swatches">{colorSwatches.map(([c,bg])=><button key={c} aria-label={c} aria-pressed={color===c} title={c} onClick={()=>update('colore',color===c?'':c)}><span style={{background:bg}}/></button>)}</div>{color&&<small>{color}</small>}</fieldset>
       <fieldset><legend>Prezzo massimo</legend><input className="price-range" aria-label="Prezzo massimo" type="range" min="0" max="1000" step="10" value={max} onChange={e=>update('max',e.target.value)}/><div className="range-labels"><span>€ 0</span><span>€ {max}</span></div></fieldset>
       {(activeFilters.length>0||sort!=='selezione')&&<button className="reset" onClick={clearFilters}>Ripristina filtri<X size={15}/></button>}
      </div>
@@ -54,6 +54,7 @@ export function Shop({saved=false}){
     </aside>
    </div>
    <div className="catalog">
+    {!saved&&<nav className="catalog-types" aria-label="Tipologie">{[['','Tutto'],...[...new Set(products.map(p=>p.category))].map(c=>[c,c])].map(([value,label])=><button key={label} type="button" className={category===value?'is-active':''} aria-pressed={category===value} onClick={()=>update('categoria',value)}>{label}<span>{value?products.filter(p=>p.category===value).length:products.length}</span></button>)}</nav>}
     <div className="catalog-toolbar"><span aria-live="polite"><strong>{filtered.length}</strong> {filtered.length===1?'creazione':'creazioni'}</span><label>Ordina per: <select aria-label="Ordina prodotti" value={sort} onChange={e=>update('ordine',e.target.value)}><option value="selezione">La nostra selezione</option><option value="crescente">Prezzo crescente</option><option value="decrescente">Prezzo decrescente</option><option value="nome">Nome A–Z</option></select></label></div>
     <label className="catalog-search"><Search size={18}/><input aria-label="Cerca nello shop" placeholder="Cerca per nome, colore o collezione…" value={query} onChange={e=>update('q',e.target.value)}/>{query&&<button className="icon-button" aria-label="Cancella ricerca" onClick={()=>update('q','')}><X size={16}/></button>}</label>
     {activeFilters.length>0&&<div className="active-filters" aria-label="Filtri attivi">{activeFilters.map(([key,label])=><button key={key} onClick={()=>update(key,'')} aria-label={'Rimuovi filtro '+label}>{label}<X size={13}/></button>)}</div>}

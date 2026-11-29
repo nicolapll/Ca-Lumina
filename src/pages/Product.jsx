@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
 import {Heart,ArrowRight,Maximize2,X,BadgeCheck,LockKeyhole,MessageCircle,PackageCheck,RotateCcw,Truck} from 'lucide-react';
-import {products,productById,productGallery,money} from '../data/catalog.js';
+import {products,productById,productGallery,money,familyOf,swatchOf} from '../data/catalog.js';
 import {useStore} from '../store.jsx';
 import {track,gaItem} from '../analytics.js';
 import {Breadcrumb,Quantity,Photo,ProductCard,SectionTitle,DemoNote,Empty} from '../components/UI.jsx';
@@ -62,7 +62,7 @@ function ProductDetails({product:p}){
     <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}><span>Collezione</span>{p.collection}</Link>
     <h1>{p.name}</h1>
     <div className="product-purchase" ref={purchasePanel}>
-     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo dimostrativo</span></p><div className="product-stock"><strong>{availability.label}</strong><span>{availability.detail}</span></div></div>
+     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo dimostrativo</span></p><div className="product-stock"><strong>{availability.label}</strong><span>{availability.detail}</span></div></div>{familyOf(p).length>1&&<div className="product-colors"><p>Colore <strong>{p.color}</strong></p><div role="list" aria-label="Altri colori disponibili">{familyOf(p).map(f=><Link role="listitem" key={f.id} to={'/prodotto/'+f.id} className={'product-color'+(f.id===p.id?' is-active':'')} aria-label={f.name} aria-current={f.id===p.id?'page':undefined} title={f.color} style={{background:swatchOf(f.color)}}/>)}</div></div>}
      <div className="purchase-actions">
       <div className="purchase-quantity"><span>Quantità</span><Quantity value={quantity} onChange={setQuantity}/></div>
       <div className="buy-row">

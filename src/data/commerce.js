@@ -35,7 +35,7 @@ const availability = {
 };
 
 export function getAvailability(productId) {
-  const [label, detail] = availability[productId] || [
+  const [label, detail] = availability[productId] || availability[productId.split('-')[0]] || [
     'Catalogo dimostrativo',
     'Disponibilità non commerciale',
   ];
