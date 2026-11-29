@@ -124,3 +124,18 @@ body{background:#fff}
 .chat-launcher{background:var(--ink);border-radius:0}
 .chat-launcher:hover{background:#000;color:#fff}
 @media (max-width:700px){.chat-launcher{border-radius:50%}}
+
+/* ---------- Shop per reparti ---------- */
+.lv-departments{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 34px;overflow-x:auto;scrollbar-width:none}
+.lv-departments::-webkit-scrollbar{display:none}
+.lv-departments button{flex:1 0 auto;padding:18px 18px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;border-bottom:2px solid transparent;color:var(--muted)}
+.lv-departments button span{margin-left:8px;font-size:10px;color:#9a9a9a;letter-spacing:0}
+.lv-departments button:hover{color:var(--ink)}
+.lv-departments button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.lv-department-intro{text-align:center;max-width:640px;margin:10px auto 44px}
+.lv-department-intro h2{font-size:clamp(28px,3vw,40px);margin:0 0 12px}
+.lv-department-intro p{color:var(--muted);margin:0}
+.photo-pending{position:absolute;left:12px;top:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:4px 8px;color:var(--muted)}
+.product-image>a{position:relative;display:block}
+@media (max-width:700px){.lv-departments{margin-left:calc(-1 * var(--space));margin-right:calc(-1 * var(--space));padding:0 8px}.lv-departments button{flex:0 0 auto;padding:15px 12px}}
+.buy-row .button{font-size:10.5px;letter-spacing:.1em;padding:12px 14px;min-width:0;flex:1}

@@ -63,7 +63,7 @@ function ProductDetails({product:p}){
       <button ref={zoomButton} className="zoom-button icon-button" aria-label={'Ingrandisci '+activeImage.label.toLowerCase()} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><Maximize2 size={20}/></button>
      </div>
     </div>
-    <p className="product-image-note" aria-live="polite">{activeImage.note} Immagine illustrativa generata per il progetto.</p>
+    <p className="product-image-note" aria-live="polite">{activeImage.note}{p.pending?'':' Immagine illustrativa generata per il progetto.'}</p>
    </div>
    <div className="product-info">
     <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}><span>Collezione</span>{p.collection}</Link>
@@ -128,6 +128,7 @@ function ProductDetails({product:p}){
       <div><dt>Colore del vetro</dt><dd>{p.color}</dd></div>
       <div><dt>Tecnica</dt><dd>{p.technique}</dd></div>
       <div><dt>Lavorazione</dt><dd>A mano, {p.hours}</dd></div>
+      {(p.extra||[]).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
      </dl>
      <p className="lv-product-dark-note">Ogni pezzo è soffiato a mano: piccole bolle e sfumature di colore possono variare da un esemplare all’altro. Le immagini sono illustrative.</p>
     </div>

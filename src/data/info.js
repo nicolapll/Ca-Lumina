@@ -16,7 +16,7 @@ export function answerQuestion(input){
  if(budgetMatch){
   const budget=Number(budgetMatch[1])*100;
   const matches=products.filter(product=>product.price<=budget).sort((a,b)=>{
-   const score=product=>Number(/blu|azzurr/.test(q)&&product.color==='Blu')*4+Number(/ambra|cald/.test(q)&&product.color==='Ambra')*4+Number(/vas/.test(q)&&product.category==='Vasi')*3+Number(/copp/.test(q)&&product.category==='Coppe')*3+Number(/scultur/.test(q)&&product.category==='Sculture')*3+Number(/regal/.test(q)&&['fiorita','laguna','zaffiro'].includes(product.id))*2;
+   const score=product=>Number(/blu|azzurr/.test(q)&&product.color==='Blu')*4+Number(/ambra|cald/.test(q)&&product.color==='Ambra')*4+Number(/vas/.test(q)&&product.category==='Vasi')*3+Number(/copp|centrotavol/.test(q)&&product.category==='Coppe e centrotavola')*3+Number(/lampad/.test(q)&&product.category.startsWith('Lampad'))*3+Number(/calic|bicchier|flute|caraff/.test(q)&&product.category==='Calici e bicchieri')*3+Number(/collan|orecchin|braccial|gioiell|perl/.test(q)&&product.category==='Perle e gioielli')*3+Number(/scultur/.test(q)&&product.category==='Sculture')*3+Number(/regal/.test(q)&&['fiorita','laguna','zaffiro'].includes(product.id))*2;
    return score(b)-score(a)||b.price-a.price;
   }).slice(0,3);
   if(!matches.length)return {text:`Nel catalogo dimostrativo non ci sono creazioni entro ${money(budget)}. Posso aiutarti a valutare un budget diverso.`,suggestions:['Mostrami il prodotto meno costoso','Esplora tutte le collezioni']};
