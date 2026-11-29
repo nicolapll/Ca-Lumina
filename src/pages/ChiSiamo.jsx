@@ -140,23 +140,23 @@ export function ChiSiamo() {
         <div className="chisiamo-story-gallery" aria-label="Gesti e luoghi del racconto Ca’ Lumina">
           <figure className="chisiamo-story-gesture" data-reveal>
             <Photo
-              src="/assets/about-design-hands.webp"
-              alt="Mani che disegnano e misurano una forma in vetro, rappresentazione illustrativa"
-              width="1536"
-              height="1024"
+              src="/assets/foto/vetro-canna.jpg"
+              alt="Vetro appena soffiato, ancora incandescente sulla canna"
+              width="1400"
+              height="933"
               className="chisiamo-story-image"
             />
-            <figcaption>Il disegno di una nuova forma, prima del fuoco</figcaption>
+            <figcaption>Il vetro appena uscito dal forno, ancora sulla canna</figcaption>
           </figure>
           <figure className="chisiamo-story-place" data-reveal>
             <Photo
-              src="/assets/about-murano-reflection.webp"
-              alt="Riflessi color ambra e blu sulla laguna davanti a un edificio di Murano, rappresentazione illustrativa"
-              width="1536"
-              height="1024"
+              src="/assets/foto/murano-canale.jpg"
+              alt="Il Canale degli Angeli a Murano, con le case colorate affacciate sull’acqua"
+              width="1600"
+              height="1066"
               className="chisiamo-story-image"
             />
-            <figcaption>La laguna davanti alla fornace, a Murano</figcaption>
+            <figcaption>Il canale davanti alla fornace, a Murano</figcaption>
           </figure>
         </div>
       </section>
@@ -164,14 +164,14 @@ export function ChiSiamo() {
       <section className="chisiamo-process" aria-labelledby="process-title">
         <figure className="chisiamo-process-visual" data-reveal>
           <Photo
-            src="/assets/about-design-table-v2.webp"
-            alt="Schizzi, campioni colorati e strumenti sul tavolo creativo, rappresentazione illustrativa"
-            width="1536"
-            height="1024"
+            src="/assets/foto/canne-colore.jpg"
+            alt="Un maestro di Murano accanto al banco con le canne e le murrine di vetro colorato"
+            width="1400"
+            height="1000"
             className="chisiamo-process-image"
           />
           <figcaption>
-            Campioni di colore e canne di vetro sul tavolo della bottega
+            Le canne di vetro colorato pronte per le murrine
           </figcaption>
         </figure>
         <div className="chisiamo-process-copy" data-reveal>

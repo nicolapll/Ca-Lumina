@@ -106,7 +106,7 @@ export function Layout() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Vetreria Ca’ Lumina · Progetto accademico JEVE · Maison immaginaria
+            © {new Date().getFullYear()} Vetreria Ca’ Lumina · Progetto accademico JEVE. Bottega e famiglia Tezzan sono immaginarie: prezzi, spedizioni e certificati sono simulati e i pagamenti sono solo di prova. Foto di fornace e Murano da Wikimedia Commons.
           </span>
           <span className="footer-legal">
             <Link to="/informazioni">Informazioni sul progetto e privacy</Link>
