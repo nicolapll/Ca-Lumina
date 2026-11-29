@@ -3,7 +3,7 @@ import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom';
 import {Search,Heart,ShoppingBag,Menu,X,ArrowRight} from 'lucide-react';
 import {Logo} from './UI.jsx';
 import {useStore} from '../store.jsx';
-const links=[['/','Home'],['/collezioni','Collezioni'],['/shop','Shop'],['/progetti','Progetti'],['/chi-siamo','Chi siamo'],['/contatti','Contatti']];
+const links=[['/','Home'],['/collezioni','Collezioni'],['/shop','Shop'],['/chi-siamo','Chi siamo'],['/contatti','Contatti']];
 export function Header({immersive=false,solid=false,inflow=false}){
  const{count}=useStore();const[menu,setMenu]=useState(false);const[search,setSearch]=useState(false);const[q,setQ]=useState('');const location=useLocation(),navigate=useNavigate();const menuButton=useRef(),searchInput=useRef(),searchButton=useRef(),headerRef=useRef();
  useEffect(()=>{setMenu(false);setSearch(false)},[location.pathname]);

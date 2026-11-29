@@ -1,5 +1,5 @@
 // Catalogo interamente dimostrativo. Prezzi condivisi dal client e dal server in centesimi.
-const baseProducts = [
+export const products = [
  {id:'ondina',name:'Vaso Ondina',category:'Vasi',collection:'Classica',color:'Ambra',price:48000,description:'Curve morbide e costolature a spirale: la luce attraversa il vetro ambrato e ne disegna il movimento.',material:'Vetro artistico, tonalità ambra',dimensions:'28 × 20 cm',image:'/assets/ondina.webp',gesture:'La torsione delle costolature accompagna lo sguardo dal fondo al bordo, trasformando una forma classica in un movimento continuo.',light:'Con una luce laterale l’ambra si accende e proietta riflessi caldi; in ombra il profilo diventa più profondo e raccolto.',technique:'Soffiatura e ritortura a mano',hours:'circa 6 ore',occasions:'Anniversari, casa nuova'},
  {id:'laguna',name:'Coppa Laguna',category:'Coppe',collection:'Contemporanea',color:'Blu',price:39000,description:'Un bordo ondulato, trasparenze acquatiche e linee blu profonde. Una forma aperta che raccoglie i riflessi.',material:'Vetro artistico, azzurro e blu',dimensions:'16 × 30 cm',image:'/assets/laguna.webp',gesture:'Il bordo libero rompe la simmetria e lascia che i nastri blu attraversino la coppa come correnti sulla superficie della laguna.',light:'La forma bassa raccoglie la luce dall’alto; i passaggi dal turchese al cobalto cambiano con il punto di osservazione.',technique:'Soffiatura con nastri di colore applicati a caldo',hours:'circa 5 ore',occasions:'Casa nuova, matrimoni'},
  {id:'canaletto',name:'Vaso Canaletto',category:'Vasi',collection:'Classica',color:'Rosso',price:56000,description:'Un profilo slanciato attraversato da filamenti rossi e ambrati, come un gesto di colore nella materia.',material:'Vetro artistico, rosso e ambra',dimensions:'35 × 16 cm',image:'/assets/canaletto.webp',gesture:'La silhouette verticale mette in tensione i filamenti colorati: linee irregolari che salgono e si stringono verso l’imboccatura.',light:'In controluce il vetro trasparente separa il rosso dall’ambra e disegna riflessi netti alla base.',technique:'Soffiatura con filamenti di colore a caldo',hours:'circa 7 ore',occasions:'Anniversari, traguardi importanti'},
@@ -12,21 +12,6 @@ const baseProducts = [
  {id:'soffio',name:'Scultura Soffio',category:'Sculture',collection:'Contemporanea',color:'Blu',price:52000,description:'Una goccia di vetro trasparente custodisce un nastro blu. Un segno verticale che cambia con la luce e il punto di osservazione.',material:'Vetro artistico, trasparente e blu',dimensions:'32 × 14 cm',image:'/assets/soffio.webp',gesture:'Il nastro interno segue la tensione della goccia e sembra sospeso nel volume trasparente, senza toccarne i margini.',light:'La massa trasparente rifrange l’ambiente mentre il blu resta il punto focale, più intenso alla base e leggero verso la sommità.',technique:'Sommerso: vetro blu racchiuso nel cristallo',hours:'circa 8 ore',occasions:'Traguardi, regali aziendali'}
 ];
 
-// Varianti di colore: stesso modello e stessa lavorazione, vetro di un altro colore.
-const variant=(baseId,id,fields)=>({...baseProducts.find(p=>p.id===baseId),family:baseId,...fields,id,image:`/assets/${id}.webp`});
-const variants=[
- variant('ondina','ondina-acquamare',{name:'Vaso Ondina Acquamare',color:'Acquamare',description:'La stessa spirale dell’Ondina in un vetro acquamare, fresco e trasparente come l’acqua bassa della laguna.',material:'Vetro artistico, tonalità acquamare',light:'Alla luce del mattino l’acquamare diventa quasi trasparente; verso sera prende riflessi verdi più profondi.'}),
- variant('ondina','ondina-rubino',{name:'Vaso Ondina Rubino',color:'Rosso',price:52000,description:'L’Ondina in vetro rubino: un rosso caldo e intenso che si ottiene ancora oggi aggiungendo oro alla miscela.',material:'Vetro artistico rubino all’oro',light:'In controluce il rubino si accende di rosso pieno; nelle costolature più spesse diventa quasi granato.',occasions:'Anniversari, San Valentino'}),
- variant('zaffiro','zaffiro-ametista',{name:'Vaso Zaffiro Ametista',color:'Viola',price:46000,description:'Le costolature verticali dello Zaffiro in un viola ametista, elegante e un po’ misterioso.',material:'Vetro artistico, tonalità ametista',light:'Con la luce naturale l’ametista resta profondo e regolare; accanto a una lampada calda vira verso il porpora.'}),
- variant('zaffiro','zaffiro-smeraldo',{name:'Vaso Zaffiro Smeraldo',color:'Verde',description:'Lo Zaffiro in vetro verde smeraldo: lo stesso profilo slanciato, con il colore delle piante che ci metterai dentro.',material:'Vetro artistico, tonalità smeraldo',light:'Le costolature fanno passare la luce a righe: lo smeraldo alterna toni chiari e scuri lungo tutto il vaso.'}),
- variant('canaletto','canaletto-notte',{name:'Vaso Canaletto Notte',color:'Blu',description:'Il Canaletto con filamenti blu cobalto e azzurri, come i riflessi delle luci sull’acqua dopo il tramonto.',material:'Vetro artistico, blu cobalto e azzurro',light:'In controluce i filamenti cobalto si separano dagli azzurri e disegnano linee nette sul vetro trasparente.'}),
- variant('laguna','laguna-smeraldo',{name:'Coppa Laguna Smeraldo',color:'Verde',description:'La Laguna con nastri verde smeraldo: una coppa aperta che ricorda le alghe mosse dalla corrente.',material:'Vetro artistico, verde e smeraldo',light:'La forma bassa raccoglie la luce dall’alto; i nastri passano dal verde chiaro allo smeraldo scuro.'}),
- variant('marea','marea-acquamare',{name:'Coppa Marea Acquamare',color:'Acquamare',description:'Il bordo mosso della Marea in un acquamare leggero, perfetto su un tavolo chiaro.',material:'Vetro artistico, tonalità acquamare',light:'Sul tavolo proietta ombre azzurre che si muovono con il sole.'}),
- variant('marea','marea-rubino',{name:'Coppa Marea Rubino',color:'Rosso',price:40000,description:'La Marea in vetro rubino all’oro: un piccolo centrotavola rosso intenso, da usare tutti i giorni.',material:'Vetro artistico rubino all’oro',light:'Con la luce radente il bordo ondulato diventa quasi trasparente e il fondo resta rosso pieno.',occasions:'Natale, anniversari'}),
- variant('soffio','soffio-ambra',{name:'Scultura Soffio Ambra',color:'Ambra',description:'Il Soffio con un nastro d’ambra che sale dentro il cristallo, come una fiamma ferma.',material:'Vetro cristallo e ambra',light:'Su una mensola vicino alla finestra il nastro d’ambra si accende e proietta un riflesso dorato.'}),
-];
-// Ogni modello è seguito dalle sue varianti di colore, così nello shop stanno vicini.
-export const products=baseProducts.flatMap(p=>[{...p,family:p.id},...variants.filter(v=>v.family===p.id)]);
 export function productGallery(product){
  return [
   {src:product.image,label:'Vista completa',alt:`${product.name} — vista completa su fondo chiaro`,note:'Vista completa della creazione.'},
@@ -34,12 +19,7 @@ export function productGallery(product){
   {src:`/assets/${product.id}-ambiente.webp`,label:'Ambientata',alt:`${product.name} — vista ambientata in un interno`,note:'Vista ambientata per comunicare proporzioni e presenza nello spazio.'}
  ];
 }
-// Tutti i colori dello stesso modello.
-export const familyOf = product => products.filter(p=>p.family===product.family);
 export const productById = Object.fromEntries(products.map(p=>[p.id,p]));
-// Colori del vetro: usati nei filtri dello shop e nella scelta del colore.
-export const colorSwatches=[['Ambra','#df9d3c'],['Rosso','#a72828'],['Blu','#1e6481'],['Acquamare','#5fbcc4'],['Verde','#2f8a4a'],['Viola','#6b3fa0'],['Multicolore','linear-gradient(135deg,#194776,#e7b357,#b32b25)']];
-export const swatchOf=color=>(colorSwatches.find(([name])=>name===color)||[])[1]||'#ccc';
 export const money = cents => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(cents/100);
 export const collections=[
  {name:'Classica',image:'ondina',description:'La tradizione di Murano, senza tempo.'},

@@ -151,21 +151,3 @@
 @media(prefers-reduced-motion:reduce){
  .home-v2 [data-reveal]{opacity:1;transform:none;transition:none}.home-scroll-cue svg{animation:none}.home-collection-card img,.home-featured-image img,.home-concierge-image img{transition:none}.home-concierge-image[data-reveal] img{transform:scale(1.08)}
 }
-
-/* Un modello, tre vetri: lo stesso vaso in tre colori, con la "ricetta" di ciascuno. */
-.home-colors,.home-projects{padding:110px var(--space) 40px;background:var(--home-cream)}
-.home-colors-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1320px;margin:0 auto}
-.home-color-card{display:flex;flex-direction:column;gap:8px;color:var(--home-ink);text-decoration:none}
-.home-color-image{display:block;aspect-ratio:1;overflow:hidden;background:#efe7dc;margin-bottom:10px}
-.home-color-image img{width:100%;height:100%;object-fit:cover;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.home-color-card:hover .home-color-image img{transform:scale(1.04)}}
-.home-color-name{display:flex;align-items:center;gap:10px;font-family:var(--serif,inherit);font-size:26px;letter-spacing:-.02em}
-.home-color-dot{width:14px;height:14px;border-radius:50%;flex:none}
-.home-color-recipe{font-size:14px;color:var(--muted)}
-.home-color-price{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--home-copper)}
-.home-projects{padding-bottom:110px}
-.home-projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1320px;margin:0 auto}
-.home-project-card{color:var(--home-ink);text-decoration:none}
-.home-project-card h3{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0}
-@media(max-width:900px){.home-colors,.home-projects{padding:72px 20px 24px}.home-projects{padding-bottom:72px}.home-colors-grid,.home-projects-grid{grid-template-columns:1fr;gap:36px}}
-.home-colors .home-section-heading,.home-projects .home-section-heading{max-width:1320px;margin-left:auto;margin-right:auto}
