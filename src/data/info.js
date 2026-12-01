@@ -2,10 +2,10 @@ import {money,products} from './catalog.js';
 import {commercePolicy} from './commerce.js';
 
 export const info={
- origin:'Nel racconto del progetto, Ca’ Lumina nasce nel 1924 quando Mauro Tezzan, maestro vetraio, e sua moglie Laura aprono una piccola fornace a Murano. Oggi la guida la nipote Elena, con quattro maestri vetrai.',
+ origin:'Ca’ Lumina nasce nel 1924 quando Mauro Tezzan, maestro vetraio, e sua moglie Laura aprono una piccola fornace a Murano. Oggi la guida la nipote Elena, con quattro maestri vetrai.',
  hours:'La fornace Ca’ Lumina è un progetto accademico e non è visitabile. Per qualsiasi domanda puoi scriverci dalla pagina Contatti.',
- shipping:`${commercePolicy.shipping} ${commercePolicy.disclosure}`,
- returns:`${commercePolicy.returns} ${commercePolicy.disclosure}`,
+ shipping:commercePolicy.shipping,
+ returns:commercePolicy.returns,
  materials:'Il catalogo comprende vasi, lampade, lampadari, coppe, calici, sculture e gioielli in vetro soffiato a Murano. Materiali e misure sono indicati in ogni scheda.',
  contacts:'Puoi scriverci dal modulo nella pagina Contatti: rispondiamo entro due giorni lavorativi.',
 };
@@ -40,5 +40,5 @@ export function answerQuestion(input){
  if(/regal|matrimoni|anniversar|occasion/.test(q))return {text:'Per un regalo sceglierei Coppa Laguna per la sua versatilità, Coppa Fiorita per un segno più vivace o Vaso Ondina per un gusto classico. Se mi indichi il budget posso restringere la proposta.',products:['laguna','fiorita','ondina'],suggestions:['Budget massimo 450 €','Preferisco un oggetto blu']};
  if(/prezz|prodott|vasi|vaso|copp|collezion|lampad|catalog|calic|bicchier|gioiell/.test(q))return {text:'Nello shop trovi vasi, lampade da tavolo, lampadari, coppe, calici e bicchieri, sculture e gioielli in perle di vetro. Puoi filtrare per collezione, colore e prezzo.',link:'/shop',label:'Esplora lo shop'};
  if(/pag|carta|stripe|ordine/.test(q))return {text:'Il pagamento avviene sulla pagina protetta di Stripe, che è in modalità di prova: usa la carta 4242 4242 4242 4242. La conferma appare dopo la verifica del pagamento.'};
- return {text:'Posso aiutarti con prodotti, materiali, orari, spedizioni e resi. Per una richiesta diversa, trovi il nostro modulo nella pagina Contatti.',link:'/contatti',label:'Contattaci'};
+ return {text:'Su questo non ho una risposta pronta. Posso consigliarti un pezzo per un regalo, parlarti delle collezioni, delle spedizioni o di come curare il vetro. Se preferisci, scrivici dalla pagina Contatti.',link:'/contatti',label:'Contattaci'};
 }
