@@ -3,6 +3,18 @@ import {digest,signSession,verifySession,readCookie} from './security.mjs';
 import {askAssistant} from './assistant.mjs';
 import {shippingCost,WELCOME_PROMOTION_CODE} from '../src/data/commerce.js';
 const COOKIE='calumina_owner';
+// Le richieste POST devono arrivare dal sito stesso. Oltre a SITE_URL accettiamo gli indirizzi
+// che Vercel assegna al deploy (anteprime dei rami) e l'host a cui la richiesta è arrivata.
+function allowedOrigins(request,env){
+ const set=new Set();
+ const add=value=>{try{if(value)set.add(new URL(value).origin)}catch{/* valore non valido: ignorato */}};
+ add(env.SITE_URL);add(request.url);
+ for(const host of [env.VERCEL_URL,env.VERCEL_BRANCH_URL,env.VERCEL_PROJECT_PRODUCTION_URL])if(host)add('https://'+host);
+ const forwarded=request.headers.get('x-forwarded-host')||request.headers.get('host');
+ if(forwarded){const proto=request.headers.get('x-forwarded-proto')||(/^(localhost|127\.0\.0\.1)(:|$)/.test(forwarded)?'http':'https');add(proto.split(',')[0].trim()+'://'+forwarded.split(',')[0].trim())}
+ return set;
+}
+
 export function createApi({env=process.env,fetchImpl=globalThis.fetch}={}){
  const localLimits=new Map();
  function config(){if(!env.SESSION_SECRET||env.SESSION_SECRET.length<32)throw new AppError(503,'Il pagamento test non è ancora configurato. Il carrello è stato conservato.');if(!env.STRIPE_SECRET_KEY?.startsWith('sk_test_'))throw new AppError(503,'Il pagamento test non è ancora disponibile. Sono accettate soltanto credenziali Stripe di prova.');if(!env.SITE_URL)throw new AppError(503,'Il pagamento test non è ancora configurato.');const origin=new URL(env.SITE_URL).origin;if(env.NODE_ENV==='production'&&!origin.startsWith('https://'))throw new AppError(503,'Configurazione del pagamento non disponibile.');return origin}
@@ -24,7 +36,7 @@ export function createApi({env=process.env,fetchImpl=globalThis.fetch}={}){
  try{
  const url=new URL(request.url),path=url.pathname;
  if(request.method==='POST'){
- const origin=request.headers.get('origin');if(!origin||origin!==new URL(env.SITE_URL||request.url).origin)throw new AppError(403,'Richiesta non autorizzata. Riapri il sito e riprova.');
+ const origin=request.headers.get('origin');if(!origin||!allowedOrigins(request,env).has(origin))throw new AppError(403,'Richiesta non autorizzata. Riapri il sito e riprova.');
  if(!request.headers.get('content-type')?.startsWith('application/json'))throw new AppError(415,'Formato della richiesta non valido.');
  }
  let body;
