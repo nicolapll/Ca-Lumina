@@ -259,3 +259,21 @@ body.notice-open{overflow:hidden}
 .lv-info-body details p{margin:14px 0 0}
 .lv-info-body details a,.lv-info-body ul a{text-decoration:underline}
 .lv-info-body ul{padding-left:18px;font-size:14px;line-height:1.8;color:#333}
+
+/* ---------- Header della homepage: trasparente sopra la foto, bianco appena si scorre ---------- */
+.home-lv .site-header.immersive-header:not(.is-solid){background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0));-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:none}
+.home-lv .site-header.immersive-header:not(.is-solid) .brand,
+.home-lv .site-header.immersive-header:not(.is-solid) .brand>span,
+.home-lv .site-header.immersive-header:not(.is-solid) .brand small,
+.home-lv .site-header.immersive-header:not(.is-solid) .header-actions,
+.home-lv .site-header.immersive-header:not(.is-solid) .icon-button,
+.home-lv .site-header.immersive-header:not(.is-solid) .navigation:not(.open) a{color:#fff}
+.home-lv .site-header.immersive-header:not(.is-solid) .navigation:not(.open) a[aria-current="page"],
+.home-lv .site-header.immersive-header:not(.is-solid) .navigation:not(.open) a.active{border-color:#fff}
+.home-lv .site-header.immersive-header:not(.is-solid) .brand img{filter:brightness(0) invert(1)}
+.home-lv .site-header.immersive-header:not(.is-solid):has(.navigation.open),
+.home-lv .site-header.immersive-header:not(.is-solid):has(.header-search){background:#fff}
+.home-lv .site-header.immersive-header:not(.is-solid):has(.navigation.open) :is(.brand,.brand>span,.brand small,.icon-button,.header-actions),
+.home-lv .site-header.immersive-header:not(.is-solid):has(.header-search) :is(.brand,.brand>span,.brand small,.icon-button,.header-actions){color:var(--ink)}
+.home-lv .site-header.immersive-header:not(.is-solid):has(.navigation.open) .brand img,
+.home-lv .site-header.immersive-header:not(.is-solid):has(.header-search) .brand img{filter:none}
