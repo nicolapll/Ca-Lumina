@@ -103,7 +103,7 @@ export function ChiSiamo() {
       <figure className="lv-about-photo">
         <Photo
           src="/assets/foto/vetro-canna.jpg"
-          alt="Vetro appena soffiato, ancora incandescente sulla canna, in bianco e nero"
+          alt="Vetro appena soffiato, ancora incandescente sulla canna"
           width="1400"
           height="933"
           eager
