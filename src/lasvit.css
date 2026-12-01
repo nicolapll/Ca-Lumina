@@ -111,8 +111,6 @@ body{background:#fff}
 .lv-about-photo{margin:0;height:clamp(320px,62vh,680px);overflow:hidden}
 .lv-about-photo img{width:100%;height:100%;object-fit:cover}
 .chisiamo-page section[id]{scroll-margin-top:150px}
-/* Foto vere della fornace in bianco e nero, come i ritratti di Lasvit */
-.chisiamo-page img{filter:grayscale(1) contrast(1.06)}
 .lv-people{padding:clamp(80px,10vw,130px) var(--space);background:var(--frame)}
 .lv-people-grid{list-style:none;margin:0 auto;padding:0;max-width:1312px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .lv-people-grid li{background:#fff;padding:30px 26px}

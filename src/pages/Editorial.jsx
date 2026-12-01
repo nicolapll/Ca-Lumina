@@ -45,7 +45,7 @@ export function Information(){
 
    <section id="crediti-foto">
     <h2>Crediti fotografici</h2>
-    <p>Foto reali usate nel sito, con licenza Creative Commons. Le persone ritratte non sono collegate a Ca’ Lumina. Nella pagina Chi siamo le foto sono mostrate in bianco e nero.</p>
+    <p>Foto reali usate nel sito, con licenza Creative Commons. Le persone ritratte non sono collegate a Ca’ Lumina.</p>
     <ul>{photoCredits.map(c=><li key={c.url}>{c.use}: <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, di {c.author}, licenza {c.license}</li>)}</ul>
    </section>
   </div>
