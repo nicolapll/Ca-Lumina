@@ -4,6 +4,8 @@ import {Link} from 'react-router-dom';
 import {ArrowDown,ArrowRight,MessageCircle} from 'lucide-react';
 import {ButtonLink,ProductCard,Photo} from '../components/UI.jsx';
 import {products,collections} from '../data/catalog.js';
+import {articles} from '../data/journal.js';
+import {ArticleTile} from './Journal.jsx';
 
 const selectedIds=['laguna','rio','millefiori','soffio'];
 const selectedProducts=selectedIds.map(id=>products.find(product=>product.id===id)).filter(Boolean);
@@ -73,6 +75,10 @@ export function Home(){
    <div className="products-grid four" data-reveal>{selectedProducts.map(product=><ProductCard key={product.id} product={product}/>)}</div>
   </Section>
 
+  <Section id="journal-home" label="JOURNAL" title="Dalla fornace" cta="Tutti gli articoli" to="/journal">
+   <div className="lv-tiles lv-tiles-3" data-reveal>{articles.map(article=><ArticleTile key={article.slug} article={article}/>)}</div>
+  </Section>
+
   <section className="lv-section lv-dark lv-manifesto" aria-labelledby="manifesto-title">
    <div className="lv-manifesto-inner" data-reveal>
     <p className="lv-label">DALLA BOTTEGA</p>
@@ -84,8 +90,8 @@ export function Home(){
  </div>
 }
 
-function CollectionChapter({story,index}){return <article className={'collection-chapter collection-chapter-'+story.slug+(index%2?' collection-chapter-reverse':'')} id={'collezione-'+story.slug} aria-labelledby={'title-'+story.slug}><Link className="collection-chapter-visual" to={'/shop?collezione='+encodeURIComponent(story.name)} aria-label={'Esplora la collezione '+story.name}><Photo src={story.image} alt={'Dettaglio della collezione '+story.name+', immagine illustrativa'} width="1200" height="1200" eager={index===0}/><span>{story.number}</span></Link><div className="collection-chapter-copy" data-reveal><p className="eyebrow">{story.kicker}</p><h2 id={'title-'+story.slug}>{story.name}</h2><p className="collection-chapter-manifesto">{story.manifesto}</p><p className="collection-chapter-description">{story.description}</p><dl>{story.facts.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><Link className="collection-chapter-link" to={'/shop?collezione='+encodeURIComponent(story.name)}>Esplora la collezione<ArrowRight size={18}/></Link></div></article>}
+function CollectionChapter({story,index}){return <article className={'collection-chapter collection-chapter-'+story.slug+(index%2?' collection-chapter-reverse':'')} id={'collezione-'+story.slug} aria-labelledby={'title-'+story.slug}><Link className="collection-chapter-visual" to={'/shop?collezione='+encodeURIComponent(story.name)} aria-label={'Esplora la collezione '+story.name}><Photo src={story.image} alt={'Dettaglio della collezione '+story.name+', immagine illustrativa'} width="1200" height="1200" eager={index===0}/><span>{story.number}</span></Link><div className="collection-chapter-copy" data-reveal><p className="eyebrow">{story.kicker}</p><h2 id={'title-'+story.slug}>{story.name}</h2><p className="collection-chapter-manifesto">{story.manifesto}</p><p className="collection-chapter-description">{story.description}</p><dl>{story.facts.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><Link className="button" to={'/shop?collezione='+encodeURIComponent(story.name)}>Tutti i {products.filter(p=>p.collection===story.name).length} pezzi</Link></div><div className="collection-chapter-family lv-family-row">{products.filter(p=>p.collection===story.name).slice(0,8).map(p=><ProductCard key={p.id} product={p} label={p.category}/>)}</div></article>}
 
 function CollectionGuide(){return <section className="collections-guide" aria-labelledby="collection-guide-title"><div className="collections-guide-inner" data-reveal><div><p className="eyebrow">ASSISTENTE CA’ LUMINA</p><h2 id="collection-guide-title">Non conosci i gusti<br/>di chi lo riceve?</h2><p>Descrivici la sua casa o i colori che ama. L’assistente ti indica la collezione e il pezzo più adatti.</p><ButtonLink to="/shop">Esplora tutte le opere</ButtonLink></div><div className="collections-guide-prompts" aria-label="Domande suggerite per l’assistente">{collectionStories.map(story=><button key={story.name} onClick={()=>openConcierge(story.prompt)}><span><small>{story.number}</small>{story.prompt}</span><MessageCircle size={18}/></button>)}</div></div></section>}
 
-export function Collections(){useEditorialReveal('.collections-v2');return <div className="collections-v2"><header className="collections-intro"><p className="eyebrow">VETRI DI MURANO · TRE COLLEZIONI</p><div className="collections-intro-heading"><h1>Tre collezioni.<br/><em>Uno stile per ogni casa.</em></h1><p>Prima di scegliere un regalo, pensa a dove andrà: una casa calda e tradizionale, un interno moderno, un ambiente pieno di colore. Ogni collezione nasce per uno di questi spazi.</p></div><nav className="collections-index" aria-label="Indice delle collezioni">{collectionStories.map(story=><a key={story.name} href={'#collezione-'+story.slug}><small>{story.number}</small><span>{story.name}</span><ArrowDown size={16}/></a>)}</nav></header><div className="collection-chapters">{collectionStories.map((story,index)=><CollectionChapter key={story.name} story={story} index={index}/>)}</div><CollectionGuide/></div>}
+export function Collections(){useEditorialReveal('.collections-v2');return <div className="collections-v2"><header className="collections-intro lv-collections-intro"><p className="lv-label">Le collezioni</p><h1>Tre generazioni, tre stili</h1><p>Classica nasce con la fornace nel 1924, Millefiori con le murrine di Giorgio Tezzan nel 1958, Contemporanea con i designer veneziani nel 1989. Ogni collezione attraversa più reparti: vasi, lampade, calici, gioielli.</p><nav className="collections-index lv-subnav" aria-label="Indice delle collezioni">{collectionStories.map(story=><a key={story.name} href={'#collezione-'+story.slug}>{story.name}</a>)}</nav></header><div className="collection-chapters">{collectionStories.map((story,index)=><CollectionChapter key={story.name} story={story} index={index}/>)}</div><CollectionGuide/></div>}

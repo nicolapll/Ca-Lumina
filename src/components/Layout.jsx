@@ -8,6 +8,7 @@ import { CartDrawer } from './CartDrawer.jsx';
 import { CookieBanner, openCookieSettings } from './CookieBanner.jsx';
 import { initAnalytics, trackPageView } from '../analytics.js';
 import { useStore } from '../store.jsx';
+import { departments } from '../data/catalog.js';
 import { Newsletter } from './Newsletter.jsx';
 
 const links = [
@@ -15,6 +16,7 @@ const links = [
   ['/collezioni', 'Collezioni'],
   ['/shop', 'Shop'],
   ['/chi-siamo', 'Chi siamo'],
+  ['/journal', 'Journal'],
   ['/contatti', 'Contatti'],
 ];
 
@@ -86,6 +88,10 @@ export function Layout() {
           <div>
             <h3>Navigazione</h3>
             {links.map(([path, label]) => <Link key={path} to={path}>{label}</Link>)}
+          </div>
+          <div>
+            <h3>Shop</h3>
+            {departments.map((d) => <Link key={d.slug} to={'/shop?categoria=' + encodeURIComponent(d.name)}>{d.name}</Link>)}
           </div>
           <div>
             <h3>Servizio clienti</h3>

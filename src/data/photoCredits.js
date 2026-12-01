@@ -15,7 +15,7 @@ export const photoCredits = [
     "url": "https://commons.wikimedia.org/wiki/File:Vetreria_murano_arte_glassmaker2.jpg"
   },
   {
-    "use": "Canne di vetro colorato (Chi siamo)",
+    "use": "Canne di vetro colorato (Chi siamo e Contatti)",
     "title": "Murano Colours.jpg",
     "author": "Saffron Blaze",
     "license": "CC BY-SA 3.0",
