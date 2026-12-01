@@ -6,7 +6,7 @@ import {WELCOME_PROMOTION_CODE} from '../data/commerce.js';
 
 // Pagina Informazioni: il resto del sito è scritto come un negozio vero, qui (e nell'avviso
 // d'ingresso) spieghiamo con chiarezza che cosa è reale e che cosa no.
-const chapters=[['spedizioni','Spedizioni e resi'],['faq','Domande frequenti'],['progetto','Il progetto'],['privacy','Dati e privacy'],['crediti-foto','Crediti foto']];
+const chapters=[['spedizioni','Spedizioni e resi'],['faq','Domande frequenti'],['privacy','Dati e privacy'],['crediti-foto','Crediti foto']];
 
 export function Information(){
  return <div className="container page lv-info">
@@ -28,12 +28,6 @@ export function Information(){
     <details><summary>Come posso contattarvi?</summary><p>{info.contacts}</p><Link to="/contatti">Apri la pagina Contatti →</Link></details>
    </section>
 
-   <section id="progetto">
-    <h2>Il progetto</h2>
-    <p>Questo sito è un progetto accademico realizzato per la <strong>JEVE Fall Recruitment 2026</strong>. Il brief chiedeva un e-commerce per “Vetreria Ca’ Lumina”, storica maison di vetro artistico di Murano, con il logo fornito e il sito di Lasvit come riferimento estetico.</p>
-    <p>Tutto ciò che descrive l’azienda è inventato: la famiglia Tezzan e la sua storia dal 1924, i maestri della fornace e le loro frasi, le firme degli articoli del Journal, i prodotti con prezzi, misure e disponibilità, la confezione regalo e il certificato. Non descrivono persone, aziende o servizi reali.</p>
-    <p>Sono reali e funzionanti invece il carrello, il pagamento in modalità di prova con Stripe, il modulo contatti e la newsletter (che inviano un’email al gruppo di lavoro), l’assistente in chat e la misurazione delle visite con Google Analytics, solo se accetti i cookie statistici.</p>
-   </section>
 
    <section id="privacy">
     <h2>Dati e privacy</h2>
