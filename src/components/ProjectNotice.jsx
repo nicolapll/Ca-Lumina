@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link,useLocation} from 'react-router-dom';
 
 // Avviso unico all'ingresso: il resto del sito è scritto come un negozio vero,
 // quindi qui (e nella pagina Informazioni) diciamo chiaramente che è un progetto accademico.
@@ -11,7 +11,9 @@ function remember(){try{localStorage.setItem(KEY,'1')}catch{/* senza storage l'a
 export function ProjectNotice(){
  const[open,setOpen]=useState(false);
  const button=useRef();
- useEffect(()=>{if(!alreadySeen())setOpen(true)},[]);
+ const {pathname}=useLocation();
+ // Sulla pagina Informazioni le stesse cose sono già spiegate per esteso.
+ useEffect(()=>{if(!alreadySeen()&&pathname!=='/informazioni')setOpen(true)},[pathname]);
  useEffect(()=>{
   if(!open)return;
   button.current?.focus();

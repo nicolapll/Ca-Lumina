@@ -240,3 +240,22 @@ body{background:#fff}
 .project-notice-actions .button:hover{background:#000}
 .project-notice-actions a{font-size:12px;text-decoration:underline;color:var(--muted)}
 body.notice-open{overflow:hidden}
+
+/* ---------- Informazioni ---------- */
+.lv-info .lv-head{margin-top:20px}
+.lv-info h1{font-size:clamp(34px,4vw,54px);margin:0 0 14px}
+.lv-info-intro{color:var(--muted);margin:0}
+.lv-info-subnav{position:sticky;margin:0 calc(-1 * var(--space)) 0}
+.lv-info-body{max-width:760px;margin:0 auto}
+.lv-info-body section{padding-top:clamp(50px,6vw,72px);scroll-margin-top:140px}
+.lv-info-body h2{font-size:clamp(26px,2.6vw,34px);margin:0 0 20px}
+.lv-info-body p{font-size:15px;line-height:1.75;color:#333}
+.lv-info-body details{padding:18px 0;border-bottom:1px solid var(--line)}
+.lv-info-body details:first-of-type{border-top:1px solid var(--line)}
+.lv-info-body summary{cursor:pointer;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.lv-info-body summary::-webkit-details-marker{display:none}
+.lv-info-body summary::after{content:"+";font-size:20px;line-height:1;color:var(--muted)}
+.lv-info-body details[open] summary::after{content:"–"}
+.lv-info-body details p{margin:14px 0 0}
+.lv-info-body details a,.lv-info-body ul a{text-decoration:underline}
+.lv-info-body ul{padding-left:18px;font-size:14px;line-height:1.8;color:#333}

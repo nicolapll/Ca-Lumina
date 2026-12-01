@@ -2,24 +2,52 @@ import {Link} from 'react-router-dom';
 import {Breadcrumb} from '../components/UI.jsx';
 import {info} from '../data/info.js';
 import {photoCredits} from '../data/photoCredits.js';
+import {WELCOME_PROMOTION_CODE} from '../data/commerce.js';
+
+// Pagina Informazioni: il resto del sito è scritto come un negozio vero, qui (e nell'avviso
+// d'ingresso) spieghiamo con chiarezza che cosa è reale e che cosa no.
+const chapters=[['spedizioni','Spedizioni e resi'],['faq','Domande frequenti'],['progetto','Il progetto'],['privacy','Dati e privacy'],['crediti-foto','Crediti foto']];
 
 export function Information(){
- return <div className="container page prose">
+ return <div className="container page lv-info">
   <Breadcrumb items={[{label:'Informazioni'}]}/>
-  <h1>Informazioni utili</h1>
-  <section id="spedizioni"><h2>Spedizioni e resi</h2><p>{info.shipping}</p><p>{info.returns}</p></section>
-  <section id="faq">
-   <h2>Domande frequenti</h2>
-   <details open><summary>Posso effettuare un acquisto reale?</summary><p>No. Questo sito è un progetto dimostrativo. Il checkout accetta esclusivamente pagamenti test. Prezzi, disponibilità, spedizione protetta e resi descrivono uno scenario commerciale e nessun ordine dà luogo a una consegna.</p></details>
-   <details><summary>Il certificato è autentico?</summary><p>No. Il certificato disponibile nelle schede prodotto è un fac-simile accademico: mostra come verrebbero raccontati tecnica, materiali e numero del pezzo, ma non autentica un oggetto fisico.</p></details>
-   <details><summary>Come funziona il codice BENVENUTO10?</summary><p>È un codice promozionale previsto per il Checkout Stripe in modalità test. Funziona soltanto dopo che il responsabile del progetto lo ha creato nel pannello Stripe test; non genera sconti o pagamenti reali.</p></details>
-   <details><summary>Come funziona l’assistente digitale?</summary><p>L’assistente usa esclusivamente le informazioni e i prodotti del catalogo Ca’ Lumina per rispondere e proporre fino a tre creazioni pertinenti. Se il servizio AI non è configurato o non è disponibile, continua a offrire risposte locali essenziali.</p></details>
-   <details><summary>Quando posso visitare l’atelier?</summary><p>{info.hours}</p></details>
-   <details><summary>Le immagini rappresentano oggetti reali?</summary><p>Le foto dei prodotti sono state generate per questo progetto. Le foto della fornace, dei maestri e di Murano sono foto reali di autori diversi, pubblicate su Wikimedia Commons con licenza libera: i crediti sono elencati qui sotto. Ca’ Lumina è una maison immaginaria, non un’azienda esistente. Nomi, prezzi e dimensioni del catalogo sono dimostrativi.</p></details>
-   <details><summary>Come posso contattarvi?</summary><p>{info.contacts}</p><Link to="/contatti">Apri Contatti →</Link></details>
-  </section>
-  <section><h2>Il progetto</h2><p>Progetto accademico per la task JEVE Fall Recruitment 2026. Ca’ Lumina è una maison immaginaria: il racconto delle origini negli anni Venti e del legame con Murano nasce dal brief; la famiglia Tezzan, le date della sua storia, i tempi di lavorazione, la confezione regalo e il certificato fac-simile fanno parte dell’identità di marca immaginata per il progetto e non descrivono persone o servizi reali. Catalogo, prezzi, disponibilità, dimensioni e testi editoriali sono stati sviluppati per la consegna; le immagini sono generate e il logo è quello fornito.</p></section>
-  <section id="crediti-foto"><h2>Crediti fotografici</h2><p>Foto reali usate nel sito, con licenza Creative Commons. Le persone ritratte non sono collegate a Ca’ Lumina. Nella pagina Chi siamo le foto sono mostrate in bianco e nero.</p><ul>{photoCredits.map(c=><li key={c.url}>{c.use}: <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, di {c.author}, licenza {c.license}</li>)}</ul></section>
-  <section><h2>Dati e privacy nella dimostrazione</h2><p>Carrello e preferiti vengono salvati nel browser. Solo se accetti i cookie statistici dal banner, il sito usa Google Analytics 4 per misurare in forma aggregata pagine visitate, provenienza delle visite e interazioni con lo shop (creazioni viste, aggiunte al carrello, richieste newsletter e pagamenti di prova); senza consenso lo script di Google non viene caricato. Puoi cambiare scelta in ogni momento da “Preferenze cookie” in fondo alla pagina. Non utilizziamo cookie pubblicitari. Per il checkout è utilizzato un cookie tecnico di sessione, necessario a verificare che la conferma appartenga a chi ha iniziato il pagamento.</p><p>Quando l’assistente AI è configurato, il testo della conversazione recente viene inviato a Google Gemini per generare la risposta. Non inserire nome, email, recapiti, dati di pagamento o altre informazioni personali. Se il servizio non è disponibile, la risposta viene generata localmente senza inviare il messaggio a un modello esterno.</p><p>Se configurato, il modulo contatti e la richiesta newsletter trasmettono a Resend i dati indicati e una notifica al gruppo. La richiesta newsletter non crea automaticamente una mailing list. Durante le prove usa dati di fantasia. Il pagamento test è gestito da Stripe; i dati della carta non transitano attraverso questo sito.</p><p>Questa descrizione tecnica non sostituisce l’informativa del titolare del trattamento: dati del titolare, tempi di conservazione e riferimenti per l’esercizio dei diritti devono essere definiti prima di un utilizzo pubblico con dati reali.</p></section>
+  <header className="lv-head"><p className="lv-label">Informazioni</p><h1>Tutto quello che c’è da sapere</h1><p className="lv-info-intro">Spedizioni, domande frequenti e come è nato questo sito.</p></header>
+  <nav className="lv-subnav lv-info-subnav" aria-label="Sezioni della pagina">{chapters.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
+
+  <div className="lv-info-body">
+   <section id="spedizioni"><h2>Spedizioni e resi</h2><p>{info.shipping}</p><p>{info.returns}</p><p>La spedizione è gratuita per ordini da 500 €; sotto questa soglia costa 18 €.</p></section>
+
+   <section id="faq">
+    <h2>Domande frequenti</h2>
+    <details open><summary>Posso fare un acquisto vero?</summary><p>No. Il carrello e il pagamento funzionano davvero, ma Stripe è in modalità di prova: nessun addebito e nessuna spedizione. Per provare usa la carta 4242 4242 4242 4242, una scadenza futura e un CVC qualsiasi.</p></details>
+    <details><summary>Come funziona il codice {WELCOME_PROMOTION_CODE}?</summary><p>Inseriscilo nella pagina di pagamento di Stripe: applica uno sconto del 10% sull’ordine di prova. Lo ricevi anche iscrivendoti alla newsletter.</p></details>
+    <details><summary>Il certificato è autentico?</summary><p>No. Il certificato che trovi nelle schede prodotto è un esempio grafico: mostra come verrebbero indicati maestro, tecnica e numero del pezzo, ma non si riferisce a un oggetto reale.</p></details>
+    <details><summary>Come funziona l’assistente in chat?</summary><p>L’assistente usa l’intelligenza artificiale Gemini di Google. Per prodotti, prezzi e spedizioni si basa solo sul catalogo del sito; sul vetro in generale (storia, tecniche, cura) risponde con conoscenze generali e rimanda agli articoli del Journal. Se il servizio non è disponibile, risponde con messaggi preparati in anticipo.</p></details>
+    <details><summary>Posso visitare la fornace?</summary><p>{info.hours}</p></details>
+    <details><summary>Le immagini sono reali?</summary><p>Le foto dei prodotti sono generate con l’intelligenza artificiale per questo progetto. Le foto della fornace, dei maestri al lavoro e di Murano sono foto reali, pubblicate su Wikimedia Commons con licenza libera: autori e licenze sono elencati in fondo a questa pagina.</p></details>
+    <details><summary>Come posso contattarvi?</summary><p>{info.contacts}</p><Link to="/contatti">Apri la pagina Contatti →</Link></details>
+   </section>
+
+   <section id="progetto">
+    <h2>Il progetto</h2>
+    <p>Questo sito è un progetto accademico realizzato per la <strong>JEVE Fall Recruitment 2026</strong>. Il brief chiedeva un e-commerce per “Vetreria Ca’ Lumina”, storica maison di vetro artistico di Murano, con il logo fornito e il sito di Lasvit come riferimento estetico.</p>
+    <p>Tutto ciò che descrive l’azienda è inventato: la famiglia Tezzan e la sua storia dal 1924, i maestri della fornace e le loro frasi, le firme degli articoli del Journal, i prodotti con prezzi, misure e disponibilità, la confezione regalo e il certificato. Non descrivono persone, aziende o servizi reali.</p>
+    <p>Sono reali e funzionanti invece il carrello, il pagamento in modalità di prova con Stripe, il modulo contatti e la newsletter (che inviano un’email al gruppo di lavoro), l’assistente in chat e la misurazione delle visite con Google Analytics, solo se accetti i cookie statistici.</p>
+   </section>
+
+   <section id="privacy">
+    <h2>Dati e privacy</h2>
+    <p>Carrello e preferiti vengono salvati nel tuo browser. Solo se accetti i cookie statistici dal banner, il sito usa Google Analytics 4 per misurare in forma aggregata pagine visitate, provenienza delle visite e interazioni con lo shop (prodotti visti, aggiunte al carrello, iscrizioni alla newsletter e pagamenti di prova); senza consenso lo script di Google non viene caricato. Puoi cambiare scelta in ogni momento da “Preferenze cookie” in fondo alla pagina. Non usiamo cookie pubblicitari. Per il checkout è usato un cookie tecnico di sessione, necessario a verificare che la conferma appartenga a chi ha iniziato il pagamento.</p>
+    <p>Quando scrivi all’assistente, il testo della conversazione recente viene inviato a Google Gemini per generare la risposta: non inserire nome, email, recapiti, dati di pagamento o altre informazioni personali.</p>
+    <p>Il modulo contatti e l’iscrizione alla newsletter inviano tramite Resend i dati che inserisci al gruppo di lavoro del progetto, solo per rispondere; l’iscrizione non crea una vera lista di invio. Il pagamento è gestito da Stripe: i dati della carta non passano da questo sito.</p>
+    <p>Questa descrizione tecnica non sostituisce un’informativa completa del titolare del trattamento, che andrebbe definita prima di un uso commerciale con dati reali.</p>
+   </section>
+
+   <section id="crediti-foto">
+    <h2>Crediti fotografici</h2>
+    <p>Foto reali usate nel sito, con licenza Creative Commons. Le persone ritratte non sono collegate a Ca’ Lumina. Nella pagina Chi siamo le foto sono mostrate in bianco e nero.</p>
+    <ul>{photoCredits.map(c=><li key={c.url}>{c.use}: <a href={c.url} target="_blank" rel="noreferrer">{c.title}</a>, di {c.author}, licenza {c.license}</li>)}</ul>
+   </section>
+  </div>
  </div>;
 }
