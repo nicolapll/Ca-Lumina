@@ -104,7 +104,6 @@ export function CartDrawer(){
       <Link to="/carrello" className="text-link">Vedi il carrello</Link>
       <button className="text-link" onClick={closeDrawer}>Continua gli acquisti</button>
      </div>
-     <p className="cart-drawer-note">Solo pagamenti di prova con Stripe. Nessun addebito reale.</p>
     </footer>
    </>:<div className="cart-drawer-empty">
     <ShoppingBag size={28} aria-hidden="true"/>

@@ -41,8 +41,8 @@ export function Newsletter() {
         <div className="newsletter-success" role="status">
           <CheckCircle2 size={24} aria-hidden="true" />
           <div>
-            <strong>Richiesta dimostrativa ricevuta.</strong>
-            <p>Codice Stripe test: <b>{code}</b> · 10% se configurato nel pannello Stripe.</p>
+            <strong>Iscrizione ricevuta.</strong>
+            <p>Il tuo codice di benvenuto: <b>{code}</b>, 10% sul primo ordine.</p>
           </div>
         </div>
       ) : (
@@ -70,7 +70,7 @@ export function Newsletter() {
               checked={consent}
               onChange={(event) => setConsent(event.target.checked)}
             />
-            <span>Acconsento alla richiesta dimostrativa. Usa un’email di prova.</span>
+            <span>Acconsento a ricevere la newsletter di Ca’ Lumina.</span>
           </label>
           {error ? <p className="newsletter-error" role="alert">{error}</p> : null}
         </form>

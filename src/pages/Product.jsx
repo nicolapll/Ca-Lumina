@@ -1,11 +1,11 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
-import {Heart,ArrowRight,Maximize2,X,BadgeCheck,LockKeyhole,MessageCircle,PackageCheck,RotateCcw,Truck} from 'lucide-react';
+import {Heart,ArrowRight,Maximize2,X,LockKeyhole,MessageCircle,PackageCheck,RotateCcw,Truck} from 'lucide-react';
 import {products,productById,productGallery,money} from '../data/catalog.js';
 import {useStore} from '../store.jsx';
 import {track,gaItem} from '../analytics.js';
-import {Breadcrumb,Quantity,Photo,ProductCard,DemoNote,Empty} from '../components/UI.jsx';
-import {commercePolicy,demonstrationTestimonials,getAvailability} from '../data/commerce.js';
+import {Breadcrumb,Quantity,Photo,ProductCard,Empty} from '../components/UI.jsx';
+import {commercePolicy,getAvailability} from '../data/commerce.js';
 
 const maestri={
  Classica:{name:'Andrea Zennaro',role:'Maestro vetraio, in fornace dal 1994',quote:'L’ambra la riconosci dal calore. Se giri la canna troppo in fretta, le costolature si appiattiscono e la luce non entra più.'},
@@ -63,13 +63,13 @@ function ProductDetails({product:p}){
       <button ref={zoomButton} className="zoom-button icon-button" aria-label={'Ingrandisci '+activeImage.label.toLowerCase()} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><Maximize2 size={20}/></button>
      </div>
     </div>
-    <p className="product-image-note" aria-live="polite">{activeImage.note} Immagine illustrativa generata per il progetto.</p>
+    <p className="product-image-note" aria-live="polite">{activeImage.note}</p>
    </div>
    <div className="product-info">
     <Link className="eyebrow product-collection" to={'/shop?collezione='+encodeURIComponent(p.collection)}><span>Collezione</span>{p.collection}</Link>
     <h1>{p.name}</h1>
     <div className="product-purchase" ref={purchasePanel}>
-     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>Prezzo dimostrativo</span></p><div className="product-stock"><strong>{availability.label}</strong><span>{availability.detail}</span></div></div>
+     <div className="product-price-row"><p className="product-price">{money(p.price)}<span>IVA inclusa</span></p><div className="product-stock"><strong>{availability.label}</strong><span>{availability.detail}</span></div></div>
      <div className="purchase-actions">
       <div className="purchase-quantity"><span>Quantità</span><Quantity value={quantity} onChange={setQuantity}/></div>
       <div className="buy-row">
@@ -78,24 +78,23 @@ function ProductDetails({product:p}){
       </div>
      </div>
      {quantity>1?<p className="purchase-total" role="status">Totale per {quantity} creazioni <strong>{money(p.price*quantity)}</strong></p>:null}
-     <DemoNote/>
     </div>
-    <div className="product-trust" aria-label="Condizioni commerciali dimostrative">
-     <article><PackageCheck size={20}/><div><strong>Imballaggio protettivo</strong><span>Su misura, con copertura simulata contro la rottura</span></div></article>
+    <div className="product-trust" aria-label="Spedizione, resi e pagamento">
+     <article><PackageCheck size={20}/><div><strong>Imballaggio protettivo</strong><span>Su misura e assicurato contro la rottura</span></div></article>
      <article><Truck size={20}/><div><strong>Consegna tracciata</strong><span>{availability.detail}</span></div></article>
-     <article><RotateCcw size={20}/><div><strong>Reso entro 14 giorni</strong><span>Scenario previsto per creazioni non personalizzate</span></div></article>
-     <article><LockKeyhole size={20}/><div><strong>Pagamento protetto</strong><span>Checkout Stripe esclusivamente in modalità test</span></div></article>
+     <article><RotateCcw size={20}/><div><strong>Reso entro 14 giorni</strong><span>Per i pezzi non personalizzati</span></div></article>
+     <article><LockKeyhole size={20}/><div><strong>Pagamento protetto</strong><span>Carta e wallet su pagina protetta Stripe</span></div></article>
     </div>
     <p className="product-description">{p.description}</p>
     <div className="product-availability" aria-label="Pensato per regalare">
      <p><span>Perfetto per</span>{p.occasions}</p>
-     <p><span>Nella confezione</span>Scatola regalo, biglietto e fac-simile del certificato numerato</p>
+     <p><span>Nella confezione</span>Scatola regalo, biglietto e certificato numerato</p>
      <p><span>Disponibilità</span>{availability.label} · {availability.detail}</p>
     </div>
     <div className="product-disclosures">
-     <details><summary>Identità, provenienza e certificato</summary><p>{p.name} è un concept originale del catalogo immaginario Ca’ Lumina, sviluppato per il progetto accademico JEVE e ispirato alla cultura del vetro muranese. Il certificato mostrato è un fac-simile e non autentica un prodotto fisico reale.</p><a className="text-link" href="/assets/certificato-autenticita-facsimile.svg" target="_blank" rel="noreferrer">Vedi il certificato fac-simile<ArrowRight size={16}/></a></details>
-     <details><summary>Cura consigliata</summary><p>Per un oggetto in vetro con caratteristiche analoghe: spolverare con un panno morbido, evitare urti e sbalzi termici e non usare detergenti abrasivi. Indicazioni editoriali, non istruzioni di un produttore reale.</p></details>
-     <details><summary>Spedizioni e resi</summary><p>{commercePolicy.shipping}</p><p>{commercePolicy.returns}</p><p><small>{commercePolicy.disclosure}</small></p></details>
+     <details><summary>Provenienza e certificato</summary><p>{p.name} è soffiato a mano nella fornace Tezzan a Murano. Ogni pezzo è firmato sul fondo e arriva con un certificato numerato che riporta il nome del maestro e la data di lavorazione.</p><a className="text-link" href="/assets/certificato-autenticita-facsimile.svg" target="_blank" rel="noreferrer">Vedi un esempio di certificato<ArrowRight size={16}/></a></details>
+     <details><summary>Cura consigliata</summary><p>Per un oggetto in vetro con caratteristiche analoghe: spolverare con un panno morbido, evitare urti e sbalzi termici e non usare detergenti abrasivi.</p><Link className="text-link" to="/journal/come-curare-il-vetro-di-murano">Leggi la guida completa<ArrowRight size={16}/></Link></details>
+     <details><summary>Spedizioni e resi</summary><p>{commercePolicy.shipping}</p><p>{commercePolicy.returns}</p></details>
     </div>
     <aside className="product-human-help" aria-label="Assistenza sulla creazione">
      <MessageCircle size={24} aria-hidden="true"/>
@@ -115,7 +114,7 @@ function ProductDetails({product:p}){
   <section className="product-story" id="il-pezzo" aria-labelledby="product-story-title">
    <div className="product-story-heading"><p className="eyebrow">La storia del pezzo</p><h2 id="product-story-title">Il carattere di<br/>{p.name}</h2></div>
    <div className="product-story-copy"><article><span>01 · Il gesto</span><p>{p.gesture}</p></article><article><span>02 · Nella luce</span><p>{p.light}</p></article></div>
-   <aside className="product-project-card" aria-label="Perché è un pezzo unico"><p className="eyebrow">Perché è unico</p><p>Ogni esemplare nasce a mano: piccole bolle e lievi differenze di colore e di forma sono il segno della lavorazione, non un difetto.</p><dl><div><dt>Tecnica</dt><dd>{p.technique}</dd></div><div><dt>Tempo</dt><dd>{p.hours} di lavoro</dd></div><div><dt>Origine narrativa</dt><dd>Maison immaginaria di Murano</dd></div></dl></aside>
+   <aside className="product-project-card" aria-label="Perché è un pezzo unico"><p className="eyebrow">Perché è unico</p><p>Ogni esemplare nasce a mano: piccole bolle e lievi differenze di colore e di forma sono il segno della lavorazione, non un difetto.</p><dl><div><dt>Tecnica</dt><dd>{p.technique}</dd></div><div><dt>Tempo</dt><dd>{p.hours} di lavoro</dd></div><div><dt>Origine</dt><dd>Murano, Venezia</dd></div></dl></aside>
   </section>
 
   <section className="lv-product-dark" id="info-tecniche" aria-labelledby="info-title">
@@ -130,7 +129,7 @@ function ProductDetails({product:p}){
       <div><dt>Lavorazione</dt><dd>A mano, {p.hours}</dd></div>
       {(p.extra||[]).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
      </dl>
-     <p className="lv-product-dark-note">Ogni pezzo è soffiato a mano: piccole bolle e sfumature di colore possono variare da un esemplare all’altro. Le immagini sono illustrative.</p>
+     <p className="lv-product-dark-note">Ogni pezzo è soffiato a mano: piccole bolle e sfumature di colore possono variare da un esemplare all’altro.</p>
     </div>
    </div>
   </section>
@@ -148,15 +147,11 @@ function ProductDetails({product:p}){
    <div className="lv-family-row">{family.map(x=><ProductCard key={x.id} product={x}/>)}</div>
   </section>
 
-  <section className="product-testimonials" aria-labelledby="testimonial-title">
-   <div className="product-testimonials-heading"><p className="eyebrow">PROVA SOCIALE · PROTOTIPO</p><h2 id="testimonial-title">La fiducia, vista da chi sceglie.</h2><p>Testimonianze dimostrative create per mostrare il ruolo delle recensioni in un e-commerce reale. Non provengono da clienti o acquisti effettivi.</p></div>
-   <div className="product-testimonial-grid">{demonstrationTestimonials.map(item=><blockquote key={item.context}><BadgeCheck size={19} aria-hidden="true"/><p>“{item.quote}”</p><footer>{item.context}</footer></blockquote>)}</div>
-  </section>
 
   <dialog ref={dialog} className="image-dialog product-image-dialog" onClose={()=>zoomButton.current?.focus()} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} aria-label={'Ingrandimento '+activeImage.label.toLowerCase()+' di '+p.name}>
    <button className="icon-button" aria-label="Chiudi immagine" onClick={()=>dialog.current.close()}><X/></button>
    <div className="product-dialog-frame"><Photo src={activeImage.src} alt={activeImage.alt} eager/></div>
-   <p>{p.name} · {activeImage.label}<br/>Immagine illustrativa generata</p>
+   <p>{p.name} · {activeImage.label}</p>
   </dialog>
  </div>;
 }

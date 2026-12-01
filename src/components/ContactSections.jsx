@@ -16,7 +16,7 @@ export function ContactIntro() {
       <span className="contatti-intro-rule" aria-hidden="true" />
       <p>
         Puoi chiedere informazioni sulle creazioni del catalogo oppure simulare
-        il brief di un concept personalizzato. Raccontaci un colore, uno spazio
+        di realizzare un pezzo su misura. Raccontaci un colore, uno spazio
         o l’occasione che hai in mente.
       </p>
       <figure className="contatti-intro-visual">
@@ -44,7 +44,7 @@ export function ContactProcess() {
   return (
     <section className="contatti-process" aria-labelledby="contact-process-title">
       <h2 className="sr-only" id="contact-process-title">
-        Come funziona la simulazione
+        Come nasce un pezzo su misura
       </h2>
       <ol>
         {contactProcessSteps.map((item) => (

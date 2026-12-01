@@ -3,7 +3,7 @@ import {articles} from './journal.js';
 
 export const defaultSeo={
  title:'Vetri di Murano',
- description:'Vetreria Ca’ Lumina: vetro artistico di Murano, collezioni immaginarie e design contemporaneo in un progetto accademico JEVE.',
+ description:'Vetreria Ca’ Lumina: vetro artistico di Murano, vasi, lampade, lampadari e calici soffiati a mano dalla famiglia Tezzan dal 1924.',
  image:'/assets/hero-immersive.webp',
  index:true
 };
@@ -11,15 +11,15 @@ export const defaultSeo={
 export const seoPages={
  '/':defaultSeo,
  '/collezioni':{title:'Collezioni',description:'Scopri le collezioni Classica, Contemporanea e Millefiori di Ca’ Lumina, tre modi di raccontare luce, colore e vetro artistico.',image:'/assets/millefiori.webp',index:true},
- '/shop':{title:'Shop',description:'Vasi, lampade, lampadari, calici e gioielli in vetro di Murano soffiato a mano, divisi per reparto: catalogo dimostrativo del progetto Ca’ Lumina.',image:'/assets/ondina.webp',index:true},
- '/chi-siamo':{title:'Chi siamo',description:'La storia immaginaria di Ca’ Lumina: memoria muranese, progetto, materia e ricerca contemporanea raccontati attraverso il vetro.',image:'/assets/foto/vetro-canna.jpg',index:true},
+ '/shop':{title:'Shop',description:'Vasi, lampade, lampadari, calici e gioielli in vetro di Murano soffiato a mano, divisi per reparto, con spedizione assicurata.',image:'/assets/ondina.webp',index:true},
+ '/chi-siamo':{title:'Chi siamo',description:'La storia della fornace Tezzan a Murano: tre generazioni, il lavoro dei maestri e come nasce un pezzo in vetro soffiato.',image:'/assets/foto/vetro-canna.jpg',index:true},
  '/journal':{title:'Journal',description:'Il Journal della fornace Ca’ Lumina: come nasce una murrina, come scegliere un lampadario, come curare il vetro di Murano.',image:'/assets/foto/canne-colore.jpg',index:true},
- '/contatti':{title:'Contatti',description:'Contatta Ca’ Lumina per provare il modulo dimostrativo e scoprire come nasce il progetto accademico dedicato al vetro di Murano.',image:'/assets/hero.webp',index:true},
+ '/contatti':{title:'Contatti',description:'Scrivi a Ca’ Lumina per informazioni sui pezzi del catalogo o per un progetto su misura in vetro di Murano.',image:'/assets/hero.webp',index:true},
  '/informazioni':{title:'Informazioni',description:'Informazioni su acquisti test, immagini illustrative, spedizioni simulate, assistente AI e trattamento dei dati nel progetto Ca’ Lumina.',image:'/assets/hero.webp',index:true},
  '/preferiti':{title:'Preferiti',description:'Le creazioni Ca’ Lumina salvate nel browser.',image:'/assets/ondina.webp',index:false,canonicalPath:'/shop'},
- '/carrello':{title:'Carrello',description:'Riepilogo delle creazioni Ca’ Lumina aggiunte al carrello dimostrativo.',image:'/assets/ondina.webp',index:false},
- '/checkout':{title:'Checkout test',description:'Checkout dimostrativo Ca’ Lumina con pagamento esclusivamente in modalità test.',image:'/assets/ondina.webp',index:false},
- '/conferma':{title:'Conferma ordine',description:'Verifica dell’esito del pagamento di prova Ca’ Lumina.',image:'/assets/ondina.webp',index:false}
+ '/carrello':{title:'Carrello',description:'Riepilogo delle creazioni Ca’ Lumina nel carrello.',image:'/assets/ondina.webp',index:false},
+ '/checkout':{title:'Checkout',description:'Checkout Ca’ Lumina con pagamento protetto da Stripe.',image:'/assets/ondina.webp',index:false},
+ '/conferma':{title:'Conferma ordine',description:'Verifica dell’esito del pagamento Ca’ Lumina.',image:'/assets/ondina.webp',index:false}
 };
 
 export function getSeo(pathname){
@@ -31,7 +31,7 @@ export function getSeo(pathname){
  }
  if(path.startsWith('/prodotto/')){
   const product=products.find(item=>item.id===path.split('/')[2]);
-  if(product)return {title:product.name,description:`${product.description} ${product.material}, ${product.dimensions}. Prezzo dimostrativo Ca’ Lumina.`,image:product.image,index:true,path,canonicalPath:path,type:'product'};
+  if(product)return {title:product.name,description:`${product.description} ${product.material}, ${product.dimensions}. Soffiato a mano a Murano.`,image:product.image,index:true,path,canonicalPath:path,type:'product'};
  }
  return {title:'Pagina non trovata',description:'La pagina richiesta non è disponibile. Esplora le collezioni e le creazioni Ca’ Lumina.',image:defaultSeo.image,index:false,path,canonicalPath:'/'};
 }

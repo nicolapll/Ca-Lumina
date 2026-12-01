@@ -2,7 +2,7 @@ import {useEffect} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import {ArrowRight,Search,SearchX,X} from 'lucide-react';
 import {products,collections,departments} from '../data/catalog.js';
-import {Breadcrumb,ProductCard,DemoNote} from '../components/UI.jsx';
+import {Breadcrumb,ProductCard} from '../components/UI.jsx';
 import {useStore} from '../store.jsx';
 
 // Shop sul modello del catalogo Lasvit: reparti in alto, filtri in una barra sottile,
@@ -58,6 +58,5 @@ export function Shop({saved=false}){
   :filtered.length?<div className="products-grid four shop-lv-grid">{filtered.map(p=><ProductCard key={p.id} product={p} label={category?p.collection:p.category}/>)}</div>
   :<div className="shop-empty"><SearchX size={34} aria-hidden="true"/><h2>{saved&&!favorites.length?'La tua selezione inizia qui':'Nessun pezzo trovato'}</h2><p>{saved&&!favorites.length?'Tocca il cuore accanto a un prodotto per salvarlo.':'Prova una parola diversa oppure togli uno dei filtri.'}</p><button className="button" onClick={clearFilters}>Mostra tutto</button></div>}
 
-  <DemoNote/>
  </div>
 }

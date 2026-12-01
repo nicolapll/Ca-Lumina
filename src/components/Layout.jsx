@@ -10,6 +10,7 @@ import { initAnalytics, trackPageView } from '../analytics.js';
 import { useStore } from '../store.jsx';
 import { departments } from '../data/catalog.js';
 import { Newsletter } from './Newsletter.jsx';
+import { ProjectNotice } from './ProjectNotice.jsx';
 
 const links = [
   ['/', 'Home'],
@@ -112,10 +113,11 @@ export function Layout() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Vetreria Ca’ Lumina · Progetto accademico JEVE. Bottega e famiglia Tezzan sono immaginarie: prezzi, spedizioni e certificati sono simulati e i pagamenti sono solo di prova. Foto di fornace e Murano da Wikimedia Commons.
+            © {new Date().getFullYear()} Vetreria Ca’ Lumina · Murano, Venezia
           </span>
           <span className="footer-legal">
             <Link to="/informazioni">Informazioni sul progetto e privacy</Link>
+            <Link to="/informazioni#crediti-foto">Crediti foto</Link>
             <button type="button" className="footer-cookie-link" onClick={openCookieSettings}>Preferenze cookie</button>
           </span>
         </div>
@@ -123,6 +125,7 @@ export function Layout() {
       <Chatbot />
       <CartDrawer />
       <CookieBanner />
+      <ProjectNotice />
       {toast ? (
         <div className="toast" role="status">
           {toast}<Link to="/carrello">Vedi carrello →</Link>

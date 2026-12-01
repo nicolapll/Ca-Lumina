@@ -25,7 +25,7 @@ export const professionalProfiles = [
     id: 'hospitality',
     number: '03',
     title: 'Hotel e hospitality',
-    text: 'Concept coordinati per hall, suite, ristorazione e spazi di accoglienza.',
+    text: 'Pezzi coordinati per hall, suite, ristoranti e spazi di accoglienza.',
   },
 ];
 
@@ -37,17 +37,17 @@ export const contactProcessSteps = [
   },
   {
     step: '02',
-    label: 'Immagina il concept',
-    text: 'Il percorso dimostrativo traduce il brief in una prima direzione fatta di forma e proporzioni.',
+    label: 'Prima proposta',
+    text: 'Elena e i maestri traducono la tua idea in un primo disegno, con forma e proporzioni.',
   },
   {
     step: '03',
     label: 'Esplora forma e materiali',
-    text: 'Colori, trasparenze e lavorazioni vengono descritti per rendere il concept più concreto.',
+    text: 'Scegliamo insieme colori, trasparenze e lavorazioni, anche con piccoli campioni di vetro.',
   },
   {
     step: '04',
     label: 'Ricevi il riepilogo',
-    text: 'La simulazione si conclude con una sintesi dell’idea, senza produzione o impegno reale.',
+    text: 'Ricevi preventivo e tempi di realizzazione. Si parte solo quando tutto ti convince.',
   },
 ];

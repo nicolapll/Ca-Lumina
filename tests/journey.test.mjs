@@ -53,7 +53,7 @@ test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()
  assert.match(answerQuestion('Collezione Millefiori').text,/tre forme/i);
  assert.match(answerQuestion('Quali prodotti avete?').text,/sculture/);
  assert.match(answerQuestion('Cos’è il progetto?').text,/immaginaria/);
- assert.match(info.hours,/non esistono/);
+ assert.match(info.hours,/non è visitabile/);
  assert.ok(!/da confermare|da validare|quando disponibili/.test(Object.values(info).join(' ')));
 });
 test('Su Vercel (produzione) senza Upstash il checkout funziona e il limite resta attivo in memoria',async()=>{

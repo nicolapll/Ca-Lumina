@@ -23,7 +23,7 @@ export function validateCheckoutOptions(body){
 export function validateNewsletter(body){
  const email=typeof body.email==='string'?body.email.trim():'';
  if(!validEmail(email))throw new AppError(400,'Inserisci un indirizzo email valido.');
- if(body.consent!==true)throw new AppError(400,'Conferma il consenso alla richiesta dimostrativa.');
+ if(body.consent!==true)throw new AppError(400,'Conferma il consenso per continuare.');
  return {email,consent:true};
 }
 export function validEmail(value){return typeof value==='string'&&value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
