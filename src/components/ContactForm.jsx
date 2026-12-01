@@ -122,10 +122,10 @@ export function ContactForm({
                   </select>
                 </ContactField>
                 <ContactField
-                  label={<>Modalità immaginata <span>(facoltativo)</span></>}
+                  label={<>Come preferisci sentirci <span>(facoltativo)</span></>}
                   error={errors.meeting}
                   errorId="meeting-error"
-                  hint="La selezione non genera un appuntamento reale."
+                  hint="Ti ricontattiamo per fissare giorno e ora."
                 >
                   <select
                     id="meeting"
