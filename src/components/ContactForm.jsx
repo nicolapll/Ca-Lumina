@@ -18,8 +18,7 @@ function ContactSuccess({ onReset }) {
       <CheckCircle2 size={42} />
       <h2>Messaggio ricevuto.</h2>
       <p>
-        Il servizio di recapito ha accettato il messaggio di prova insieme alle
-        preferenze selezionate.
+        Ti rispondiamo entro due giorni lavorativi all’indirizzo che ci hai lasciato.
       </p>
       <button type="button" className="button secondary" onClick={onReset}>
         Scrivi un nuovo messaggio
@@ -45,8 +44,8 @@ export function ContactForm({
       ) : (
         <form onSubmit={onSubmit} noValidate>
           <div className="contatti-form-heading">
-            <h2>Progetto dimostrativo</h2>
-            <p>Richiesta di prova, senza impegno reale.</p>
+            <h2>Scrivici</h2>
+            <p>Ti rispondiamo entro due giorni lavorativi.</p>
           </div>
 
           <ContactField label="Nome *" error={errors.name} errorId="name-error">
@@ -96,7 +95,7 @@ export function ContactForm({
             >
               <option value="">Scegli un’opzione</option>
               <option value="info">Informazioni sulle creazioni</option>
-              <option value="custom">Simula un concept personalizzato</option>
+              <option value="custom">Un pezzo su misura</option>
             </select>
           </ContactField>
 
@@ -123,10 +122,10 @@ export function ContactForm({
                   </select>
                 </ContactField>
                 <ContactField
-                  label={<>Modalità immaginata <span>(facoltativo)</span></>}
+                  label={<>Come preferisci sentirci <span>(facoltativo)</span></>}
                   error={errors.meeting}
                   errorId="meeting-error"
-                  hint="La selezione non genera un appuntamento reale."
+                  hint="Ti ricontattiamo per fissare giorno e ora."
                 >
                   <select
                     id="meeting"
@@ -137,8 +136,8 @@ export function ContactForm({
                     aria-describedby={errors.meeting ? 'meeting-error' : 'meeting-hint'}
                   >
                     <option value="">Nessuna preferenza</option>
-                    <option value="inperson">Incontro in atelier (simulazione)</option>
-                    <option value="video">Videochiamata (simulazione)</option>
+                    <option value="inperson">Incontro in fornace</option>
+                    <option value="video">Videochiamata</option>
                   </select>
                 </ContactField>
               </>
@@ -177,8 +176,7 @@ export function ContactForm({
           </div>
 
           <p className="contatti-privacy-note">
-            Usa dati di fantasia. Non sono previsti appuntamenti, acquisti o
-            servizi reali. <Link to="/informazioni">Informazioni sui dati</Link>.
+            Usiamo i tuoi dati solo per risponderti. <Link to="/informazioni">Informativa sui dati</Link>.
           </p>
 
           {error ? <p className="error-box" role="alert">{error}</p> : null}

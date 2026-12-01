@@ -29,7 +29,7 @@ export function ShippingProgress({ subtotal, compact = false }) {
       >
         <span style={{ width: `${progress}%` }} />
       </div>
-      {!compact ? <small>Soglia dimostrativa: {money(FREE_SHIPPING_THRESHOLD)}</small> : null}
+      {!compact ? <small>Spedizione gratuita da {money(FREE_SHIPPING_THRESHOLD)}</small> : null}
     </div>
   );
 }

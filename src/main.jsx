@@ -11,4 +11,5 @@ import './home.css';
 import './collections.css';
 import './product.css';
 import './shop.css';
+import './lasvit.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);

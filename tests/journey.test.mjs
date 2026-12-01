@@ -40,8 +40,8 @@ test('Percorso API con provider simulato: due Ondina, cookie, attesa, conferma e
  assert.equal((await(await order()).json()).status,'expired');
 });
 test('Tutti i dieci articoli hanno asset, identità univoca e prezzi autorevoli',()=>{
- assert.equal(products.length,10);assert.equal(new Set(products.map(p=>p.id)).size,10);
- for(const p of products){const gallery=productGallery(p),availability=getAvailability(p.id);assert.equal(gallery.length,3);for(const image of gallery)assert.ok(existsSync(new URL('../public'+image.src,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions&&p.gesture&&p.light);assert.ok(availability.label&&availability.detail);const path='/prodotto/'+p.id,seo=getSeo(path);assert.equal(seo.title,p.name);assert.ok(seo.description.length>80);assert.ok(sitemapPaths.includes(path));assert.ok(prerenderPaths.includes(path))}
+ assert.equal(products.length,32);assert.equal(new Set(products.map(p=>p.id)).size,32);
+ for(const p of products){const gallery=productGallery(p),availability=getAvailability(p.id);assert.equal(gallery.length,p.single?1:3);for(const image of gallery)assert.ok(existsSync(new URL('../public'+image.src,import.meta.url)));assert.equal(normalizeItems([{id:p.id,quantity:2,price:0}])[0].price,p.price);assert.ok(p.description&&p.material&&p.dimensions&&p.gesture&&p.light);assert.ok(availability.label&&availability.detail);const path='/prodotto/'+p.id,seo=getSeo(path);assert.equal(seo.title,p.name);assert.ok(seo.description.length>80);assert.ok(sitemapPaths.includes(path));assert.ok(prerenderPaths.includes(path))}
  assert.ok(existsSync(new URL('../public/assets/certificato-autenticita-facsimile.svg',import.meta.url)));
  assert.equal(new Set(sitemapPaths).size,sitemapPaths.length);assert.equal(getSeo('/carrello').index,false);assert.equal(getSeo('/pagina-inesistente').index,false);
 });
@@ -53,7 +53,7 @@ test('Assistente: nuovi prodotti e natura accademica hanno risposte coerenti',()
  assert.match(answerQuestion('Collezione Millefiori').text,/tre forme/i);
  assert.match(answerQuestion('Quali prodotti avete?').text,/sculture/);
  assert.match(answerQuestion('Cos’è il progetto?').text,/immaginaria/);
- assert.match(info.hours,/non esistono/);
+ assert.match(info.hours,/non è visitabile/);
  assert.ok(!/da confermare|da validare|quando disponibili/.test(Object.values(info).join(' ')));
 });
 test('Su Vercel (produzione) senza Upstash il checkout funziona e il limite resta attivo in memoria',async()=>{

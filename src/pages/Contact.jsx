@@ -6,7 +6,6 @@ import {
   ContactIntro,
   ContactProfessionals,
   ContactProcess,
-  ContactTransparency,
 } from '../components/ContactSections.jsx';
 import { EMPTY_CONTACT } from '../data/contact.js';
 import { request } from '../utils.js';
@@ -52,7 +51,7 @@ export function Contact() {
       ? {
           topic: 'custom',
           profile: profileParam || 'private',
-          message: productParam ? `Vorrei partire dalla creazione ${productParam} per immaginare un concept personalizzato.` : '',
+          message: productParam ? `Vorrei partire dalla creazione ${productParam} per un pezzo su misura.` : '',
         }
       : {}),
   }));
@@ -157,7 +156,6 @@ export function Contact() {
       </section>
       <ContactProfessionals onSelect={selectProfessional} />
       <ContactProcess />
-      <ContactTransparency />
       <ContactFinal />
     </div>
   );

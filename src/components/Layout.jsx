@@ -8,13 +8,16 @@ import { CartDrawer } from './CartDrawer.jsx';
 import { CookieBanner, openCookieSettings } from './CookieBanner.jsx';
 import { initAnalytics, trackPageView } from '../analytics.js';
 import { useStore } from '../store.jsx';
+import { departments } from '../data/catalog.js';
 import { Newsletter } from './Newsletter.jsx';
+import { ProjectNotice } from './ProjectNotice.jsx';
 
 const links = [
   ['/', 'Home'],
   ['/collezioni', 'Collezioni'],
   ['/shop', 'Shop'],
   ['/chi-siamo', 'Chi siamo'],
+  ['/journal', 'Journal'],
   ['/contatti', 'Contatti'],
 ];
 
@@ -88,6 +91,10 @@ export function Layout() {
             {links.map(([path, label]) => <Link key={path} to={path}>{label}</Link>)}
           </div>
           <div>
+            <h3>Shop</h3>
+            {departments.map((d) => <Link key={d.slug} to={'/shop?categoria=' + encodeURIComponent(d.name)}>{d.name}</Link>)}
+          </div>
+          <div>
             <h3>Servizio clienti</h3>
             <Link to="/informazioni#spedizioni">Spedizioni e resi</Link>
             <Link to="/informazioni#faq">Domande frequenti</Link>
@@ -106,10 +113,11 @@ export function Layout() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Vetreria Ca’ Lumina · Progetto accademico JEVE · Maison immaginaria
+            © {new Date().getFullYear()} Vetreria Ca’ Lumina · Murano, Venezia
           </span>
           <span className="footer-legal">
             <Link to="/informazioni">Informazioni sul progetto e privacy</Link>
+            <Link to="/informazioni#crediti-foto">Crediti foto</Link>
             <button type="button" className="footer-cookie-link" onClick={openCookieSettings}>Preferenze cookie</button>
           </span>
         </div>
@@ -117,6 +125,7 @@ export function Layout() {
       <Chatbot />
       <CartDrawer />
       <CookieBanner />
+      <ProjectNotice />
       {toast ? (
         <div className="toast" role="status">
           {toast}<Link to="/carrello">Vedi carrello →</Link>

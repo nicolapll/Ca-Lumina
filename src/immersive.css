@@ -1,11 +1,11 @@
 /* Scoped exclusively to the Home opening. Interior headers and downstream sections keep their original styling. */
-.immersive-hero.hero{position:relative;isolation:isolate;width:100%;max-width:none;min-height:100vh;min-height:100svh;aspect-ratio:auto;margin:0;overflow:visible;display:flex;align-items:center;background:#f3e4d9}
+.immersive-hero.hero{position:relative;isolation:isolate;width:100%;max-width:none;min-height:100vh;min-height:100svh;aspect-ratio:auto;margin:0;overflow:visible;display:flex;align-items:center;background:#e7e7e7}
 .immersive-hero .hero-picture{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .immersive-hero .hero-image{width:100%;height:100%;inset:0;object-fit:cover;object-position:center center}
 .home-top-sentinel{position:absolute;top:0;left:0;width:1px;height:64px;pointer-events:none}
 /* Header della Home: fisso in alto. Trasparente sopra la foto, pieno (come nelle altre pagine) appena si scorre. */
 .site-header.immersive-header{position:fixed;inset:0 0 auto;z-index:30;background:transparent;border:0;transition:background-color 240ms ease,box-shadow 240ms ease}
-.site-header.immersive-header.is-solid{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(51,36,17,.07)}
+.site-header.immersive-header.is-solid{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(38,38,38,.07)}
 /* Nelle altre pagine l'header è nel flusso, sempre pieno, e resta fisso in alto scorrendo. */
 .site-header.immersive-header.is-inflow{position:sticky;top:0}
 @media(min-width:901px){.immersive-header .header-inner{transition:height 240ms ease}.immersive-header.is-solid .header-inner{height:88px}}
@@ -57,12 +57,12 @@ html{scroll-padding-top:104px}
 .immersive-header .navigation a:focus-visible::after{transform:scaleX(1)}
 .immersive-hero .button{transition:background-color 240ms ease,color 240ms ease,border-color 240ms ease}
 .immersive-hero .button:focus-visible{background:var(--copper-dark);color:white}
-.immersive-hero .button.secondary:focus-visible{background:#eee7df;color:var(--ink)}
+.immersive-hero .button.secondary:focus-visible{background:#e8e8e8;color:var(--ink)}
 .immersive-header .icon-button{transition:color 200ms ease,background-color 200ms ease}
 @media(hover:hover) and (pointer:fine){
  .immersive-header .navigation a:hover::after{transform:scaleX(1)}
- .immersive-hero .hero-buttons .button.secondary:hover{background:#eee7df;border-color:var(--copper-dark)}
- .immersive-header .icon-button:hover{background:rgba(249,246,241,.4)}
+ .immersive-hero .hero-buttons .button.secondary:hover{background:#e8e8e8;border-color:var(--copper-dark)}
+ .immersive-header .icon-button:hover{background:rgba(246,246,246,.4)}
 }
 @media(max-width:900px){
  .immersive-header .navigation{display:flex;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity 200ms ease,transform 240ms ease,visibility 0s linear 240ms}
@@ -89,3 +89,25 @@ html{scroll-padding-top:104px}
  .immersive-header .navigation{transform:none;transition:none}
  .site-header.immersive-header,.immersive-header .header-inner{transition:none}
 }
+
+/* Apertura con foto vera di fornace: immagine scura, testo chiaro. */
+.home-hero.immersive-hero.hero{background:#131313}
+.home-hero .hero-picture{transform:scaleX(-1)}
+.home-hero .hero-image{object-position:center 35%}
+.home-hero .hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,14,14,.9) 0%,rgba(14,14,14,.72) 38%,rgba(14,14,14,.18) 70%,rgba(14,14,14,.05) 100%),linear-gradient(0deg,rgba(14,14,14,.45),transparent 30%)}
+.home-hero .hero-content .eyebrow{color:#e9b77a}
+.home-hero h1{color:#f7f7f7}
+.home-hero .hero-description{color:rgba(247,247,247,.84)}
+.home-hero .hero-buttons .secondary{color:#f7f7f7;border-color:rgba(247,247,247,.7)}
+.home-hero .home-scroll-cue{color:rgba(247,247,247,.85)}
+.home-v2 .site-header.immersive-header:not(.is-solid){background:rgba(246,246,246,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(hover:hover){.home-hero .hero-buttons .button.secondary:hover{color:var(--ink)}}
+@media(max-aspect-ratio:1/1){
+ .home-hero.immersive-hero.hero{align-items:flex-end}
+ .home-hero .hero-image{object-position:24% 20%}
+ .home-hero .hero-content{padding-top:0;padding-bottom:96px}
+ .home-hero .hero-shade{background:linear-gradient(0deg,rgba(14,14,14,.94) 0%,rgba(14,14,14,.82) 34%,rgba(14,14,14,.2) 62%,rgba(14,14,14,0) 100%)}
+ .home-hero .home-scroll-cue{display:none}
+}
+/* Con la foto scura la sfumatura verso il crema resta corta, per non coprire i pulsanti. */
+.home-v2 .home-bridge::before{top:-70px;height:70px}

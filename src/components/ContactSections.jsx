@@ -16,17 +16,17 @@ export function ContactIntro() {
       <span className="contatti-intro-rule" aria-hidden="true" />
       <p>
         Puoi chiedere informazioni sulle creazioni del catalogo oppure simulare
-        il brief di un concept personalizzato. Raccontaci un colore, uno spazio
+        di realizzare un pezzo su misura. Raccontaci un colore, uno spazio
         o l’occasione che hai in mente.
       </p>
       <figure className="contatti-intro-visual">
         <Photo
-          src="/assets/about-glass-light.webp"
-          alt="Riflessi di luce su un dettaglio di vetro ambrato, rappresentazione illustrativa"
-          width="1024"
-          height="1536"
+          src="/assets/foto/canne-colore.jpg"
+          alt="Un maestro di Murano accanto al banco con le canne di vetro colorato"
+          width="1400"
+          height="1000"
         />
-        <figcaption><span>Materia e luce</span> Dettaglio illustrativo del vetro</figcaption>
+        <figcaption><span>In fornace</span> Le canne di vetro colorato</figcaption>
       </figure>
       <button type="button" className="contatti-assistant-link" onClick={openAssistant}>
         <MessageCircle size={25} />
@@ -44,7 +44,7 @@ export function ContactProcess() {
   return (
     <section className="contatti-process" aria-labelledby="contact-process-title">
       <h2 className="sr-only" id="contact-process-title">
-        Come funziona la simulazione
+        Come nasce un pezzo su misura
       </h2>
       <ol>
         {contactProcessSteps.map((item) => (
