@@ -49,11 +49,12 @@ export const departments=[
 ];
 
 export function productGallery(product){
- if(product.single)return [{src:product.image,label:'Vista completa',alt:`${product.name} — vista completa su fondo bianco`,note:'Vista completa della creazione.'}];
+ // I pezzi aggiunti dopo hanno le foto nella cartella catalogo; gli originali direttamente in assets.
+ const base=product.single?'/assets/catalogo/':'/assets/',fondo=product.single?'bianco':'chiaro';
  return [
-  {src:product.image,label:'Vista completa',alt:`${product.name} — vista completa su fondo chiaro`,note:'Vista completa della creazione.'},
-  {src:`/assets/${product.id}-detail.webp`,label:'Dettaglio',alt:`${product.name} — dettaglio ravvicinato del vetro`,note:'Dettaglio ravvicinato di materia, colore e riflessi.'},
-  {src:`/assets/${product.id}-ambiente.webp`,label:'Ambientata',alt:`${product.name} — vista ambientata in un interno`,note:'Vista ambientata per comunicare proporzioni e presenza nello spazio.'}
+  {src:product.image,label:'Vista completa',alt:`${product.name} — vista completa su fondo ${fondo}`,note:'Vista completa della creazione.'},
+  {src:`${base}${product.id}-detail.webp`,label:'Dettaglio',alt:`${product.name} — dettaglio ravvicinato del vetro`,note:'Dettaglio ravvicinato di materia, colore e riflessi.'},
+  {src:`${base}${product.id}-ambiente.webp`,label:'Ambientata',alt:`${product.name} — vista ambientata in un interno`,note:'Vista ambientata per comunicare proporzioni e presenza nello spazio.'}
  ];
 }
 export const productById = Object.fromEntries(products.map(p=>[p.id,p]));
