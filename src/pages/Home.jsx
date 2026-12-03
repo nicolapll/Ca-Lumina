@@ -76,7 +76,7 @@ export function Home(){
   </Section>
 
   <Section id="journal-home" label="JOURNAL" title="Dalla fornace" cta="Tutti gli articoli" to="/journal">
-   <div className="lv-tiles lv-tiles-3" data-reveal>{articles.map(article=><ArticleTile key={article.slug} article={article}/>)}</div>
+   <div className="lv-tiles lv-tiles-3" data-reveal>{articles.slice(0,3).map(article=><ArticleTile key={article.slug} article={article}/>)}</div>
   </Section>
 
   <section className="lv-section lv-dark lv-manifesto" aria-labelledby="manifesto-title">

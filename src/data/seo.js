@@ -13,7 +13,7 @@ export const seoPages={
  '/collezioni':{title:'Collezioni',description:'Scopri le collezioni Classica, Contemporanea e Millefiori di Ca’ Lumina, tre modi di raccontare luce, colore e vetro artistico.',image:'/assets/millefiori.webp',index:true},
  '/shop':{title:'Shop',description:'Vasi, lampade, lampadari, calici e gioielli in vetro di Murano soffiato a mano, divisi per reparto, con spedizione assicurata.',image:'/assets/ondina.webp',index:true},
  '/chi-siamo':{title:'Chi siamo',description:'La storia della fornace Tezzan a Murano: tre generazioni, il lavoro dei maestri e come nasce un pezzo in vetro soffiato.',image:'/assets/foto/vetro-canna.jpg',index:true},
- '/journal':{title:'Journal',description:'Il Journal della fornace Ca’ Lumina: come nasce una murrina, come scegliere un lampadario, come curare il vetro di Murano.',image:'/assets/foto/canne-colore.jpg',index:true},
+ '/journal':{title:'Journal',description:'Il Journal della fornace Ca’ Lumina: come riconoscere il vero vetro di Murano, come nasce una murrina, come scegliere un lampadario e come prendersi cura del vetro.',image:'/assets/foto/canne-colore.jpg',index:true},
  '/contatti':{title:'Contatti',description:'Scrivi a Ca’ Lumina per informazioni sui pezzi del catalogo o per un progetto su misura in vetro di Murano.',image:'/assets/hero.webp',index:true},
  '/informazioni':{title:'Informazioni',description:'Informazioni su acquisti test, immagini illustrative, spedizioni simulate, assistente AI e trattamento dei dati nel progetto Ca’ Lumina.',image:'/assets/hero.webp',index:true},
  '/preferiti':{title:'Preferiti',description:'Le creazioni Ca’ Lumina salvate nel browser.',image:'/assets/ondina.webp',index:false,canonicalPath:'/shop'},
