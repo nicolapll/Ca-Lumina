@@ -2,6 +2,24 @@
 // Articoli brevi e utili; firme e bottega sono immaginarie come il resto del progetto.
 export const articles = [
  {
+  slug:'come-riconoscere-il-vetro-di-murano',
+  title:'Come riconoscere il vero vetro di Murano',
+  kicker:'Guida',
+  date:'Dicembre 2026',
+  author:'Davide Vianello, maestro vetraio',
+  image:'/assets/catalogo/fermacarte.webp',
+  photo:false,
+  alt:'Fermacarte in vetro con murrine colorate a forma di fiore',
+  summary:'Nelle calli di Venezia si vendono molti oggetti “in stile Murano” fatti altrove. Cinque segnali per capire che cosa hai davanti.',
+  body:[
+   'Il primo segnale è il prezzo. Un pezzo soffiato a mano richiede ore di lavoro di più persone, a una temperatura di oltre mille gradi: un vaso o un lampadario vero non può costare quanto un oggetto stampato in serie. Se un prezzo sembra troppo basso, quasi sempre lo è.',
+   'Guarda poi il vetro da vicino. Piccole bollicine d’aria, una leggera asimmetria, uno spessore che varia appena da un lato all’altro non sono difetti: sono il segno che il pezzo è passato per le mani di un maestro. Un oggetto perfettamente identico a decine di altri sullo stesso scaffale è probabilmente fatto a stampo.',
+   'Gira il pezzo e osserva il fondo. Molte creazioni soffiate portano il segno del pontello, la piccola cicatrice lasciata dall’asta di ferro che tiene il vetro durante la lavorazione, spesso levigata a mano. Sul fondo trovi anche la firma o l’incisione della fornace.',
+   'Per le murrine, come quelle di questo fermacarte, osserva i disegni: in un pezzo artigianale ogni fiore è leggermente diverso dall’altro, perché le fette vengono tagliate e accostate una per una. Disegni tutti identici e colori piatti fanno pensare a decalcomanie o a vetro pressato.',
+   'Infine chiedi sempre chi l’ha fatto e dove. Una fornace seria ti dice il nome del maestro, la tecnica usata e ti consegna un certificato. Dal 1994 la Regione Veneto tutela il marchio collettivo «Vetro Artistico® Murano», che le fornaci aderenti applicano ai pezzi realizzati sull’isola: se il venditore non sa rispondere a queste domande, è meglio lasciar perdere.'
+  ]
+ },
+ {
   slug:'come-nasce-una-murrina',
   title:'Come nasce una murrina',
   kicker:'Tecnica',

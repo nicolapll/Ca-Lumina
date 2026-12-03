@@ -15,7 +15,7 @@ export function Journal(){
  return <div className="container page lv-journal">
   <Breadcrumb items={[{label:'Journal'}]}/>
   <header className="lv-head"><p className="lv-label">Journal</p><h1>Dalla fornace</h1><p className="lv-journal-intro">Tecniche, guide e consigli scritti da chi lavora il vetro ogni giorno.</p></header>
-  <div className="lv-tiles lv-tiles-3">{articles.map(article=><ArticleTile key={article.slug} article={article}/>)}</div>
+  <div className="lv-tiles lv-tiles-3">{articles.slice(0,3).map(article=><ArticleTile key={article.slug} article={article}/>)}</div>
   <ul className="lv-journal-list">{articles.map(article=><li key={article.slug}><Link to={'/journal/'+article.slug}><small>{article.kicker} · {article.date}</small><h2>{article.title}</h2><p>{article.summary}</p><span>Leggi <ArrowRight size={15}/></span></Link></li>)}</ul>
  </div>;
 }
@@ -24,7 +24,7 @@ export function Article(){
  const {slug}=useParams();
  const article=Object.hasOwn(articleBySlug,slug)?articleBySlug[slug]:null;
  if(!article)return <div className="container page"><h1 className="sr-only">Articolo non trovato</h1><Empty title="Articolo non trovato">Questo articolo non è nel Journal.</Empty></div>;
- const others=articles.filter(item=>item.slug!==slug);
+ const others=articles.filter(item=>item.slug!==slug).slice(0,2);
  return <article className="container page lv-article">
   <Breadcrumb items={[{label:'Journal',to:'/journal'},{label:article.title}]}/>
   <header className="lv-head"><p className="lv-label">{article.kicker} · {article.date}</p><h1>{article.title}</h1><p className="lv-article-author">{article.author}</p></header>
