@@ -4,6 +4,7 @@ import {ArrowRight,Search,SearchX,X} from 'lucide-react';
 import {products,collections,departments} from '../data/catalog.js';
 import {Breadcrumb,ProductCard} from '../components/UI.jsx';
 import {useStore} from '../store.jsx';
+import {pluralArticle} from '../utils.js';
 
 // Shop sul modello del catalogo Lasvit: reparti in alto, filtri in una barra sottile,
 // e senza filtri i pezzi sono raggruppati per reparto invece che mescolati.
@@ -52,9 +53,7 @@ export function Shop({saved=false}){
   {activeFilters.length>0&&<div className="shop-lv-active" aria-label="Filtri attivi"><span aria-live="polite">{filtered.length} {filtered.length===1?'pezzo':'pezzi'}</span>{activeFilters.map(([key,label])=><button type="button" key={key} onClick={()=>update(key,'')} aria-label={'Rimuovi filtro '+label}>{label}<X size={12}/></button>)}<button type="button" className="shop-lv-reset" onClick={clearFilters}>Azzera</button></div>}
 
   {grouped?departments.map(d=>{const items=products.filter(p=>p.category===d.name);return <section className="shop-lv-group" key={d.slug} aria-labelledby={'reparto-'+d.slug}>
-   <div className="shop-lv-group-head"><h2 id={'reparto-'+d.slug}>{d.name}</h2><button type="button" className="shop-lv-more" onClick={()=>showDepartment(d.name)}>{items.length>PREVIEW?`Vedi tutti i ${items.length}`:'Apri il reparto'}<ArrowRight size={15}/></button></div>
-   <div className="products-grid four">{items.slice(0,PREVIEW).map(p=><ProductCard key={p.id} product={p} label={p.collection}/>)}</div>
-  </section>})
+<div className="shop-lv-group-head"><h2 id={'reparto-'+d.slug}>{d.name}</h2><button type="button" className="shop-lv-more" onClick={()=>showDepartment(d.name)}>{items.length>PREVIEW?(items.length===1?'Vedi 1 pezzo':`Vedi tutti ${pluralArticle(items.length)} ${items.length}`):'Apri il reparto'}<ArrowRight size={15}/></button></div>  </section>})
   :filtered.length?<div className="products-grid four shop-lv-grid">{filtered.map(p=><ProductCard key={p.id} product={p} label={category?p.collection:p.category}/>)}</div>
   :<div className="shop-empty"><SearchX size={34} aria-hidden="true"/><h2>{saved&&!favorites.length?'La tua selezione inizia qui':'Nessun pezzo trovato'}</h2><p>{saved&&!favorites.length?'Tocca il cuore accanto a un prodotto per salvarlo.':'Prova una parola diversa oppure togli uno dei filtri.'}</p><button className="button" onClick={clearFilters}>Mostra tutto</button></div>}
 
