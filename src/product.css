@@ -149,3 +149,9 @@
 }
 @media(max-width:370px){.product-mobile-purchase{grid-template-columns:auto minmax(170px,1fr);gap:12px;padding-right:12px;padding-left:12px}.product-mobile-purchase strong{font-size:20px}.product-mobile-purchase button{padding-right:10px;padding-left:10px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.product-mobile-purchase,.product-mobile-purchase.is-visible{transition:none}}
+
+/* Cronologia prodotti visti di recente */
+.lv-recent{margin-top:clamp(60px,8vw,96px);padding-top:clamp(44px,6vw,72px);border-top:1px solid var(--line)}
+.lv-recent .lv-head{margin-bottom:36px}
+.lv-recent .lv-head h2{margin-bottom:0}
+@media(max-width:900px){.lv-recent .products-grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}

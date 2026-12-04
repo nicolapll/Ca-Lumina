@@ -55,7 +55,7 @@ export function Home(){
   <Header immersive solid={solid}/>
   <section className="hero immersive-hero home-hero" aria-label="Vetri di Murano">
    <div id="home-top-sentinel" className="home-top-sentinel" aria-hidden="true"/>
-   <picture className={'hero-picture'+(photoReady?' photo-ready':'')}><img src="/assets/foto/maestro-soffia.jpg" alt="Un maestro vetraio di Murano soffia nella canna per dare forma al vetro incandescente" className="hero-image" width="1920" height="1253" fetchPriority="high" onLoad={()=>setPhotoReady(true)}/></picture>
+   <picture className={'hero-picture'+(photoReady?' photo-ready':'')}><img src="/assets/foto/nuovo-sfondo.jpg" alt="Un maestro vetraio di Murano modella nella canna per dare forma al vetro incandescente" className="hero-image" width="1920" height="1253" fetchPriority="high" onLoad={()=>setPhotoReady(true)}/></picture>
    <span className="hero-shade" aria-hidden="true"/>
    <div className="hero-content"><p className="eyebrow">FORNACE TEZZAN · MURANO, DAL 1924</p><h1>Ogni pezzo nasce<span className="hero-title-continuation"> da un respiro.</span></h1><div className="hero-buttons"><Link className="button" to="/shop">Scopri le creazioni</Link></div></div>
    <a className="home-scroll-cue" href="#collezioni"><span>SCOPRI LA BOTTEGA</span><ArrowDown size={18}/></a>

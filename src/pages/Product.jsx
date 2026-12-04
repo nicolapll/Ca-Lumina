@@ -26,10 +26,12 @@ export function Product(){
 
 function ProductDetails({product:p}){
  const [quantity,setQuantity]=useState(1),[selected,setSelected]=useState(0),[mobilePurchaseVisible,setMobilePurchaseVisible]=useState(false);
- const {add,favorite,favorites}=useStore();
+ const {add,favorite,favorites,recentlyViewed,trackViewed}=useStore();
  const dialog=useRef(),zoomButton=useRef(),purchasePanel=useRef();
  const saved=favorites.includes(p.id),gallery=productGallery(p),activeImage=gallery[selected],availability=getAvailability(p.id);
  const family=products.filter(x=>x.id!==p.id&&x.collection===p.collection);const maestro=maestri[p.collection]||maestri.Classica;
+ const recentProducts=recentlyViewed.filter(id=>id!==p.id).map(id=>productById[id]).filter(Boolean);
+ useEffect(()=>{trackViewed(p.id)},[p.id,trackViewed]);
  useEffect(()=>{const modal=dialog.current;return()=>modal?.close()},[]);
  useEffect(()=>{const id=setTimeout(()=>track('view_item',{currency:'EUR',value:p.price/100,items:[gaItem(p)]}),80);return()=>clearTimeout(id)},[p]);
  useEffect(()=>{
@@ -147,6 +149,10 @@ function ProductDetails({product:p}){
    <div className="lv-family-row">{family.map(x=><ProductCard key={x.id} product={x}/>)}</div>
   </section>
 
+  {recentProducts.length>=2&&<section className="lv-recent" aria-labelledby="recent-title">
+   <div className="lv-head"><p className="lv-label">Cronologia</p><h2 id="recent-title">Visti di recente</h2></div>
+   <div className="products-grid four">{recentProducts.map(x=><ProductCard key={x.id} product={x} label={x.category}/>)}</div>
+  </section>}
 
   <dialog ref={dialog} className="image-dialog product-image-dialog" onClose={()=>zoomButton.current?.focus()} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} aria-label={'Ingrandimento '+activeImage.label.toLowerCase()+' di '+p.name}>
    <button className="icon-button" aria-label="Chiudi immagine" onClick={()=>dialog.current.close()}><X/></button>

@@ -328,3 +328,17 @@
  .cart-drawer-pairing img{width:40px;height:46px}
 }
 @media(max-height:600px){.cart-drawer-pairing{display:none}}
+
+/* Preferiti: condivisione link e importazione selezione condivisa */
+.shop-lv-head-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+.shop-share-btn{white-space:nowrap}
+.shop-share-fallback{margin:0;color:var(--copper-dark);font-size:var(--text-caption);line-height:1.5}
+.shop-share-banner{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin:0 0 28px;padding:18px 22px;background:var(--ivory);border:1px solid var(--line);border-left:2px solid var(--copper)}
+.shop-share-banner-copy{display:grid;gap:4px}
+.shop-share-banner-copy .eyebrow{margin:0;color:var(--copper-dark);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.shop-share-banner-copy p:last-child{margin:0;color:var(--muted);font-size:var(--text-control);line-height:1.6}
+.shop-share-banner .button{white-space:nowrap}
+@media(max-width:700px){
+ .shop-share-banner{flex-direction:column;align-items:stretch;padding:16px 18px}
+ .shop-share-banner .button{width:100%}
+}
