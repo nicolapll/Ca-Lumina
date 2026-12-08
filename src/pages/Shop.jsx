@@ -4,6 +4,7 @@ import {ArrowRight,Check,Heart,Search,SearchX,Share2,X} from 'lucide-react';
 import {products,productById,collections,departments} from '../data/catalog.js';
 import {Breadcrumb,ProductCard} from '../components/UI.jsx';
 import {useStore} from '../store.jsx';
+import {FilterSelect} from '../components/FilterSelect.jsx';
 import {pluralArticle} from '../utils.js';
 
 // Shop sul modello del catalogo Lasvit: reparti in alto, filtri in una barra sottile,
@@ -68,10 +69,10 @@ export function Shop({saved=false}){
   <div className="shop-lv-bar" role="search">
    <label className="shop-lv-search"><Search size={16} aria-hidden="true"/><input aria-label="Cerca nello shop" placeholder="Cerca" value={query} onChange={e=>update('q',e.target.value)}/>{query&&<button type="button" aria-label="Cancella ricerca" onClick={()=>update('q','')}><X size={14}/></button>}</label>
    <div className="shop-lv-selects">
-    <label><span className="sr-only">Collezione</span><select value={collection} onChange={e=>update('collezione',e.target.value)}><option value="">Collezione</option>{collections.map(c=><option key={c.name} value={c.name}>{c.name}</option>)}</select></label>
-    <label><span className="sr-only">Colore</span><select value={color} onChange={e=>update('colore',e.target.value)}><option value="">Colore</option>{colors.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
-    <label><span className="sr-only">Prezzo</span><select value={price} onChange={e=>update('prezzo',e.target.value)}><option value="">Prezzo</option>{priceRanges.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
-    <label><span className="sr-only">Ordina</span><select value={sort} onChange={e=>update('ordine',e.target.value==='selezione'?'':e.target.value)}><option value="selezione">Ordina</option><option value="crescente">Prezzo crescente</option><option value="decrescente">Prezzo decrescente</option><option value="nome">Nome A–Z</option></select></label>
+    <FilterSelect label="Collezione" value={collection} onChange={v=>update('collezione',v)} options={[['','Tutte le collezioni'],...collections.map(c=>[c.name,c.name])]}/>
+    <FilterSelect label="Colore" value={color} onChange={v=>update('colore',v)} options={[['','Tutti i colori'],...colors.map(c=>[c,c])]}/>
+    <FilterSelect label="Prezzo" value={price} onChange={v=>update('prezzo',v)} options={[['','Tutti i prezzi'],...priceRanges.map(([id,label])=>[id,label])]}/>
+    <FilterSelect label="Ordina" value={sort} onChange={v=>update('ordine',v==='selezione'?'':v)} options={[['selezione','In evidenza'],['crescente','Prezzo crescente'],['decrescente','Prezzo decrescente'],['nome','Nome A–Z']]}/>
    </div>
   </div>
 
@@ -80,7 +81,9 @@ export function Shop({saved=false}){
   {saved&&sharedIds.length>0&&missingSharedIds.length>0&&<aside className="shop-share-banner" aria-label="Selezione condivisa"><div className="shop-share-banner-copy"><p className="eyebrow">Selezione condivisa · {sharedIds.length} {sharedIds.length===1?'creazione':'creazioni'}</p><p>Questi pezzi non sono ancora salvati tra i tuoi preferiti su questo dispositivo.</p></div><button type="button" className="button secondary" onClick={importSharedFavorites}><Heart size={16} aria-hidden="true"/><span>Salva tutti nei miei preferiti</span></button></aside>}
 
   {grouped?departments.map(d=>{const items=products.filter(p=>p.category===d.name);return <section className="shop-lv-group" key={d.slug} aria-labelledby={'reparto-'+d.slug}>
-<div className="shop-lv-group-head"><h2 id={'reparto-'+d.slug}>{d.name}</h2><button type="button" className="shop-lv-more" onClick={()=>showDepartment(d.name)}>{items.length>PREVIEW?(items.length===1?'Vedi 1 pezzo':`Vedi tutti ${pluralArticle(items.length)} ${items.length}`):'Apri il reparto'}<ArrowRight size={15}/></button></div>  </section>})
+<div className="shop-lv-group-head"><h2 id={'reparto-'+d.slug}>{d.name}</h2><button type="button" className="shop-lv-more" onClick={()=>showDepartment(d.name)}>{items.length>PREVIEW?(items.length===1?'Vedi 1 pezzo':`Vedi tutti ${pluralArticle(items.length)} ${items.length}`):'Apri il reparto'}<ArrowRight size={15}/></button></div>
+   <div className="products-grid four">{items.slice(0,PREVIEW).map(p=><ProductCard key={p.id} product={p} label={p.collection}/>)}</div>
+  </section>})
   :filtered.length?<div className="products-grid four shop-lv-grid">{filtered.map(p=><ProductCard key={p.id} product={p} label={category?p.collection:p.category}/>)}</div>
   :<div className="shop-empty"><SearchX size={34} aria-hidden="true"/><h2>{saved&&!hasIdsParam&&!favorites.length?'La tua selezione inizia qui':'Nessun pezzo trovato'}</h2><p>{saved&&!hasIdsParam&&!favorites.length?'Tocca il cuore accanto a un prodotto per salvarlo.':'Prova una parola diversa oppure togli uno dei filtri.'}</p><button className="button" onClick={clearFilters}>Mostra tutto</button></div>}
 

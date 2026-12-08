@@ -149,8 +149,21 @@ body{background:#fff}
 .shop-lv-search input{border:0;background:none;outline:none;width:100%;font-size:13px;letter-spacing:.04em}
 .shop-lv-search button{display:flex;color:var(--muted)}
 .shop-lv-selects{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.shop-lv-selects select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23151515'/%3E%3C/svg%3E") no-repeat right 12px center;padding:9px 34px 9px 14px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:0;min-height:40px}
-.shop-lv-selects select:hover,.shop-lv-selects select:focus{border-color:var(--ink);outline:none}
+/* Menu a tendina dello shop (FilterSelect) */
+.filter-select{position:relative}
+.filter-select>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;padding:9px 12px 9px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:0;white-space:nowrap;transition:border-color .2s}
+.filter-select>button:hover,.filter-select>button:focus-visible,.filter-select.is-open>button{border-color:var(--ink);outline:none}
+.filter-select>button svg{flex:none;transition:transform .2s}
+.filter-select.is-open>button svg{transform:rotate(180deg)}
+.filter-select.is-active>button{background:var(--ink);border-color:var(--ink);color:#fff}
+.filter-select-list{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:max(100%,220px);margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.08);animation:filter-select-in .16s ease-out}
+.filter-select-list.is-right{left:auto;right:0}
+.filter-select-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 16px;font-size:13px;letter-spacing:.02em;color:var(--ink);cursor:pointer;outline:none;white-space:nowrap}
+.filter-select-list li:first-child{color:var(--muted)}
+.filter-select-list li:hover,.filter-select-list li:focus{background:var(--frame)}
+.filter-select-list li[aria-selected=true]{font-weight:600;color:var(--ink)}
+@keyframes filter-select-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.filter-select-list{animation:none}}
 .shop-lv-active{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-12px 0 28px;font-size:12px}
 .shop-lv-active>span{color:var(--muted);margin-right:6px}
 .shop-lv-active button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);padding:5px 10px;font-size:11px;letter-spacing:.06em}
@@ -164,7 +177,7 @@ body{background:#fff}
 .shop-lv .product-image{background:#f4f4f4!important;border:0}
 .shop-lv .product-image img{mix-blend-mode:multiply}
 .shop-lv .demo-note{text-align:center;margin-top:40px}
-@media (max-width:900px){.shop-lv .products-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-lv-bar{flex-direction:column;align-items:stretch}.shop-lv-search{flex-basis:auto;border-bottom-color:var(--line)}.shop-lv-selects{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.shop-lv-selects select{width:100%}}
+@media (max-width:900px){.shop-lv .products-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-lv-bar{flex-direction:column;align-items:stretch}.shop-lv-search{flex-basis:auto;border-bottom-color:var(--line)}.shop-lv-selects{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.filter-select-list{min-width:100%}}
 
 /* ---------- Collezioni ---------- */
 .lv-collections-intro{text-align:center;max-width:none;padding:clamp(50px,7vw,90px) var(--space) 0!important;display:flex;flex-direction:column;align-items:center}
