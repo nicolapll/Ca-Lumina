@@ -224,7 +224,8 @@
 }
 
 .chisiamo-story-place .chisiamo-story-image {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 123 / 118;
+  object-position: center 58%;
 }
 
 .chisiamo-story-gallery figcaption {
@@ -381,6 +382,10 @@
 
   .chisiamo-story-gallery {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .chisiamo-story-place .chisiamo-story-image {
+    aspect-ratio: 27 / 22;
   }
 
   .chisiamo-process-visual {
