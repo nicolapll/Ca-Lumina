@@ -1,27 +1,36 @@
-# Asset e licenze
+# Immagini e licenze
 
-| File / risorsa | Provenienza e impiego |
+## Immagini generate con l'AI
+
+Sono state generate apposta per questo progetto e rappresentano prodotti e ambienti di fantasia. Non sono foto di oggetti reali.
+
+| File | Contenuto |
 | --- | --- |
-| `public/assets/logo-originale.jpg` | Copia byte per byte del JPG originale allegato. Nessun ridisegno, alterazione dei colori o deformazione; object-fit contain. Nome del marchio in testo HTML accanto all’icona. |
-| `hero.webp` | Immagine generata per questo progetto, coerente con vaso ambrato e laguna del mockup. Non fotografia autentica dell’atelier. |
-| `ondina.webp`, `laguna.webp`, `canaletto.webp`, `rio.webp`, `millefiori.webp`, `fiorita.jpg`, `giardino.webp`, `zaffiro.webp`, `marea.webp`, `soffio.webp` | Illustrazioni fotografiche generate delle dieci creazioni del catalogo dimostrativo. |
-| `*-detail.webp`, `*-ambiente.webp` | Viste secondarie generate a partire dall’identità visiva di ciascuna creazione: un macro del vetro e una scena ambientata. Sono immagini illustrative, non fotografie di prodotti fisici né prove di autenticità o produzione. |
-| `fornace.webp` | Rappresentazione generata della lavorazione, dichiarata illustrativa; non archivio storico. |
-| `docs/reference/mockup-approvato.png` | Tavola fornita dall’utente, conservata come riferimento; non inserita nel sito come pagina intera. |
-| Playfair Display e Montserrat | Font locali da @fontsource; SIL Open Font License, testi in `docs/licenses`. |
-| Lucide | Icone UI, licenza ISC conservata in `docs/licenses`. |
-| React | Licenza MIT conservata in `docs/licenses`. Altre dipendenze riportano le proprie licenze nei pacchetti installati. |
+| `public/assets/*.webp` (es. `ondina.webp`, `laguna.webp`) | Le prime dieci creazioni del catalogo. Per ognuna ci sono anche `-detail.webp`, un dettaglio ravvicinato del vetro, e `-ambiente.webp`, il prodotto in un interno. |
+| `public/assets/catalogo/*.webp` | Le altre 22 creazioni del catalogo, ciascuna con vista completa, dettaglio e foto ambientata. |
+| `hero*.webp`, `fornace.webp`, `about-*.webp` | Scene illustrative per la homepage e la pagina Chi siamo. |
+| `certificato-autenticita-facsimile.svg` | Fac-simile di certificato, solo dimostrativo. |
 
-Nessuna fotografia è stata copiata da Lasvit. Le immagini generate non vengono presentate come prodotti reali o testimonianze della storia aziendale. Non si attribuisce alle risorse del cliente una licenza open source: l’uso esterno va concordato con chi ne detiene i diritti.
+## Foto reali (Wikimedia Commons)
 
-## Contesto accademico aggiornato — 13 novembre 2026
+Si trovano in `public/assets/foto/` e hanno licenza Creative Commons. Gli stessi crediti sono pubblicati sul sito, nella pagina Informazioni → Crediti foto. Le persone ritratte non sono collegate a Ca' Lumina.
 
-Ca’ Lumina è una maison immaginaria. Non servono fotografie autentiche o dati di un’azienda reale per completare la consegna. Le immagini generate sono risorse di progetto intenzionali.
+| Uso nel sito | File originale | Autore | Licenza |
+| --- | --- | --- | --- |
+| La bocca del forno | [Murano furnace closeup.jpg](https://commons.wikimedia.org/wiki/File:Murano_furnace_closeup.jpg) | Wknight94 | CC BY-SA 3.0 |
+| Maestro vetraio al lavoro | [Vetreria murano arte glassmaker2.jpg](https://commons.wikimedia.org/wiki/File:Vetreria_murano_arte_glassmaker2.jpg) | Mex3 | CC BY-SA 3.0 |
+| Canne di vetro colorato | [Murano Colours.jpg](https://commons.wikimedia.org/wiki/File:Murano_Colours.jpg) | Saffron Blaze | CC BY-SA 3.0 |
+| Vetro sulla canna | [Glass in progress.jpg](https://commons.wikimedia.org/wiki/File:Glass_in_progress.jpg) | KamauxKamau | CC BY-SA 4.0 |
+| Canale degli Angeli | [0 Murano, Canale degli Angeli (4).jpg](https://commons.wikimedia.org/wiki/File:0_Murano,_Canale_degli_Angeli_(4).jpg) | Jean-Pol GRANDMONT | CC BY 4.0 |
+| Canal Grande di Murano | [Murano, canal grande 00.jpg](https://commons.wikimedia.org/wiki/File:Murano,_canal_grande_00.jpg) | Sailko | CC BY 3.0 |
 
-- `hero-immersive.webp` e `hero-portrait.webp`: nuove immagini generate della scena iniziale, rispettivamente panoramica e verticale.
-- `marea.webp`, `soffio.webp`, `fiorita.jpg` e `giardino.webp`: immagini generate delle creazioni aggiunte. Il catalogo comprende dieci prodotti.
-- `about-glass-light.webp` e `about-material-table.webp`: immagini illustrative generate per la pagina Chi siamo; rappresentano rispettivamente un dettaglio astratto del vetro e il tavolo creativo con schizzi, campioni e strumenti.
-- `logo-originale.svg`: file SVG fornito dall’utente, verificato byte per byte rispetto all’originale; usato nella Home senza modifica del disegno o dei colori.
-- Nomi, prezzi e dimensioni sono dati progettuali del catalogo immaginario. Non sono offerte di un esercente reale.
+## Logo, font e librerie
 
-Le proposte per migliorare uniformità delle immagini e uso del logo sono in REVISIONE_DESIGN.md. Non si attribuisce al logo del brief una licenza libera.
+- `logo-originale.jpg` e `logo-originale.svg`: logo fornito con la consegna, usato senza modifiche.
+- Playfair Display e Montserrat: font locali (@fontsource), SIL Open Font License.
+- Icone Lucide: licenza ISC.
+- React: licenza MIT.
+
+I testi delle licenze sono in `docs/licenses`.
+
+Nessuna immagine è stata copiata da Lasvit o da altri marchi.
