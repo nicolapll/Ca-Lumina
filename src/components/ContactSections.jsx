@@ -12,7 +12,7 @@ function openAssistant() {
 export function ContactIntro() {
   return (
     <div className="contatti-intro" data-reveal>
-      <h1>Una domanda può accendere una forma.</h1>
+      <h1>Siamo a tua disposizione.</h1>
       <span className="contatti-intro-rule" aria-hidden="true" />
       <p>
         Puoi chiedere informazioni sulle creazioni del catalogo oppure simulare
