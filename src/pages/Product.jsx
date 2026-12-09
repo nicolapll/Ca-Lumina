@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
-import {Heart,ArrowRight,Maximize2,X,LockKeyhole,MessageCircle,PackageCheck,RotateCcw,Truck} from 'lucide-react';
+import {Heart,ArrowRight,ChevronLeft,ChevronRight,Maximize2,X,LockKeyhole,MessageCircle,PackageCheck,RotateCcw,Truck} from 'lucide-react';
 import {products,productById,productGallery,money} from '../data/catalog.js';
 import {useStore} from '../store.jsx';
 import {track,gaItem} from '../analytics.js';
@@ -27,8 +27,16 @@ export function Product(){
 function ProductDetails({product:p}){
  const [quantity,setQuantity]=useState(1),[selected,setSelected]=useState(0),[mobilePurchaseVisible,setMobilePurchaseVisible]=useState(false);
  const {add,favorite,favorites,recentlyViewed,trackViewed}=useStore();
- const dialog=useRef(),zoomButton=useRef(),purchasePanel=useRef();
+ const dialog=useRef(),zoomButton=useRef(),purchasePanel=useRef(),touchStart=useRef(null);
  const saved=favorites.includes(p.id),gallery=productGallery(p),activeImage=gallery[selected],availability=getAvailability(p.id);
+ // Passa all'immagine precedente o successiva, ripartendo dall'inizio dopo l'ultima.
+ const showImage=step=>setSelected(current=>(current+step+gallery.length)%gallery.length);
+ const onTouchStart=e=>{const t=e.touches[0];touchStart.current={x:t.clientX,y:t.clientY}};
+ const onTouchEnd=e=>{
+  const start=touchStart.current;touchStart.current=null;if(!start)return;
+  const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)showImage(dx<0?1:-1);
+ };
  const family=products.filter(x=>x.id!==p.id&&x.collection===p.collection);const maestro=maestri[p.collection]||maestri.Classica;
  const recentProducts=recentlyViewed.filter(id=>id!==p.id).map(id=>productById[id]).filter(Boolean);
  useEffect(()=>{trackViewed(p.id)},[p.id,trackViewed]);
@@ -59,8 +67,12 @@ function ProductDetails({product:p}){
      <div className="gallery-thumbnails" role="group" aria-label={'Immagini di '+p.name}>
       {gallery.map((image,index)=><button key={image.src} className={selected===index?'selected':''} aria-pressed={selected===index} aria-label={image.label} onClick={()=>setSelected(index)}><span><Photo src={image.src} alt="" width="120" height="120"/></span><small>{image.label}</small></button>)}
      </div>
-     <div className="gallery-main">
+     <div className="gallery-main" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={e=>{if(e.key==='ArrowLeft')showImage(-1);if(e.key==='ArrowRight')showImage(1)}}>
       <Photo key={activeImage.src} eager src={activeImage.src} alt={activeImage.alt} width="1200" height="1200"/>
+      {gallery.length>1&&<>
+       <button type="button" className="gallery-arrow gallery-arrow-prev" aria-label="Immagine precedente" onClick={()=>showImage(-1)}><ChevronLeft size={22} strokeWidth={1.5}/></button>
+       <button type="button" className="gallery-arrow gallery-arrow-next" aria-label="Immagine successiva" onClick={()=>showImage(1)}><ChevronRight size={22} strokeWidth={1.5}/></button>
+      </>}
       <span className="gallery-counter" aria-hidden="true">{String(selected+1).padStart(2,'0')} / {String(gallery.length).padStart(2,'0')}</span>
       <button ref={zoomButton} className="zoom-button icon-button" aria-label={'Ingrandisci '+activeImage.label.toLowerCase()} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><Maximize2 size={20}/></button>
      </div>
