@@ -1,124 +1,93 @@
 # Vetreria Ca’ Lumina
 
-Sito dimostrativo JEVE, sviluppato in React + Vite con API Node.js. Direzione visiva ricostruita dal mockup approvato: avorio, ambra e rame, Playfair Display e Montserrat, immagini grandi e griglie essenziali. Logo originale conservato senza modifiche.
+E-commerce dimostrativo per **Vetreria Ca’ Lumina**, maison immaginaria di vetro di Murano, realizzato per la task di gruppo della JEVE Fall Recruitment 2026 (area IT).
 
-Ca’ Lumina è una maison di fantasia della consegna: immagini generate e catalogo immaginario sono intenzionali. Non occorrono fotografie o recapiti di un’azienda reale.
+**Sito online:** https://ca-lumina.vercel.app
 
-## Stato della consegna — 14 novembre 2026
+Lo stile si ispira alla brand identity di [lasvit.com](https://www.lasvit.com), come richiesto dalla consegna: palette bianco e nero, impaginazione editoriale, pulsanti sottili e grande spazio alle immagini. Il racconto è centrato sulla lavorazione artigianale e sui maestri vetrai.
 
-Il codice delle pagine e delle funzionalità è implementato. Catalogo, ricerca, filtri, preferiti, galleria e carrello persistente funzionano senza credenziali esterne. Il concierge usa Gemini quando è configurato e passa automaticamente a risposte locali quando non lo è. Checkout Stripe test, modulo contatti e richiesta newsletter tramite Resend sono implementati sul server: per usarli occorre configurare le variabili sotto. In loro assenza viene mostrato un errore esplicito, senza false conferme.
+Ca’ Lumina, i suoi prodotti, i maestri e le recensioni sono di fantasia. Le foto dei prodotti sono generate con l’AI per evitare problemi di copyright. Le foto della fornace e di Murano sono foto reali con licenza Creative Commons, con i crediti nella pagina Informazioni. Nessuna immagine è copiata da Lasvit o da altri marchi.
 
-Il repository GitHub è presente; credenziali private e verifiche dei servizi esterni restano separate dal codice. Il progetto non è stato aperto in Google Antigravity. Google Doc e presentazione sono forniti come contenuti Markdown da trasferire e completare con i contributi effettivi del gruppo.
+## Come provarlo
 
-25 test automatici superati e build riuscita. Le pagine principali sono state ricontrollate anche nel browser: vedere `docs/VERIFICA_13_NOVEMBRE.md`. Le proposte di revisione estetica dell’intero sito sono in `docs/REVISIONE_DESIGN.md`.
+| Cosa | Come |
+| --- | --- |
+| Acquisto di prova | Aggiungi un prodotto al carrello e vai al checkout. Su Stripe usa la carta `4242 4242 4242 4242`, una data di scadenza futura e un CVC qualsiasi di tre cifre. Non viene addebitato nulla. |
+| Codice sconto | `BENVENUTO10`: 10% di sconto, da inserire nella pagina di pagamento Stripe. |
+| Spedizione | Gratuita sopra i 500 €, 18 € sotto questa soglia. |
+| Assistente | Il pulsante in basso a destra apre la chat con l’assistente AI (Gemini), che consiglia i prodotti del catalogo. |
+| Contatti | Il modulo invia davvero un’email al gruppo tramite Resend. |
 
-## Avvio sul tuo PC Windows
+## Cosa contiene
 
-1. Installa Node.js 22.12 o successivo compatibile con Vite 7 e npm.
-2. Estrai lo ZIP: contiene la cartella `sito`. Copiala in `C:\Users\ricca\Desktop\JEVE\GRUPPO\` così che `package.json` si trovi direttamente dentro `...\sito\`. Se la destinazione contiene già modifiche, conserva una copia e confronta i file prima di sostituirli.
-3. Apri PowerShell nella cartella del progetto ed esegui:
+- **Home**, **Collezioni**, **Shop** e **schede prodotto**:
+  - 32 creazioni divise in 7 reparti e 3 collezioni (Classica, Contemporanea, Millefiori);
+  - filtri per collezione, colore e prezzo, con ricerca e ordinamento;
+  - preferiti;
+  - tre foto per ogni prodotto: vista completa, dettaglio e foto ambientata. Le foto si scorrono con le frecce su pc e col dito su telefono.
+- **Carrello e checkout**:
+  - il carrello è un pannello laterale e resta salvato nel browser;
+  - il pagamento passa da Stripe Checkout in modalità test.
+- **Chi siamo**, **Contatti**, **Journal** (4 articoli sul vetro di Murano) e **Informazioni** (privacy, spedizioni, resi, crediti fotografici).
+- **Google Analytics 4**:
+  - si attiva solo se il visitatore accetta i cookie;
+  - registra le pagine visitate e gli eventi dello shop (prodotti visti, aggiunte al carrello, newsletter, pagamenti di prova).
+- **Dashboard Power BI**: collegata ad Analytics, è consegnata a parte e non è inclusa in questa repository.
 
-```powershell
-cd "C:\Users\ricca\Desktop\JEVE\GRUPPO\sito"
+## Sicurezza
+
+- I prezzi vengono ricalcolati dal server partendo dal catalogo: non si possono modificare dal browser.
+- La pagina di conferma è protetta da un cookie di sessione firmato. Funziona solo nel browser che ha iniziato il pagamento.
+- Ogni tentativo di pagamento ha un identificativo unico, così un doppio clic non crea ordini doppi.
+- Le chiavi Stripe live vengono rifiutate: il sito accetta solo chiavi di test.
+- Le chiavi dei servizi (Stripe, Gemini, Resend, segreto di sessione) sono salvate solo nelle variabili d’ambiente di Vercel, mai nel codice.
+
+## Tecnologie
+
+React 19, Vite 7 e React Router 7 per il sito. Per le API: Node.js in locale e funzioni serverless su Vercel. Servizi esterni: Stripe Checkout (test), Gemini, Resend e Google Analytics 4. Font Playfair Display e Montserrat, icone Lucide.
+
+## Avvio in locale
+
+Serve Node.js 22.12 o successivo.
+
+```bash
 npm ci
 npm run dev
 ```
 
-Apri `http://localhost:3000`. Non aprire `index.html` con un doppio clic: routing e API richiedono il server.
+Poi apri http://localhost:3000. Gli altri comandi:
 
-```powershell
-npm test
-npm run build
-npm run preview
+```bash
+npm test          # 25 test automatici
+npm run build     # crea la versione da pubblicare in dist/
+npm run preview   # serve la build con le API sulla porta 3000
 ```
 
-`preview` serve la build e le API sulla porta 3000. Ferma il server precedente con Ctrl+C prima di avviare un altro comando sulla stessa porta. Se cambi porta, aggiorna anche `SITE_URL`.
-
-## Configurazione dei servizi
-
-Copia `.env.example` in `.env.local`, compila i valori privati e riavvia il server. Il file è escluso da Git. Non usare il prefisso `VITE_` per i segreti.
+Il sito funziona anche senza chiavi: catalogo, filtri, preferiti, carrello e chat (con risposte locali) restano attivi. Per abilitare pagamento, email e AI, copia `.env.example` in `.env.local` e compila i valori. Il file `.env.local` è escluso da Git.
 
 | Variabile | Contenuto |
 | --- | --- |
-| `SITE_URL` | Origine esatta senza slash finale, in locale `http://localhost:3000`; su Vercel dominio HTTPS del deploy |
-| `SESSION_SECRET` | Segreto casuale di almeno 32 caratteri, stabile fra i deploy |
-| `STRIPE_SECRET_KEY` | Solo chiave sandbox `sk_test_...`; chiavi live rifiutate |
-| `GEMINI_API_KEY` | Chiave privata creata in Google AI Studio per il concierge; non usare il prefisso `VITE_` |
-| `RESEND_API_KEY` | Chiave privata del servizio di recapito |
-| `CONTACT_FROM` | Mittente verificato su Resend |
-| `CONTACT_TO` | Indirizzo del gruppo autorizzato a ricevere i messaggi di prova |
-| `VITE_GA_MEASUREMENT_ID` | Identificatore pubblico GA4 `G-...`; non è una chiave segreta |
-| `UPSTASH_REDIS_REST_URL` | Facoltativo: endpoint Redis REST per i limiti delle richieste |
-| `UPSTASH_REDIS_REST_TOKEN` | Facoltativo: token privato Redis REST |
+| `STRIPE_SECRET_KEY` | Chiave Stripe di test `sk_test_...` |
+| `SESSION_SECRET` | Segreto casuale di almeno 32 caratteri |
+| `GEMINI_API_KEY` | Chiave di Google AI Studio per l’assistente |
+| `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO` | Invio delle email del modulo contatti e della newsletter |
+| `VITE_GA_MEASUREMENT_ID` | ID pubblico di Google Analytics 4 (`G-...`) |
+| `SITE_URL` | Indirizzo del sito senza slash finale (facoltativo su Vercel) |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Facoltativi: rendono persistente il limite alle richieste ripetute |
 
-Per generare il segreto sul tuo PC:
+## Struttura
 
-```powershell
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
+- `src/pages`, `src/components`: pagine e componenti.
+- `src/data`: catalogo, articoli del Journal, informazioni e testi SEO.
+- `src/*.css`: stili del sito.
+- `public/assets`: logo e immagini.
+- `server`: API (checkout, conferma ordine, contatti, newsletter, assistente) con validazione e sicurezza.
+- `api`: adattatori delle API per Vercel.
+- `tests`: test automatici.
+- `docs`: crediti delle immagini e licenze.
 
-Il limite alle richieste ripetute funziona in memoria, anche su Vercel; Upstash Redis è facoltativo e lo rende persistente tra le istanze. Non inserire i segreti nella chat, nel repository o nelle schermate della presentazione.
+## Gruppo
 
-### Percorso Stripe test
+Nicola Pellizzato e Romeo Luvisotto. Riccardo Del Giudice ha partecipato alla prima parte del progetto.
 
-Il server crea una Checkout Session con prezzi in centesimi ricavati dal proprio catalogo. La spedizione protetta dimostrativa costa 18 € sotto 500 € ed è gratuita dalla soglia; il calcolo viene ripetuto dal server. Il checkout ospitato raccoglie indirizzo e carta test, permette codici promozionali e non espone i dati della carta al sito. Confezione regalo e biglietto vengono convalidati e conservati nei metadati della sessione.
-
-Per provare `BENVENUTO10`, creare nel pannello Stripe in modalità test un coupon del 10% e un promotion code con quel codice. L’interfaccia accetta codici promozionali, ma non crea automaticamente il coupon nell’account Stripe.
-
-Il ritorno a `/conferma?session_id=...` non basta per confermare l’ordine: l’API interroga Stripe, controlla la modalità test, il proprietario della sessione tramite cookie firmato HttpOnly, stato completato e pagato, valuta e totali. Un altro browser non può leggere quella conferma. Il carrello viene aggiornato solo dopo verifica. La chiave di idempotenza evita duplicati nei tentativi ripetuti con lo stesso carrello, email e identificativo del tentativo.
-
-Dopo la configurazione, provare carta `4242 4242 4242 4242`, scadenza futura e CVC di tre cifre; poi controllare conferma, riepilogo e carrello. Eseguire anche un annullamento e un errore seguendo la documentazione ufficiale Stripe test. Non usare carte reali.
-
-Non ci sono webhook, gestione magazzino, evasione ordini o database clienti: le Checkout Session conservate da Stripe sono la fonte dell’esito dimostrativo. Questo flusso non è un sistema di commercio reale e non deve essere convertito in live cambiando soltanto una chiave.
-
-### Modulo contatti
-
-Nome ed email sono obbligatori; messaggio facoltativo. Per i concept personalizzati il modulo distingue privati, interior/architettura e hospitality. Validazione nel browser e sul server, honeypot, limite richieste e idempotenza. La conferma compare solo dopo l’accettazione da parte di Resend, che non equivale a una garanzia di consegna nella casella. Verificare ricezione e cartella spam del destinatario con un invio autorizzato dopo la configurazione.
-
-### Newsletter dimostrativa
-
-Il modulo nel footer invia al gruppo, tramite Resend, una richiesta dimostrativa e mostra il codice test `BENVENUTO10`. Non crea una mailing list e non invia campagne: per un utilizzo reale servirebbero un gestore iscritti, informativa completa, cancellazione e prova del consenso.
-
-### Concierge AI
-
-Il browser invia soltanto il messaggio e gli ultimi otto passaggi della conversazione alla rotta protetta `/api/assistant`. La chiave Gemini resta sul server. Il modello riceve il catalogo autorevole, non può proporre ID inesistenti e restituisce al massimo tre schede prodotto; il server filtra comunque il risultato prima di mostrarlo.
-
-Senza `GEMINI_API_KEY`, in caso di limite gratuito o di errore del provider, la chat continua con risposte locali su budget, collezioni, colori, prodotti e informazioni del progetto. Non inserire dati personali nella chat. Dopo aver aggiunto la variabile su Vercel occorre creare un nuovo deployment perché venga applicata.
-
-## Pagine
-
-`/`, `/collezioni`, `/shop`, `/prodotto/ondina` (e altri nove prodotti), `/chi-siamo`, `/contatti`, `/preferiti`, `/carrello`, `/checkout`, `/conferma`, `/informazioni`, stato pagina/prodotto non trovato.
-
-## Dove modificare
-
-- `src/data/catalog.js`: dieci prodotti immaginari, prezzi in centesimi, immagini, materiali e dimensioni indicative.
-- `src/data/info.js`: informazioni e FAQ condivise dal chatbot e dalle pagine.
-- `src/styles.css`: sistema grafico generale.
-- `src/immersive.css`: Hero, header e animazioni iniziali.
-- `src/product.css`: impaginazione delle schede prodotto.
-- `public/assets`: logo originale e fotografie illustrative generate, ottimizzate WebP.
-- `src/pages` e `src/components`: pagine e controlli condivisi.
-- `server`: API, validazione, cookie e server locale.
-- `api`: adattatori serverless per Vercel.
-- `tests/core.test.mjs` e `tests/journey.test.mjs`: 22 controlli con provider simulati, catalogo, concierge e FAQ.
-
-## GitHub e Vercel
-
-Crea un repository nel profilo o nell’organizzazione scelti dal gruppo. Se non esiste già un repository nella cartella, inizializza Git, aggiungi i file e crea un commit; collega poi il remote del repository effettivo. Non includere `node_modules`, `dist` o file `.env` con valori. Non sovrascrivere la cronologia di un progetto esistente.
-
-Importa quel repository in Vercel. Root directory: cartella che contiene `package.json` (scegli `sito` solo se è una sottocartella del repository). Preset Vite, comando `npm run build`, output `dist`, Node 22. Le API sono in `api/`; `vercel.json` contiene la riscrittura SPA e gli header. Imposta i segreti nelle variabili del progetto, aggiorna `SITE_URL` con il dominio effettivo e ridistribuisci. Usa origini e variabili coerenti per ogni ambiente Preview/Production. Verifica anche l’apertura diretta di `/prodotto/ondina`.
-
-Queste istruzioni non costituiscono un deploy eseguito. Dopo la pubblicazione occorre verificare cookie, redirect, Stripe, email e rate limiting sull’ambiente reale. Per le anteprime social imposta `og:image` in `index.html` con l’URL assoluto dell’asset sul dominio definitivo e verifica l’anteprima nel servizio destinatario.
-
-Riferimenti ufficiali: [Vite su Vercel](https://vercel.com/docs/frameworks/frontend/vite), [deploy Vite](https://vite.dev/guide/static-deploy), [Gemini API](https://ai.google.dev/gemini-api/docs), [variabili Vercel](https://vercel.com/docs/environment-variables), [Stripe Checkout](https://docs.stripe.com/payments/checkout), [Stripe testing](https://docs.stripe.com/testing), [Resend](https://resend.com/docs/api-reference/emails/send-email).
-
-## Materiali di consegna
-
-- `docs/VERIFICA.md`: controlli eseguiti e limiti.
-- `docs/GOOGLE_DOC.md`: testo pronto per il documento di gruppo.
-- `docs/PRESENTAZIONE.md`: traccia della presentazione.
-- `docs/ASSET_E_LICENZE.md`: provenienza e licenze delle risorse di progetto.
-- `docs/STATO_PROGETTO.md`: punto di ripresa e attività esterne da completare.
-- `docs/reference`: mockup e prompt forniti, conservati per continuità.
-
-Il brief ha precedenza sul mockup: la fondazione è negli anni ’20, non nel 1968. Non sono stati inventati telefono, indirizzo stradale o profili social. Certificato, disponibilità, recensioni e condizioni commerciali sono presentati esplicitamente come fac-simile o scenari dimostrativi. GA4 è integrato con consenso; la dashboard Power BI non è inclusa nella repository.
+Il racconto completo delle fasi di lavoro e delle criticità è nella relazione di gruppo consegnata insieme a questa repository.
