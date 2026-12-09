@@ -18,7 +18,7 @@
 .gallery-arrow-prev{left:16px}.gallery-arrow-next{right:16px}
 .gallery-main:hover .gallery-arrow,.gallery-arrow:focus-visible{opacity:1}
 .gallery-arrow:hover{background:#fff}
-@media(hover:none){.gallery-arrow{opacity:1}}
+@media(hover:none){.gallery-arrow{display:none}}
 .gallery-counter{position:absolute;left:18px;bottom:17px;padding:6px 9px;background:rgba(253,253,253,.82);color:#4a4a4a;font-family:var(--sans);font-size:9px;letter-spacing:.12em}
 .product-image-note{font-size:var(--text-caption);line-height:1.7;color:var(--muted);margin:12px 0 0 83px}
 .product-editorial .product-info{padding-top:8px;min-width:0}
