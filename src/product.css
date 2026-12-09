@@ -13,6 +13,12 @@
 .product-editorial .gallery-main{aspect-ratio:1;border-radius:0;background:#eaeaea}
 .product-editorial .gallery-main>img{object-fit:contain}
 .product-editorial .gallery-main>.zoom-button{width:44px;height:44px;top:16px;right:16px;transform:none;border-radius:0;background:rgba(253,253,253,.92)}
+.product-editorial .gallery-main{touch-action:pan-y}
+.gallery-arrow{position:absolute;z-index:2;top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border:1px solid rgba(17,17,17,.12);background:rgba(253,253,253,.92);color:var(--ink);opacity:0;transition:opacity .25s ease,background .25s ease}
+.gallery-arrow-prev{left:16px}.gallery-arrow-next{right:16px}
+.gallery-main:hover .gallery-arrow,.gallery-arrow:focus-visible{opacity:1}
+.gallery-arrow:hover{background:#fff}
+@media(hover:none){.gallery-arrow{opacity:1}}
 .gallery-counter{position:absolute;left:18px;bottom:17px;padding:6px 9px;background:rgba(253,253,253,.82);color:#4a4a4a;font-family:var(--sans);font-size:9px;letter-spacing:.12em}
 .product-image-note{font-size:var(--text-caption);line-height:1.7;color:var(--muted);margin:12px 0 0 83px}
 .product-editorial .product-info{padding-top:8px;min-width:0}
@@ -116,6 +122,7 @@
  .product-editorial .breadcrumb{margin-bottom:22px;font-size:var(--text-caption)}
  .product-editorial .product-layout{grid-template-columns:1fr;gap:32px}
  .product-editorial .gallery{position:static}
+ .gallery-arrow{width:36px;height:36px;margin-top:-18px}.gallery-arrow-prev{left:10px}.gallery-arrow-next{right:10px}
  .gallery-stage{position:relative;display:block}.gallery-main{width:100%}.gallery-thumbnails{position:absolute;z-index:2;left:12px;bottom:12px;flex-direction:row;gap:8px}.gallery-thumbnails button{width:48px;color:var(--ink)}.gallery-thumbnails button>span{background:rgba(253,253,253,.94)}.gallery-thumbnails button small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gallery-counter{left:auto;right:12px;bottom:12px}.product-image-note{margin:10px 0 0;font-size:10px}
  .product-editorial .product-info{padding-top:0}
  .product-editorial .product-info h1{font-size:42px;margin-bottom:16px}
